@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> External Keys</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" External Keys">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2324 HREF="node127.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2322 HREF="node124.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2316 HREF="node125.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2326 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2327 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2325 HREF="node127.html"> Active and Passive </A>
+<B>Up:</B> <A NAME=tex2html2323 HREF="node124.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2317 HREF="node125.html"> Map Modifications During </A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00073200000000000000> External Keys</A></H3>
+<A NAME=ext_keys>&#160;</A>
+<P>
+Maps are used to bind a variable length external key to an internal id
+of type <tt>
+  int</tt>.  The size of the external key is given as an
+argument when a particular map is created.  All external keys bound
+using this map are expected to be of this size.  It's important that
+you use a zero-izing routine like <tt>
+  bzero</tt> before assigning values
+to a structure that will be used with the map routines.  The C
+language can have uninitialized data in the interstices of structures
+(i.e., padding areas), and these can cause structures that are
+``equal'' (i.e., all fields have the same values) to fail to map to
+the same value in the <i> x</i>-kernel
+ .
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

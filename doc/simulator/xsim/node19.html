@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Extrace</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Extrace">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html276 HREF="node20.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html274 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html268 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html278 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html277 HREF="node20.html">References</A>
+<B>Up:</B> <A NAME=tex2html275 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html269 HREF="node18.html"> Ptcp</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00090000000000000000> Extrace</A></H1>
+<A NAME=Extrace>&#160;</A>
+<P>
+<i>Extrace</i> is a graphical analysis tool used to analyze trace output
+from <i>x</i>-Sim
+  simulations. Extrace is used specifically for analyzing
+router buffers and ethernet driver traces.
+<P>
+Invoking the &quot;extrace&quot; tool:
+<PRE>extrace [arguments] [plot-types] trace-filename
+</PRE>
+<P>
+plot-types:
+<PRE>queue
+port0
+port1
+</PRE>
+<P>
+args:   Same as in ptcp:
+<PRE>                                -allplot
+                                -header
+                                -tail
+                                -a
+                                -o
+                                -xbeg=
+                                -xend=
+                                -xtime=
+                                -xtics=
+                                -maxRate= (can use T1, Kb and Mb)
+                                -maxTics=
+                                -journal
+                                -pn
+                                -n
+                                -big
+                                -auto1
+                                -auto2
+</PRE>
+new:
+<PRE>-group=&lt;#&gt;
+</PRE>
+Group events into groups of size #. For example,
+if the queue information of a router was written
+every 10ms, a grouping of 5 would be equivalend to
+writing the information every 50ms.
+<PRE>-bucket=&lt;#&gt;
+</PRE>
+Used for the histograms printed out to the screen.
+Specifies the bucket size of the histogram.
+<PRE>-reset=&lt;time&gt;
+</PRE>
+Reset gathering of statistics, so the numbers shown
+only represent statistics after time (in ms).
+<PRE>-db=&lt;filename&gt;
+</PRE>
+Writes information to the specified (db) file.
+<PRE>lenDb[r|w]
+</PRE>
+To be documented.
+
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

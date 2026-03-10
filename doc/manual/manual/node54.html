@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Control Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Control Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1204 HREF="node55.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1202 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1196 HREF="node53.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1206 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1207 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1205 HREF="node55.html"> Standard Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1203 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html1197 HREF="node53.html"> ROM file parsing </A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000120000000000000000> Control Operations</A></H1>
+<A NAME=control_ops>&#160;</A>
+<A NAME=1554></A>
+<A NAME=1555></A>
+<A NAME=1556></A>
+<A NAME=1557></A>
+<A NAME=1558></A>
+<A NAME=1559></A>
+<A NAME=1560></A>
+<A NAME=1561></A>
+<A NAME=1562></A>
+<A NAME=1563></A>
+<A NAME=1564></A>
+<P>
+Control operations are used to perform arbitrary operations on
+protocols and sessions, via the xControlProtl and 
+xControlSessn operations described in Sections <A HREF="node9.html#xControlProtl">2.2.9</A>
+and <A HREF="node9.html#xControlSessn">2.2.15</A>.  xControlProtl and 
+xControlSessn return an integer that indicates the length in bytes of
+the information which was written into the buffer, or -1 to indicate
+an error.
+<P>
+All implementations of control operations should check the length
+field before reading or writing the buffer, returning -1 if the buffer
+is too small.  The checkLen(actualLength, 
+expectedLength) macro can be used for this.
+<P>
+The opcode field in the control operations specifies the
+operation to be performed on the protocol or session.  There are two
+``classes'' of operations: standard ones that may be implemented by
+more than one protocol, and protocol-specific ones.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html1208 HREF="node55.html#SECTION000121000000000000000"> Standard Control Operations</A>
+<LI> <A NAME=tex2html1209 HREF="node56.html#SECTION000122000000000000000"> Protocol-Specific Control Operations</A>
+<LI> <A NAME=tex2html1210 HREF="node57.html#SECTION000123000000000000000"> Forwarding Control Operations</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

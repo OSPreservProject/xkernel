@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Cancellable Events</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Cancellable Events">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2139 HREF="node113.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2137 HREF="node110.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2131 HREF="node111.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2141 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2142 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2140 HREF="node113.html"> Event Granularity</A>
+<B>Up:</B> <A NAME=tex2html2138 HREF="node110.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2132 HREF="node111.html"> Repeating Events</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00063200000000000000> Cancellable Events</A></H3>
+<A NAME=cancel_events>&#160;</A>
+<P>
+The <tt>
+  evIsCancelled</tt> routine is designed to make it easy to write
+events which might be cancelled before (or while) they run.  It is
+common practice, for example, for a session to pass session state to a
+timeout event.  The <tt>
+  evIsCancelled</tt> notification can be used to
+synchronize the timeout event and the possible destruction of the
+session state.  An example is given in Figure <A HREF="node112.html#figcancel">4</A>.
+<P>
+<P><A NAME=1023>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img4.gif">
+<BR><STRONG>Figure 4:</STRONG> Cancellable events <A NAME=figcancel>&#160;</A><BR>
+<P><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

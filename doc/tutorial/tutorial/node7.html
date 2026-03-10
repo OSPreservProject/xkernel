@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Asynchronous versus Synchronous Protocols</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Asynchronous versus Synchronous Protocols">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html173 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html171 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html165 HREF="node6.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html175 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html174 HREF="node8.html"> Process Models for </A>
+<B>Up:</B> <A NAME=tex2html172 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html166 HREF="node6.html"> Operations on Session </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00034000000000000000> Asynchronous versus Synchronous Protocols</A></H2>
+<P>
+As described so far, the <i> x</i>-kernel
+  supports <i> asynchronous</i>
+protocols---protocols that do not block waiting for a reply from their
+peer. Some protocols, however, are <i> synchronous</i>---the caller
+blocks until a reply can be returned. Clearly, the 
+xPush/xDemux/xPop paradigm just described is not going to work for
+synchronous protocols since it makes no provision for a return value.
+The <b>x</b>-kernel accommodates synchronous protocols by providing a
+parallel set of operations for sending and receiving messages:
+<P>
+<blockquote>  XkReturn xCall(Sessn session, Msg *request, Msg *reply)<BR> 
+<BR> 
+ XkReturn xCallPop(Sessn session, Msg *request, Msg *reply, void *hdr)<BR> 
+<BR> 
+ XkReturn xCallDemux(Protl hlp, Sessn session, Msg *request, Msg *reply)
+</blockquote>
+<P>
+ The key difference, of course, is that each operation now 
+returns a reply message ( reply); for clarity, we refer to the
+message given as an argument as  request. The operations are
+synchronous in the sense that each cannot return until the reply
+message is available.
+<P>
+So far so good: some protocols are purely asynchronous (they export
+ xPush,  xPop and  xDemux operations), and some are
+purely synchronous (they export  xCall,  xCallPop and 
+xCallDemux operations). However, if all protocols were either
+asynchronous or synchronous, then the entire protocol graph would have
+to consist of only asynchronous or synchronous protocols---an
+asynchronous protocol can only call  xPush on an adjacent
+protocol, meaning it could never be composed with a synchronous
+protocol.
+<P>
+Fortunately, there can be hybrid protocols that are half synchronous
+and half asynchronous. This does not mean that they support all six
+operations, but rather they look like a synchronous protocol to higher
+level protocols, and like an asynchronous protocol to lower level
+protocols. Such a protocol supports the  xCall operation rather
+than  xPush on top, while from below, it still supports the
+asynchronous  xDemux/xPop interface, that is, it turns an
+underlying asynchronous communication service into a synchronous
+communication service. It does this by having the sending process
+(caller) block on a semaphore waiting for a reply message.
+<P>
+<BR> <HR><A NAME=tex2html173 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html171 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html165 HREF="node6.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html175 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html174 HREF="node8.html"> Process Models for </A>
+<B>Up:</B> <A NAME=tex2html172 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html166 HREF="node6.html"> Operations on Session </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

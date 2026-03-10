@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> evSchedule</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" evSchedule">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2056 HREF="node106.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2054 HREF="node104.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2048 HREF="node104.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2058 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2059 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2057 HREF="node106.html"> evDetach</A>
+<B>Up:</B> <A NAME=tex2html2055 HREF="node104.html"> Event Operations</A>
+<B> Previous:</B> <A NAME=tex2html2049 HREF="node104.html"> Event Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00062100000000000000> evSchedule</A></H3>
+<A NAME=evSchedule>&#160;</A>
+<A NAME=961>&#160;</A>
+<P>
+Schedules an event that executes function <tt>
+  func</tt> with argument
+<tt>
+  arg</tt> after delay <tt>
+  usec</tt> microseconds; <tt>
+  usec</tt> may equal
+0.  A handle to the event is returned, and this can be used to cancel
+the event at some later time.  When an event fires, a new thread is
+created to run function <tt>
+  func</tt>.  Note that even after an event
+fires and a thread has been scheduled to handle it, the thread does
+not run until sometime after the currently executing thread gives up
+the processor.  See Section <A HREF="node128.html#thread_lib">7</A> for a description of how
+threads are scheduled.
+<P>
+<P>
+<tt>
+  Event evSchedule(EvFunc func, void *arg, unsigned usec)</tt>
+<P>
+<tt>
+  typedef void (*EvFunc)(Event event, void *arg)</tt>
+<P>
+<P>
+Function <tt>
+  func</tt> must be of type <tt>
+  void</tt> and take two
+arguments: the first, of type <tt>
+  Event</tt>, is a handle to the event
+itself, and the second, of type <tt>
+  void *</tt>, is the argument passed
+to evSchedule.  In order to satisfy the C compiler type checking rules
+when accessing the arguments, function <tt>
+  func</tt> must begin by
+casting its second argument to be a non-void type.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

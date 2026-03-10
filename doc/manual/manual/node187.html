@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ROM file parsing utilities</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ROM file parsing utilities">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3120 HREF="node188.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3118 HREF="node165.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3114 HREF="node186.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3122 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3123 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3121 HREF="node188.html"> Control Operations</A>
+<B>Up:</B> <A NAME=tex2html3119 HREF="node165.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html3115 HREF="node186.html"> xk_gethostbyname</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000118000000000000000> ROM file parsing utilities</A></H2>
+<A NAME=ROM>&#160;</A>
+<A NAME=1576>&#160;</A>
+<P>
+When writing a protocol that provides user-configurable ROM file
+options, you can make use of the ROM file parsing utilities to process
+the ROM file entries.  To use these utilities:
+<P>
+<OL><LI>
+Write separate routines to handle each ROM option your protocol will
+support.  These routines should be of the following type:
+<P>
+<tt>
+<P>
+<PRE><TT> 
+		typedef XkReturn (*ProtlRomOptFunc)(Protl protl, char **fields,
+int numFields,
+<P>
+				int lineNumber, void *arg)
+<P>
+</TT></PRE>
+</tt>
+<P>
+The ROM file parsing code will call this handler routine when it finds
+an appropriate line in the ROM file.  The number of fields on that
+line and the fields themselves will be placed in <tt>
+  numFields and
+<tt>
+  fields</tt>, respectively.  The line number is provided to allow the
+handler to produce error messages if desired.
+<P>
+If the handler returns <tt>
+  XK_FAILURE</tt>, the parsing code will print
+a generic ``ROM file format error'' message, specifying the name of
+the protocol and the line number.
+<P>
+<LI>
+Create an array of <tt>
+  ProtlRomOpt</tt> structures which bind option
+names to their handling functions.  There is one <tt>
+  ProtlRomOpt</tt>
+structure for each ROM option.
+<P>
+<tt>
+<P>
+<PRE><TT> 
+		typedef struct {
+<P>
+				char      		*name;     		/* name of the option as specified in ROM file */
+<P>
+				int       		minFields; 		/* minimum number of fields for this option */
+<P>
+				ProtlRomOptFunc 		func; 		/* handler function */
+<P>
+		} ProtlRomOpt;
+<P>
+</TT></PRE>
+</tt>
+<A NAME=1589>&#160;</A>
+<P>
+<LI>
+Somewhere in your protocol's initialization code, call <tt>
+<P>
+findProtlRomOpts.
+<A NAME=1592>&#160;</A>
+<P>
+<tt>
+<P>
+<PRE><TT> 
+		XkReturn findProtlRomOpts(Protl protocol, ProtlRomOpt *opts, int numOpts,
+void *arg)
+<P>
+</TT></PRE>
+</tt>
+<P>
+This routine scans through the ROM file, looking for lines where the
+first field matches either the protocol name or the full instance name
+of <tt>
+  protocol (e.g., if the protocol instance is <tt>
+<P>
+ethdrv/SE0</tt>, ROM file entries with either <tt>
+  ethdrv/SE0</tt> or <tt>
+<P>
+ethdrv</tt> would match).  When such a match is found, the array <tt>
+<P>
+opts</tt>, of <tt>
+  ProtlRomOpts</tt>, is scanned.  If the second field of the
+line matches the name field of one of the <tt>
+  opts</tt> entries, or if
+the name field of one of the <tt>
+  opts</tt> entries is the empty string,
+the <tt>
+  ProtlRomOptFunc</tt> for that option is called with the
+protocol, all ROM fields on that line, the number of fields on that
+line, the line number and the user-supplied argument.
+<P>
+If the first field of a ROM line appears to match <tt>
+  protocol</tt>, but
+none of the supplied <tt>
+  opts</tt> entries matches the second field, an
+error message will be printed and <tt>
+  XK_FAILURE</tt> will be returned.
+The rest of the ROM entries will not be scanned.  This same behavior
+results from the <tt>
+  ProtlRomOptFunc</tt> returning <tt>
+  XK_FAILURE</tt>
+and from a ROM line with too few fields for its associated handler.
+<P>
+</OL>
+<P>
+As an example, consider a protocol which supports two ROM options, a
+<tt>
+  port</tt> option and an <tt>
+  mtu</tt> option, both of which take single
+integer parameters.  The example in Figure <A HREF="node187.html#figromopt">5</A> shows how
+this protocol would interface with the <tt>
+  romopt</tt> parsing
+utilities.
+<P>
+<P><A NAME=1619>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img5.gif">
+<BR><STRONG>Figure 5:</STRONG> Interfacing with the <tt>
+  romopt</tt> parsing utilities <A NAME=figromopt>&#160;</A><BR>
+<P>
+
+<P>
+</tt></tt></tt><BR> <HR><A NAME=tex2html3120 HREF="node188.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3118 HREF="node165.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3114 HREF="node186.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3122 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3123 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3121 HREF="node188.html"> Control Operations</A>
+<B>Up:</B> <A NAME=tex2html3119 HREF="node165.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html3115 HREF="node186.html"> xk_gethostbyname</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

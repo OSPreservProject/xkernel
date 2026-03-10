@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> TEST</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" TEST">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1628 HREF="node88.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1626 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1620 HREF="node86.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1630 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1631 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1629 HREF="node88.html"> UDP</A>
+<B>Up:</B> <A NAME=tex2html1627 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1621 HREF="node86.html"> TCP</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001715000000000000000> TEST</A></H2>
+<P>
+<A NAME=2675></A>
+<A NAME=TEST>&#160;</A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+TEST (instantiated as 'chantest', 'udptest', etc.)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+The test protocol, usually running a simple a ``ping-pong'' test of the
+ protocol below it, for various message lengths and number of round trips.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+Transport test protocols run in one of two roles, either as ``client''
+or as ``server.''  In most cases, the client will send a message to
+the server and wait for a reply before sending the next message.
+There are no provisions for retransmission: if the protocol below
+the test protocol drops a message, the test will fail.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+When the test protocol instantiates, it can determine which role it
+should assume in several ways.  Command line parameters can be used to
+cause the same kernel to run as the server on one machine and as the
+client on another.  The server should be started up with a ``-s''
+flag:
+<P>
+<blockquote> <tt> xkernel -s
+</tt></blockquote>
+<P>
+The client side must be told the host address of the server peer (note
+that on the sunos platform, this should be the address of the
+simulated IP host.)  This can be done with the ``-c'' command line
+option, e.g.:
+<P>
+<blockquote> <tt> xkernel -c192.12.69.54
+</tt></blockquote>
+<P>
+The number of round trips for each packet size can be set with the
+``trips'' flag:
+<P>
+<blockquote> <tt> xkernel -trips=10000
+</tt></blockquote>
+<P>
+The test protocols all use the common trace variable <tt>prottest</tt>
+which can be set in the third section of graph.comp:
+<P>
+<blockquote> <PRE>@;
+...
+name=udptest    protocols=udp;
+@;
+name=prottest   trace=TR_EVENTS;
+</PRE>
+</blockquote>
+<P>
+If you set a trace level when you declare the test protocol in the
+second section of graph.comp, it will be ignored.
+<P>
+<H5><b>CAVEATS</H5></b><BR>
+<P>
+Remember that if you are using <em>simeth</em> you must use the name of
+the <em>simulated</em> host when you invoke the client, not the real host.
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

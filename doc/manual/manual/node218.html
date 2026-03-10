@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> All Unix Platforms</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" All Unix Platforms">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3513 HREF="node219.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3511 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3505 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3515 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3516 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3514 HREF="node219.html"> Irix</A>
+<B>Up:</B> <A NAME=tex2html3512 HREF="node217.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html3506 HREF="node217.html"> Device Drivers</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000181000000000000000> All Unix Platforms</A></H2>
+<A NAME=unix_plat>&#160;</A>
+<P>
+SIMETHSIMETH (Simulated Ethernet Driver Protocol
+  (sunos and irix platforms))
+<A NAME=3392>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+SIMETH simulates an <i> x</i>-kernel
+  ethernet driver by sending and receiving
+messages using Unix UDP sockets.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+Each instantiation of SIMETH is associated with a specific Unix UDP
+port and simulates an ethernet driver for a single interface.  SIMETH
+transmits outgoing messages by sending to other UDP ports and presents
+UDP messages received on its port as incoming ethernet packets.  Note
+that since messages sent from one simulated <i> x</i>-kernel
+  to another are
+encapsulated within Unix UDP packets, it is only possible to communicate
+with another peer running the <i> x</i>-kernel
+  with this same driver.
+Communication with arbitrary peers is not possible with this driver.
+Communication is possible between SunOS and IRIX platforms.
+<P>
+The mapping between Unix UDP ports and SIMETH ethernet addresses is
+very simple.  The six bytes of SIMETH ethernet address are formed by
+the concatenation of the four byte IP host number for the Unix host on
+which the simulator is running and the two byte UDP port used
+by the SIMETH instantiation.  Note that this is the <em> real</em> IP host
+number, not the <em> simulated</em> IP host number.  See the CONFIGURATION
+section below.
+<P>
+Note that an <i> x</i>-kernel
+  may be configured with multiple instantiations of
+SIMETH, each with its own UDP port, to simulate a multihomed host.
+<P>
+SIMETH can awkwardly simulate ethernet broadcast messages.  When an
+outgoing broadcast message is sent to SIMETH, SIMETH asks its
+corresponding  ARP protocol  for a dump of all hosts in its table.
+SIMETH then sends the message to each of these hosts in a
+point-to-point fashion.  Note that for a reasonable simulation of
+ethernet broadcast, all
+<i> x</i>-kernel
+ s in communication should have the same ARP table (see the ARP
+appendix.)
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+SIMETH is in the ASYNC realm, supporting the ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+SIMETH supports the ethernet driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> ETH_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMETH driver.  This is used to simulate ethernet broadcasts as
+described above.  If no ARP protocol registers with a SIMETH
+instantiation, broadcasts on that instantiation will not be
+possible. 
+<DL ><DT> Input:
+<DD> <tt> XObj /* ARP protocol object */ </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+SIMETH supports the ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+SIMETH requires no lower protocol.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+SIMETH recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> simeth nnnn</tt>:
+This instantiation of simeth should use UDP port nnnn.  There must be
+such a line for each instantiation of SIMETH in the <i> x</i>-kernel
+ .
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Larry Peterson and Norm Hutchinson (sunos platform), Erich
+Nahum, David Yates, and Jim Doyle (irix platform).
+<P>
+
+<BR> <HR><A NAME=tex2html3513 HREF="node219.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3511 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3505 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3515 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3516 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3514 HREF="node219.html"> Irix</A>
+<B>Up:</B> <A NAME=tex2html3512 HREF="node217.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html3506 HREF="node217.html"> Device Drivers</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

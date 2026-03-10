@@ -1,0 +1,50 @@
+\begin{thebibliography}{1}
+
+\bibitem{xsim}
+L.~S. Brakmo, A.~C. Bavier, and L.~L. Peterson.
+\newblock {\em $x$-{S}im User's Manual (Version 1.0)}.
+\newblock Network Systems Research Group, Department of Computer Science,
+  University of Arizona, Jan. 1996.
+
+\bibitem{Hutchinson91tse}
+N.~C. Hutchinson and L.~L. Peterson.
+\newblock The {\it x}-{K}ernel: An architecture for implementing network
+  protocols.
+\newblock {\em IEEE Transactions on Software Engineering}, 17(1):64--76, Jan.
+  1991.
+
+\bibitem{Idmap}
+D.~Mosberger.
+\newblock {\em Map Library Design Notes}.
+\newblock Network Systems Research Group, Department of Computer Science,
+  University of Arizona, Jan. 1996.
+
+\bibitem{Message}
+D.~Mosberger.
+\newblock {\em Message Library Design Notes}.
+\newblock Network Systems Research Group, Department of Computer Science,
+  University of Arizona, Jan. 1996.
+
+\bibitem{OMalley92tocs}
+S.~W. O'Malley and L.~L. Peterson.
+\newblock A dynamic network architecture.
+\newblock {\em ACM Transactions on Computer Systems}, 10(2):110--143, May 1992.
+
+\bibitem{Started}
+L.~L. Peterson.
+\newblock {\em Getting Started with the $x$-kernel}.
+\newblock Network Systems Research Group, Department of Computer Science,
+  University of Arizona, Jan. 1996.
+
+\bibitem{Peterson96}
+L.~L. Peterson and B.~S. Davie.
+\newblock {\em Computer Networks: A Systems Approach}.
+\newblock Morgan Kaufmann Publishers, San Fransico, CA, 1996.
+
+\bibitem{Tutorial}
+L.~L. Peterson, B.~S. Davie, and A.~C. Bavier.
+\newblock {\em $x$-kernel Tutorial}.
+\newblock Network Systems Research Group, Department of Computer Science,
+  University of Arizona, Jan. 1996.
+
+\end{thebibliography}

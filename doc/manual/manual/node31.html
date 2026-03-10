@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html918 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html916 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html912 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html920 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html921 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html919 HREF="node32.html"> Thread Library</A>
+<B>Up:</B> <A NAME=tex2html917 HREF="node28.html"> Map Library</A>
+<B> Previous:</B> <A NAME=tex2html913 HREF="node30.html"> Map Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00073000000000000000> Usage Rules</A></H2>
+<A NAME=map_usage>&#160;</A>
+<P>
+<H3><A NAME=SECTION00073100000000000000> Map Modifications During mapForEach</A></H3>
+<A NAME=map_mods>&#160;</A>
+<P>
+It is no longer permissible to directly remove the ``current'' entry
+in a mapForEach callback function, as it was in x-kernel
+  version
+3.2.  When adapting a version 3.2 protocol, care should be take to
+remove such illegal map modifications.
+<P>
+Illegal map modifications often appear in timeout handlers closing
+active sessions.  Such code can be fixed easily because it is
+customary to save the binding of an active session in the 
+binding field of the Sessn and for functions that close
+sessions to check this field and perform a mapRemoveKey only if
+it is non-zero.  The fix is to modify the timeout handler to (a) reset
+binding to zero, (b) call the session-closing function, and (c)
+return the flag MFE_REMOVE in addition to any other flags that
+may have been returned by the mapForEach callback function.
+This ensures that the map entry for the active session that is being
+closed remains in the map until the mapForEach callback
+function returns.
+<P>
+<H3><A NAME=SECTION00073200000000000000> External Keys</A></H3>
+<A NAME=ext_keys>&#160;</A>
+<P>
+Maps are used to bind a variable length external key to an internal id
+of type int.  The size of the external key is given as an
+argument when a particular map is created.  All external keys bound
+using this map are expected to be of this size.  It's important that
+you use a zero-izing routine like bzero before assigning values
+to a structure that will be used with the map routines.  The C
+language can have uninitialized data in the interstices of structures
+(i.e., padding areas), and these can cause structures that are
+``equal'' (i.e., all fields have the same values) to fail to map to
+the same value in the x-kernel
+ .
+<P>
+<H3><A NAME=SECTION00073300000000000000> Active and Passive Maps</A></H3>
+<A NAME=active_passive_maps>&#160;</A>
+<P>
+Protocols generally maintain two maps: an active map and a passive
+map.  Active maps are used to map keys found in incoming messages into
+the session that will process the message.  Thus, the active map holds
+information about the set of currently active connections.  Passive
+maps are used to bind keys to Enable objects
+(Section <A HREF="node8.html#enable_objs">2.1.2</A>), thereby allowing a protocol to create a
+session when a message that is part of a new connection arrives.
+Typically, a protocol binds an active key to a session in its 
+xOpen routine, and a passive key to an enable object in its 
+xOpenEnable routine.  These bindings are then used in the 
+protocol's xDemux routine.
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html918 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html916 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html912 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html920 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html921 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html919 HREF="node32.html"> Thread Library</A>
+<B>Up:</B> <A NAME=tex2html917 HREF="node28.html"> Map Library</A>
+<B> Previous:</B> <A NAME=tex2html913 HREF="node30.html"> Map Operations</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

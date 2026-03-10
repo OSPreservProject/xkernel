@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Troubleshooting</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Troubleshooting">
+<meta name="keywords" value="begin">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html27 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html25 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html19 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>         <BR>
+<B> Next:</B> <A NAME=tex2html28 HREF="node3.html"> Other Things to </A>
+<B>Up:</B> <A NAME=tex2html26 HREF="begin.html">Getting Started with the </A>
+<B> Previous:</B> <A NAME=tex2html20 HREF="node1.html"> Ten Step Process</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00020000000000000000> Troubleshooting</A></H1>
+<P>
+Many of the problems encountered when running an <i>x</i>-kernel  turn out to be
+configuration problems. The following are three of the most common
+symptoms, and some things you might try if these symptoms occur.
+<P>
+<UL><LI>
+The <i>x</i>-kernel  aborts with the message
+<blockquote> <tt>could not open protocol table file prottbl</tt><BR>
+<tt>...</tt>
+</blockquote>
+Make sure you edited the last line of <tt>graph.comp</tt> correctly in
+step 5, and that <tt>/usr/xkernel/etc/prottbl.std</tt> exists and is
+readable.
+<P>
+<LI>
+The <i>x</i>-kernel  hangs (doesn't abort) and repeatedly prints out the message
+<blockquote> <tt>ARP: Could not get my ip address for interface eth (still trying)</tt>
+</blockquote>
+Make sure you edited the two <tt>rom</tt> files correctly in step 6, and
+that you started the server on machine <b>A</b> and the client on machine
+<b>B</b> in step 10.
+<P>
+<LI>
+Both the client and server initialize, but then seem to hang. You
+will know that the server has successfully initialized when it prints
+the message
+<blockquote> <tt>tcp timing test</tt><BR>
+<tt>I am the server</tt>
+</blockquote>
+and that the client has successfully initialized when it prints
+the message
+<blockquote> <tt>tcp timing test</tt><BR>
+<tt>I am the client</tt><BR>
+<tt>Sending (1) ...</tt><BR>
+<tt>msg lengh: 1</tt>
+</blockquote>
+Make sure you edited the two <tt>rom</tt> files correctly in step 6.
+<P>
+</UL><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Sat Jul  5 10:50:07 MST 1997</I>
+</ADDRESS>
+</BODY>

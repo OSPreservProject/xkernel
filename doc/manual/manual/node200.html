@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Build Procedure</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Build Procedure">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3289 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3287 HREF="node194.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3281 HREF="node199.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3291 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3292 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3290 HREF="node201.html"> Examples</A>
+<B>Up:</B> <A NAME=tex2html3288 HREF="node194.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3282 HREF="node199.html"> ROM Files</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000135000000000000000> Build Procedure</A></H2>
+<A NAME=build_proc>&#160;</A>
+<P>
+Once you have edited the <tt>
+  graph.comp</tt> file to include all
+protocols and device drivers to be configured into the <i> x</i>-kernel
+ , an
+instance of the <i> x</i>-kernel
+  can be built.  Execute the following steps.
+(The protocol table and ROM files can be specified and even changed at
+a later time because they are read at runtime.)
+<P>
+<OL><LI>
+Put <tt>
+  /usr/xkernel/bin/BINTYPE</tt> and <tt>
+  /usr/xkernel/bin</tt> in
+your search path, where <tt>
+  BINTYPE</tt> is one of <tt>
+  sunos-sparc</tt>,
+<tt>
+  solaris-sparc</tt>, <tt>
+  osf1-alpha</tt>, <tt>
+  scout-alpha</tt>, <tt>
+<P>
+linux-i386</tt> or <tt>
+  irix-mips</tt>.
+<P>
+These must occur before <tt>
+  /bin</tt> and <tt>
+  /usr/bin</tt>.  This allows
+use of the version of <tt>
+  make</tt> distributed with the <i> x</i>-kernel
+  (GNU make
+v. 3.66), which is included in the <tt>
+  BINTYPE</tt> directory, rather
+than the standard Unix <tt>
+  make</tt>.
+<P>
+<LI>
+Modify the Makefile in the build directory.  The variable <tt>
+  XRT</tt>
+in this Makefile must be a path to the root of the <i> x</i>-kernel
+  source tree;
+e.g., <tt>
+  /usr/xkernel</tt>.  The <i> x</i>-kernel
+  uses a trace package to generate
+debugging information; to enable the tracing facility, set the
+Makefile variable <tt>
+  HOWTOCOMPILE</tt> to <tt>
+  DEBUG</tt>.  To obtain
+accurate performance timings, variable <tt>
+  HOWTOCOMPILE</tt> should be
+assigned <tt>
+  OPTIMIZE</tt>.  This causes all trace of tracing code to be
+eliminated from the kernel.
+<P>
+<LI>
+Type: <tt>
+  make compose</tt>
+<P>
+If this is the first time <tt>
+  make compose</tt> has been run, you may
+see what appear to be error messages about missing files, such as
+<tt>
+  Makefile.local</tt> and <tt>
+  DEPS/Makedep.*</tt>.  These warnings can
+be ignored, since these files will be created by the running of <tt>
+<P>
+make compose</tt>.
+<P>
+<LI>
+Type: <tt>
+  make depend</tt>
+<P>
+<LI>
+Type: <tt>
+  make</tt>
+<P>
+</OL>
+<P>
+Object files will be placed in a subdirectory of the <tt>
+  OBJS</tt>
+directory, whose name reflects the chosen configuration and platform
+(<tt>
+  UL-DEBUG-sunos-sparc</tt>, <tt>
+  SA-OPTIMIZE-solaris-sparc</tt>, etc.).
+Object files are stored similarly throughout the <i> x</i>-kernel
+  hierarchy.  The
+final <i> x</i>-kernel
+  executable (<tt>
+  xkernel</tt>) will be placed in your build
+directory.
+<P>
+Steps 3 through 5 must be repeated whenever you change the <tt>
+<P>
+graph.comp</tt> file.  If the Makefile is changed, only step 5 must be
+repeated.  Changes to the protocol tables and ROM files do not
+require rebuilding tke <i> x</i>-kernel
+ .
+<P>
+<BR> <HR><A NAME=tex2html3289 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3287 HREF="node194.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3281 HREF="node199.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3291 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3292 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3290 HREF="node201.html"> Examples</A>
+<B>Up:</B> <A NAME=tex2html3288 HREF="node194.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3282 HREF="node199.html"> ROM Files</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

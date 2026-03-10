@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Participant Addresses</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Participant Addresses">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html263 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html261 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html255 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html265 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html264 HREF="node16.html"> Relative Protocol Numbers</A>
+<B>Up:</B> <A NAME=tex2html262 HREF="node14.html"> Participant Library</A>
+<B> Previous:</B> <A NAME=tex2html256 HREF="node14.html"> Participant Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00051000000000000000> Participant Addresses</A></H2>
+<P>
+Each element of a participant array is actually not just an address,
+but a <em> stack</em> of addresses; each address in the stack is a byte
+string of some length.  The motivation for using a stack of addresses
+to identify each participant will become clear in a moment.  For now,
+here are the four operations for manipulating participant addresses
+provided by the participant library:
+<P>
+<blockquote>  void partInit(Part *participants, int number)<BR> 
+<BR> 
+ int partLength(Part *participants)<BR> 
+<BR> 
+ void partPush(Part *participant, char *address, int length)<BR> 
+<BR> 
+ char *partPop(Part *participant)<BR> 
+</blockquote>
+<P>
+The first operation initializes a participant list that is to hold the
+address stacks for the specified  number of participants.  For a
+typical one-to-one channel,  number is two. The second operation
+returns the number of participants in the participant list; e.g., two.
+<P>
+The third and fourth operations are used to add (remove) addresses to
+(from) the address stack of a single  participant.  
+partPush pushes the specified  address of  length bytes
+onto the stack, while  partPop pops the next address off the
+stack.  Giving a  length of 0 to  partPush denotes a
+special <i> wildcard</i> address, indicating to the low-level protocol
+that it is free to substitute any meaningful value.  This could be
+used, for example, to allow a server to accept connections from any
+client.   partPop does not include a length field since the
+returned address is a NULL-terminated character string.
+<P>
+Now to the question of why each participant is identified by a stack
+of addresses. The short answer is that addresses are too complicated
+to be stored as a simple byte string. To see why, consider the
+following.  First, each protocol expects participants to identify
+themselves and their peers with a compound address of the form
+<IMG  ALIGN=MIDDLE ALT="" SRC="img11.gif">demux key, host address<IMG  ALIGN=MIDDLE ALT="" SRC="img12.gif">. Second, each protocol
+defines its own notion of what participant addresses should look like.
+That is, when high-level protocol HLP opens a channel (session) via
+low-level protocol LLP, it identifies its peer according to LLP's
+definition of addresses. Third, while all protocols define what they
+expect in the form of a demux key, only a few protocols are in the
+business of defining network addresses for hosts.  (IP is the only
+such protocol in the Internet protocol suite.) Thus, so as not to
+overly restrict the type of addresses accepted by any one
+protocol---thereby making it possible to flexibly configure different
+protocols on top of each other---the <b>x</b>-kernel allows protocols to
+<i> under specify</i> the form of addresses they accept.
+<P>
+Practically speaking, this means that at the top of the protocol
+graph, the application identifies each participant by first pushing a
+host address onto the participant stack, and then pushing a demux key
+that will be understood by the topmost protocol onto the stack. The
+topmost protocol then pops off the first component (the demux key), but
+only pops the host address off the stack if it is interested in
+defining its own notion of a host address. Suppose it is not. Then,
+the protocol pushes a new demux key onto the stack---one that is
+meaningful to the protocol upon which it depends---and opens that
+protocol. It never sees, nor cares about, the type of the host address.
+This happens all the way down the protocol graph---pop off the demux
+key and replace it with a demux key that the next lower level will
+understand---until a protocol that cares about host addresses is
+encountered. Such a protocol pops both the demux key <b> and</b> the
+host address off the address stack, translates the host address into
+some lower-level host address, and pushes this new host address, along
+with a new demux key, onto the stack.
+<P>
+In other words, no protocol is restricted to to being composed with
+protocols that expect a certain type of host address; that is, the
+protocol is under specified. Another way of saying this is that
+address stacks allow protocols to be <i> polymorphic</i> with respect to
+addresses it never examines.
+<P>
+<BR> <HR><A NAME=tex2html263 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html261 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html255 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html265 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html264 HREF="node16.html"> Relative Protocol Numbers</A>
+<B>Up:</B> <A NAME=tex2html262 HREF="node14.html"> Participant Library</A>
+<B> Previous:</B> <A NAME=tex2html256 HREF="node14.html"> Participant Library</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

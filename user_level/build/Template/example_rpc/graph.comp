@@ -1,0 +1,38 @@
+#
+# x-kernel v3.3
+#
+# Copyright (c) 1996,1993,1991,1990  Arizona Board of Regents
+#
+# This is an example graph.comp file that exercises the xkernel's
+# RPC stack.
+#
+
+@;
+
+name=simeth;
+name=eth     protocols=simeth;
+name=arp     protocols=eth;
+name=vnet    protocols=eth,arp;
+name=ip      protocols=vnet;
+name=icmp    protocols=ip;
+name=blast   protocols=ip;
+
+# add the following 3 lines and comment out next 2 to include VSIZE
+# known bug: xkernel hangs with VSIZE when compiled in OPTIMIZED mode
+#name=vsize   protocols=ip,blast;
+#name=bidctl  protocols=vsize;
+#name=bid     protocols=vsize,bidctl;
+
+name=bidctl  protocols=blast;
+name=bid     protocols=blast,bidctl;
+
+name=chan    protocols=bid,bidctl;
+name=vchan   protocols=chan;
+#name=chantest protocols=vchan;
+name=select protocols=vchan;
+name=xrpctest protocols=select;
+
+@;
+
+name=prottest trace=TR_MAJOR_EVENTS;
+prottbl=/cs/x33/etc/prottbl.std;

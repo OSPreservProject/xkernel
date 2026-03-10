@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> IRIXETH</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" IRIXETH">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1739 HREF="node97.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1737 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1731 HREF="node95.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1741 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1742 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1740 HREF="node97.html"> IRIXFDDI</A>
+<B>Up:</B> <A NAME=tex2html1738 HREF="node94.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html1732 HREF="node95.html"> ETHPKT</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000182000000000000000> IRIXETH</A></H2>
+<P>
+<A NAME=3075></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+IRIXETH (Raw Ethernet Driver (IRIX platform))
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+IRIXETH is a user-space x-kernel
+  ethernet driver that sends and receives
+messages using IRIX raw sockets.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+IRIXETH places and receives packets directly on the wire using the SGI
+raw socket interface.  Using raw sockets is a priviledged operation,
+so the user must be root or the running xkernel must be owned by root
+and have the suid bit set.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+IRIXETH is in the ANCHOR realm, supporting the ethernet driver interface
+described in ETH.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+IRIXETH supports the ethernet driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>MAC_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMETH driver.  IRIXETH has no need of this and simply consumes the
+control operation.
+<DL ><DT>Input:
+<DD> <tt>XObj /* ARP protocol object */ </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>MAC_DUMP_STATS:</tt>
+<DD>
+If IRIXETH or PACKET_STATS have been defined when the module is
+compiled (the default), this causes the driver to print out relevant
+statistics such as packets sent and received, broadcasts sent, errors, etc.
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>EXTERNAL INTERFACE</H5></b><BR>
+<P>
+IRIXETH adheres to the external interface defined by ETH.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+IRIXETH requires no lower protocol.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+IRIXETH recognizes the following ROM options:
+<P>
+<P>
+<tt>irixeth mmmm nnnn</tt>:
+This instantiation of irixeth should use IRIX raw socket send port
+mmmm and receive port nnnn.  There must be such a line for each 
+instantiation of IRIXETH in the x-kernel
+ .
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Jim Doyle
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

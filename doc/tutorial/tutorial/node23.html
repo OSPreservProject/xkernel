@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Demultiplexing Incoming Messages</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Demultiplexing Incoming Messages">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html356 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html354 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html348 HREF="node22.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html358 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html357 HREF="node24.html"> Sending and Receiving </A>
+<B>Up:</B> <A NAME=tex2html355 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html349 HREF="node22.html"> Opening Connections</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00084000000000000000> Demultiplexing Incoming Messages</A></H2>
+<A NAME=demuxing>&#160;</A>
+<P>
+Function  aspDemux is called indirectly through  xDemux by
+an IP session to pass an incoming message up to ASP. (More generally,
+it could be called by any low level protocol configured below ASP, but
+this will usually be IP.) This function extracts the header
+information from the message, and then demultiplexes the message to
+the appropriate session as follows.  First,  aspDemux consults
+the protocol's active map to see if an existing session exists for the
+ASP channel to which the message belongs.  If such a session exists,
+the message is passed to that session via the  xPop operation.
+If it does not exist,  aspDemux then checks the passive map to
+see if the message is addressed to a port on which a high level
+session has performed an <i> xOpenEnable</i>.  If the port is found in
+the passive map, a new session is created---by invoking 
+aspCreateSessn---and the message is dispatched to that session.  If
+an appropriate entry is not found in either the active or passive
+maps, the message is discarded.
+<P>
+<PRE>static XkReturn
+aspDemux(Protl self, Sessn lls, Msg *dg)
+{
+    char       *buf;
+    ASPhdr     h;
+    ActiveId   activeid;
+    ProtlState *pstate = (ProtlState *)self-&gt;state;
+    Sessn      s;
+    PassiveId  passiveid;
+    Enable     *e;
+
+    /* extract the header from the message */
+    buf = msgPop(dg, HLEN);
+    if (buf == NULL)
+        return XK_FAILURE;
+    aspHdrLoad(&amp;h, buf, HLEN);
+
+    /* construct a demux key from the header */
+    bzero((char *)&amp;activeid, sizeof(activeid));
+    activeid.lls        = lls;
+    activeid.localport  = h.dport;
+    activeid.remoteport = h.sport;
+
+    /* see if demux key is in the active map */
+    if (mapResolve(pstate-&gt;activemap, &amp;activeid, (void **)&amp;s) == XK_FAILURE) {
+        /* didn't find an active session, so check passive map */
+        passiveid = h.dport;
+        if (mapResolve(pstate-&gt;passivemap, &amp;passiveid, (void **)&amp;e) ==
+                XK_FAILURE) {
+            /* drop the message */
+            return XK_SUCCESS;
+        }
+
+        /* port was enabled, so create a new session and inform hlp */
+        s = aspCreateSessn(self, e-&gt;hlp, e-&gt;hlpType, &amp;activeid);
+        if (s == ERR_SESSN)
+            return XK_SUCCESS;
+        xDuplicate(lls);
+        xOpenDone(e-&gt;hlp, self, s);
+    }
+
+    /* found (or created) an appropriate session, so pop to it */
+    return xPop(s, lls, dg, &amp;h);
+}
+</PRE>
+<P>
+The call to  xDuplicate near the end of  aspDemux is
+necessary to increment the reference count on the newly created
+session. More on reference counts in Section <A HREF="node27.html#refcnt_sessns">8</A>.
+<P>
+Subroutine  aspHdrLoad is responsible for converting the fields
+in the ASP header from network byte order into the local host's byte
+order. It uses the library routine  ntohs, which stand for
+network-to-host-short. A counterpart routine---
+aspHdrStore---performs the opposite conversion; it translates host
+byte order to network byte order. This latter routine is used when
+preparing a message for transmission, as discussed in the next
+subsection. Notice that both routines simultaneously swap bytes and
+copy the header between the message and the template.
+<P>
+<PRE>static long
+aspHdrLoad(ASPhdr *hdr, char *src, long len)
+{
+    /* copy from src to hdr, then convert network byte order to hsot order */
+    bcopy(src, (char *)hdr, HLEN);
+    hdr-&gt;ulen  = ntohs(hdr-&gt;ulen);
+    hdr-&gt;sport = ntohs(hdr-&gt;sport);
+    hdr-&gt;dport = ntohs(hdr-&gt;dport);
+    return HLEN;
+}
+
+static void
+aspHdrStore(ASPhdr *hdr, char *dst, long len)
+{
+    /* convert host byte order to network order, then copy from hdr to dst */
+    /* (note: argument 'hdr' is changed by the following code) */
+    hdr-&gt;ulen  = htons(hdr-&gt;ulen);
+    hdr-&gt;sport = htons(hdr-&gt;sport);
+    hdr-&gt;dport = htons(hdr-&gt;dport);
+    bcopy((char *)hdr, dst, HLEN);
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

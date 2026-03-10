@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> xTrace</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" xTrace">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2561 HREF="node145.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2559 HREF="node143.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2553 HREF="node143.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2563 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2564 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2562 HREF="node145.html"> xTracePxTraceS</A>
+<B>Up:</B> <A NAME=tex2html2560 HREF="node143.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2554 HREF="node143.html"> Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00092100000000000000> xTrace</A></H3>
+<A NAME=xTrace>&#160;</A>
+<A NAME=1280>&#160;</A>
+<P>
+The <tt>
+  xTrace</tt><b>n</b> macros take <b>n</b> arguments (where 0 <b>&lt;</b>= <b>n</b> <b>&lt;</b>= 6)
+in addition to the variables <tt>
+  tracevar</tt>, <tt>
+  tracelevel</tt>, and
+<tt>
+  formatstring</tt>.  <tt>
+  tracevar</tt> is a name associated with the
+protocol or subsystem being traced.  <tt>
+  tracelevel</tt> is compared to
+the value of the trace variable to determine at runtime if the trace
+statement should be printed.  <tt>
+  formatstring</tt> is a <tt>
+<P>
+printf</tt>-style formatting statement.
+<P>
+Each protocol has a trace variable based on the protocol name with
+``trace'' prepended and ``p'' appended; e.g., udp has trace variable
+<tt>
+  traceudpp</tt>.  In addition to protocol tracing, there are <i> x</i>-kernel
+ 
+trace variables for subsystems: e.g., init, processswitch, protocol,
+processcreation, event, msg and ptbl.  These are defined in the file
+<tt>
+  xkernel/include/xk_debug.h</tt>.
+<P>
+Note that the trace facility automatically supplies a newline at the
+end of the trace message, therefore the supplied format string need
+not.  Also, the trace facility prepends ``trace'' to the <tt>
+<P>
+tracevar</tt> argument passed in.  Thus, the first argument must be the
+protocol name with only ``p'' appended; e.g., <tt>
+  udpp</tt> for udp.
+Because of this prepending, there should be no whitespace preceding a
+trace variable name in any tracing statement.  Whitespace will cause
+errors in the macro expansion and result in compilation errors.
+<P>
+<P>
+<tt>
+  xTrace<b>n</b>(int tracevar, int tracelevel, char *formatstring, args, ...)</tt>
+<P>
+<P>
+For example:
+<P>
+<PRE>    int traceudpp;
+
+    xTrace2(udpp, TR_ERRORS, &quot;input port %d output port %d&quot;, inp, outp);
+</PRE>
+<P>
+will print the trace message if the <i> x</i>-kernel
+  was built in DEBUG mode (see
+Section <A HREF="node194.html#config">12</A> and if <tt>
+  TR_ERRORS</tt> <b>&lt;</b>= <tt>
+  traceudpp</tt>.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

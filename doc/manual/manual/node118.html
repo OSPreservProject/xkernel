@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> mapBind</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" mapBind">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2229 HREF="node119.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2227 HREF="node116.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2221 HREF="node117.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2231 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2232 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2230 HREF="node119.html"> mapResolve</A>
+<B>Up:</B> <A NAME=tex2html2228 HREF="node116.html"> Map Operations</A>
+<B> Previous:</B> <A NAME=tex2html2222 HREF="node117.html"> mapCreate</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00072200000000000000> mapBind</A></H3>
+<A NAME=mapBind>&#160;</A>
+<A NAME=1054>&#160;</A>
+<P>
+Adds a binding of external <tt>
+  key</tt> to internal <tt>
+  id</tt> to <tt>
+<P>
+map</tt>.  The binding will be done with <tt>
+  keySize</tt> bytes of what
+<tt>
+  key</tt> points to, where <tt>
+  keySize</tt> is the parameter that was
+used in the <tt>
+  mapCreate</tt> call.  The return value uniquely
+identifies this binding; it can later be given as an argument to <tt>
+<P>
+mapRemoveBinding</tt>.  A return value of <tt>
+  ERR_BIND</tt> indicates that
+the <tt>
+  key</tt> is already bound in the map to a different <tt>
+  id</tt>.
+If the <tt>
+  key</tt> is already bound to the same <tt>
+  id</tt>, that binding
+is returned.
+<P>
+<P>
+<tt>
+  Binding mapBind(Map map, void *key, void *id)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

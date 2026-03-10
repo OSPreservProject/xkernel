@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Map Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Map Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html908 HREF="node31.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html906 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html900 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html910 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html911 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html909 HREF="node31.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html907 HREF="node28.html"> Map Library</A>
+<B> Previous:</B> <A NAME=tex2html901 HREF="node29.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00072000000000000000> Map Operations</A></H2>
+<A NAME=map_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION00072100000000000000> mapCreate</A></H3>
+<A NAME=mapCreate>&#160;</A>
+<A NAME=1007></A>
+<P>
+Creates a map with table_len elements in it.  External keys
+bound in this map are keySize bytes long.  The maximum value
+for the key size is MAX_MAP_KEY_SIZE, currently 100 bytes.
+Programmers should normally use <i>sizeof(structuretype)</i> as the key
+size to facilitate platform independence.  Note that maps never
+overflow, but they perform best if table_len is chosen so that
+the map is at most 50-80% full. Returns 0 if the map could not be
+created.
+<P>
+<P>
+Map mapCreate(int table_len, int keySize)
+<P>
+<H3><A NAME=SECTION00072200000000000000> mapBind</A></H3>
+<A NAME=mapBind>&#160;</A>
+<A NAME=1015></A>
+<P>
+Adds a binding of external key to internal id to 
+map.  The binding will be done with keySize bytes of what
+key points to, where keySize is the parameter that was
+used in the mapCreate call.  The return value uniquely
+identifies this binding; it can later be given as an argument to 
+mapRemoveBinding.  A return value of ERR_BIND indicates that
+the key is already bound in the map to a different id.
+If the key is already bound to the same id, that binding
+is returned.
+<P>
+<P>
+Binding mapBind(Map map, void *key, void *id)
+<P>
+<H3><A NAME=SECTION00072300000000000000> mapResolve</A></H3>
+<A NAME=mapResolve>&#160;</A>
+<A NAME=1032></A>
+<P>
+Looks for the internal id bound to the external key in
+map.  The resolution will be done with keySize bytes
+of what key points to, where keySize is the parameter
+that was used in the mapCreate call.  If a binding is found,
+*id is assigned the value of the internal identifier and 
+XK_SUCCESS is returned.  If no appropriate binding is found, 
+mapResolve returns XK_FAILURE.  If id is NULL, only
+the error code is returned.
+<P>
+<P>
+XkReturn mapResolve(Map map, void *key, void **id)
+<P>
+<H3><A NAME=SECTION00072400000000000000> mapRemoveBinding</A></H3>
+<A NAME=mapRemoveBinding>&#160;</A>
+<A NAME=1048></A>
+<P>
+Removes binding bind from map.  Returns 
+XK_FAILURE if the item is not in the map.
+<P>
+<P>
+XkReturn mapRemoveBinding(Map map, Binding bind)
+<P>
+<H3><A NAME=SECTION00072500000000000000> mapRemoveKey</A></H3>
+<A NAME=mapRemoveKey>&#160;</A>
+<A NAME=1055></A>
+<P>
+Removes binding of the association key from the map.
+This is the inverse of mapBind.  Returns XK_FAILURE if
+the item is not in the map.
+<P>
+<P>
+XkReturn mapRemoveKey(Map map, void *key)
+<P>
+<H3><A NAME=SECTION00072600000000000000> mapClose</A></H3>
+<A NAME=mapClose>&#160;</A>
+<A NAME=1063></A>
+<P>
+Destroys map and frees its space.  Any elements left in the map
+will be unbound before the map is destroyed.
+<P>
+<P>
+void mapClose(Map map)
+<P>
+<H3><A NAME=SECTION00072700000000000000> mapForEach</A></H3>
+<A NAME=mapForEach>&#160;</A>
+<A NAME=1068></A>
+<P>
+Allows iterative access to the entries of a map by the provided
+callback function func.  Each call to mapForEach puts
+the external key and its internal id into arguments passed the
+function func.  The third argument passed to func is the
+supplied value arg.  As long as the flag MFE_CONTINUE
+is set in the callback function's return value and there are
+unprocessed keys, mapForEach will continue to call func.
+<P>
+If the flag MFE_REMOVE is set in the return value of the
+callback function, mapForEach will remove the entry from the
+map after the user function returns and before it is called with the
+next map entry.  This is the only correct way to remove the
+``current'' map entry during a mapForEach operation.  If the
+user callback function attempts to remove the ``current'' entry
+directly (via mapRemoveBinding or mapRemoveKey), the
+result is unpredictable and may result in system crashes.
+<P>
+It is currently possible to remove entries other than the ``current''
+entry from within the callback function.  However, we strongly
+discourage such use as its correctness depends on implementation
+details that may change in future versions of the x-kernel
+ .
+<P>
+New map entries added in the middle of a mapForEach iteration
+may or may not show up during that iteration.  Map manipulations
+within a mapForEach user function are generally not
+recommended.
+<P>
+MFE_REMOVE and MFE_CONTINUE are binary flags which may
+be combined using bitwise OR.  The order in which keys are returned
+depends on the internal structure of the map.
+<P>
+<P>
+void mapForEach(Map map, MapForEachFun func, void *arg)
+<P>
+<P>
+typedef int MapForEachFun(void *key, void *id, void *arg)
+<P>
+<BR> <HR><A NAME=tex2html908 HREF="node31.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html906 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html900 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html910 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html911 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html909 HREF="node31.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html907 HREF="node28.html"> Map Library</A>
+<B> Previous:</B> <A NAME=tex2html901 HREF="node29.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

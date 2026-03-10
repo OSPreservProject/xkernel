@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Synchrony, Timeouts, and Blocking</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Synchrony, Timeouts, and Blocking">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html517 HREF="node38.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html515 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html509 HREF="node36.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html519 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html518 HREF="node38.html"> Purely Synchronous Protocol</A>
+<B>Up:</B> <A NAME=tex2html516 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html510 HREF="node36.html"> Reassembly</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000103000000000000000> Synchrony, Timeouts, and Blocking</A></H2>
+<P>
+We now show an example of a hybrid protocol, named CHAN, that turns an
+underlying asynchronous communication service into a synchronous
+communication service. That is, CHAN supports the 
+xPush/xDemux/xPop from below, and the 
+xCall/xCallDemux/xCallPop from above. CHAN is also interesting
+because it illustrates how timeouts are scheduled in the <i> x</i>-kernel
+ , and
+how how a protocol blocks, waiting for a reply message.
+<P>
+CHAN supports request/reply channels between a pair of hosts. The
+client sends a request message on a channel and blocks waiting for a
+reply message.  The server accepts the request message and responds
+with a reply message. The protocol defines two key data structures:
+ ChanHdr and  ChanState.  Both of these data structures
+are defined in a private  .h file (e.g., 
+chan_internal.h), rather than the  chan.h file included by
+other protocols.
+<P>
+The fields in  ChanHdr are fairly straightforward.  The 
+Type field specifies the type of the message; in this case, the
+possible types are  REQ, REP, ACK and  PROBE. The 
+ProtNum field identifies the high-level protocol that depends on
+CHAN.  The  CID field uniquely identifies the logical channel to
+which this message belongs.  This is a 16-bit field, meaning that CHAN
+supports up to 64K concurrent request/reply transactions between any
+pair of hosts.  The  MID field uniquely identifies each
+request/reply pair; the reply message has the same  MID as the
+request. Finally, the  BID field gives the <i> boot id</i> for the
+host. A machine's boot id is a number that is incremented each time
+the machine reboots; this number is read from disk, incremented, and
+written back to disk during the machine's startup procedure. This
+number is then put in every message sent by that host.
+<P>
+The fields in  ChanState will be explained by the code that
+follows. The one thing to note at this point is that  ChanState
+includes a  hdr_template field, which is a copy of the CHAN
+header. Many of the fields in the CHAN header remain the same for all
+messages sent out over this channel.  These fields are filled in when
+the channel is created (not shown); only the fields that change are
+modified before a given message is transmitted.
+<P>
+<PRE>typedef struct {
+    u_short Type;       /* message type: REQ, REP, ACK, PROBE */
+    u_short CID;        /* unique channel id */
+    int     MID;        /* unique message id */
+    int     BID;        /* unique boot id */
+    int     Length;     /* length of message */
+    int     ProtNum;    /* high-level protocol number */
+} ChanHdr;
+
+typedef struct {
+    u_char    type;             /* type of session: CLIENT or SERVER */
+    u_char    status;           /* status of session: BUSY or IDLE */
+    Event     event;            /* place to save timeout event */
+    int       retries;          /* number of times retransmitted */
+    int       timeout;          /* timeout value */
+    XkReturn  ret_val;          /* place to save return value */
+    Msg       *request;         /* place to save request message */
+    Msg       *reply;           /* place to save reply message */
+    Semaphore reply_sem;        /* semaphore the client blocks on */
+    int       mid;              /* message id for this channel */
+    int       bid;              /* boot id for this channel */
+    ChanHdr   hdr_template;     /* header template for this channel */
+} ChanState;
+</PRE>
+<P>
+The CHAN-specific implementation of  xCall is given by the
+following routine, named  chanCall. The first thing to notice is
+that  ChanState includes a field named  status that
+indicates whether or not this channel is being used. If the channel is
+currently in use, then  chanCall returns failure.
+<P>
+The next thing to notice about  chanCall is that after filling
+out the message header and transmitting the request message, the
+calling process is blocked on a semaphore ( reply_sem); 
+semWait is the <b>x</b>-kernel semaphore operation introduced in
+Section <A HREF="node3.html#secupi">2</A>.  When the reply message eventually arrives, it
+is processed by CHAN's  xPop routine (see below), which copies
+the reply message into state variable  reply, and signals this
+blocked process. The process then returns. Should the reply message
+not arrive, then timeout routine  retransmit is called (see
+below). This event is scheduled in the body of  chanCall.
+<P>
+<PRE>static XkReturn
+chanCall(Sessn self, Msg *msg, Msg *rmsg)
+{
+    ChanState *state = (ChanState *)self-&gt;state;
+    ChanHdr   *hdr;
+    char      *buf;
+
+    /* ensure only one transaction per channel */
+    if (state-&gt;status != IDLE)
+        return XK_FAILURE;
+    state-&gt;status = BUSY;
+
+    /* save a copy of request msg and pointer to reply msg*/
+    msgConstructCopy(&amp;state-&gt;request, msg);
+    state-&gt;reply = rmsg;
+
+    /* fill out header fields */
+    hdr = state-&gt;hdr_template;
+    hdr-&gt;Length = msgLength(msg);
+    if (state-&gt;mid == MAX_MID)
+        state-&gt;mid = 0;
+    hdr-&gt;MID = ++state-&gt;mid;
+
+    /* attach header to msg and send it */
+    buf = msgPush(msg, HDR_LEN);
+    chan_hdr_store(hdr, buf, HDR_LEN);
+    xPush(xGetDown(self, 0), msg);
+
+    /* schedule first timeout event */
+    state-&gt;retries = 1;
+    state-&gt;event   = evSchedule(retransmit, self, state-&gt;timeout);
+
+    /* wait for the reply msg */
+    semWait(&amp;state-&gt;reply_sem);
+
+    /* clean up state and return */
+    flush_msg(state-&gt;request);
+    state-&gt;status = IDLE;
+    return state-&gt;ret_val;
+}
+</PRE>
+<P>
+The next routine ( retransmit) is called whenever the retransmit
+timer fires. It is scheduled for the first time in  chanCall,
+but each time it is called, it reschedules itself. Once the request
+message has been retransmitted four times, CHAN gives up: it sets the
+return value to  XK_FAILURE and wakes up the blocked client
+process.  Finally, the reason  retransmit first checks to see if
+the event was cancelled is that there is a potential race condition
+between when  evCancel is invoked and when the event actually
+executes.  Note that each time  retransmit executes and sends
+another copy of the request message, it needs to re-save the message
+in state variable  request. This is because each time a protocol
+calls the  xPush operation on a message, it loses its reference
+to the message.
+<P>
+<PRE>static void
+retransmit(Event ev, int *arg)
+{
+    Sessn     s = (Sessn)arg;
+    ChanState *state = (ChanState *)s-&gt;state;
+    Msg       tmp;
+
+    /* see if event was cancelled */
+    if (evIsCancelled(ev))
+        return;
+
+    /* unblock the client process if we have retried 4 times */
+    if (++state-&gt;retries &gt; 4) {
+       state-&gt;ret_val = XK_FAILURE;
+       semSignal(state-&gt;rep_sem);
+       return;
+    }
+
+    /* retransmit request message */
+    msgConstructCopy(&amp;tmp, &amp;state-&gt;request);
+    xPush(xGetDown(s, 0), &amp;tmp);
+
+    /* reschedule event with exponential backoff */
+    evDetach(state-&gt;event);
+    state-&gt;timeout = 2*state-&gt;timeout;
+    state-&gt;event = evSchedule(retransmit, s, state-&gt;timeout);
+}
+</PRE>
+<P>
+CHAN's  chanPop routine is very simple. This is because CHAN is
+an asymmetric protocol: the code that implements CHAN on the client
+machine is completely distinct from the code that implements CHAN on
+the server machine. In fact, any given CHAN session will always be a
+purely client session or a purely server session, and this fact is
+stored in a session state variable ( type). Thus, all 
+chanPop does is check to see whether it is a server session (one that
+expects  REQ messages), or a client session (one that expects
+ REP messages), and calls the appropriate client- or
+server-specific routine. In this case, we show only the
+client-specific routine.
+<P>
+<PRE>static XkReturn
+chanPop(Sessn self, Sessn lls, Msg *msg, void *inHdr)
+{
+    /* see if this is a CLIENT or SERVER session */
+    if (self-&gt;state-&gt;type == SERVER)
+        return(chanServerPop(self, lls, msg, inHdr));
+    else
+        return(chanClientPop(self, lls, msg, inHdr));
+}
+</PRE>
+<P>
+The client-specific pop routine ( chanClientPop) is given below.
+This routine first checks to see if it has received the expected
+message, for example, that it has the right  MID, the right
+ BID, and is of type  REP or  ACK. This check is
+made in subroutine  clnt_msg_ok (not shown). If it is a valid
+acknowledgment message, then  chanClientPop cancels the
+retransmit timer and schedules the probe timer. The probe timer is not
+shown, but would be similar to the retransmit timer given above. If
+the message is a valid reply, then  chanClientPop cancels the
+retransmit timer, saves a copy of the reply message in state variable
+ reply, and wakes up the blocked client process. It is this
+client process that actually returns the reply message to the
+high-level protocol; the process that called  chanClientPop
+simply returns back down the protocol stack.
+<P>
+<PRE>static XkReturn
+chanClientPop(Sessn self, Sessn lls, Msg *msg, void *inHdr)
+{
+    ChanState *state = (ChanState *)self-&gt;state;
+    ChanHdr   *hdr = (ChanHdr *)inHdr;
+
+    /* verify correctness of msg header */
+    if (!clnt_msg_ok(state, hdr))
+        return XK_FAILURE;
+
+    /* cancel retransmit timeout event */
+    evCancel(state-&gt;event);
+
+    /* if this is an ACK, then schedule PROBE timer and exit*/
+    if (hdr-&gt;Type == ACK) {
+       state-&gt;event = evSchedule(probe, s, PROBE);
+       return XK_SUCCESS;
+    }
+
+    /* msg must be a REP, so save it and signal blocked client process */
+    msgAssign(state-&gt;reply, msg);
+    state-&gt;ret_val = XK_SUCCESS;
+    semSignal(&amp;state-&gt;reply_sem);
+
+    return XK_SUCCESS;
+}
+</PRE>
+<P>
+<BR> <HR><A NAME=tex2html517 HREF="node38.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html515 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html509 HREF="node36.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html519 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html518 HREF="node38.html"> Purely Synchronous Protocol</A>
+<B>Up:</B> <A NAME=tex2html516 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html510 HREF="node36.html"> Reassembly</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

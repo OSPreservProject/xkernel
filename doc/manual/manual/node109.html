@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> evDump</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" evDump">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2102 HREF="node110.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2100 HREF="node104.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2096 HREF="node108.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2104 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2105 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2103 HREF="node110.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html2101 HREF="node104.html"> Event Operations</A>
+<B> Previous:</B> <A NAME=tex2html2097 HREF="node108.html"> evIsCancelled</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00062500000000000000> evDump</A></H3>
+<A NAME=evDump>&#160;</A>
+<A NAME=997>&#160;</A>
+<P>
+Displays a <tt>
+  ps</tt>-style listing of <i> x</i>-kernel
+  threads when the <i> x</i>-kernel
+  is
+compiled with DEBUG mode.  The address of the entry function, the
+thread state (pending, scheduled, running, finished, or blocked), the
+time relevant to the thread state, and flags (detached or cancelled),
+are displayed for each thread controlled by <i> x</i>-kernel
+  monitor.  The
+meaning of the time entry varies according to the state.  For pending
+threads, the time is the time until it will be scheduled; for other
+states it is the time the thread has spent in that state.  The time is
+reset on each transition, i.e., it is not cumulative.
+<P>
+<P>
+<tt>
+  void evDump(void)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

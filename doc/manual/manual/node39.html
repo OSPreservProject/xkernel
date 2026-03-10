@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1019 HREF="node40.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1017 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1011 HREF="node38.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1021 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1022 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1020 HREF="node40.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html1018 HREF="node37.html"> Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html1012 HREF="node38.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00092000000000000000> Operations</A></H2>
+<A NAME=trace_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION00092100000000000000> xTrace</A></H3>
+<A NAME=xTrace>&#160;</A>
+<A NAME=1218></A>
+<P>
+The xTrace<b>n</b> macros take <b>n</b> arguments (where 0 <b>&lt;</b>= <b>n</b> <b>&lt;</b>= 6)
+in addition to the variables tracevar, tracelevel, and
+formatstring.  tracevar is a name associated with the
+protocol or subsystem being traced.  tracelevel is compared to
+the value of the trace variable to determine at runtime if the trace
+statement should be printed.  formatstring is a 
+printf-style formatting statement.
+<P>
+Each protocol has a trace variable based on the protocol name with
+``trace'' prepended and ``p'' appended; e.g., udp has trace variable
+traceudpp.  In addition to protocol tracing, there are x-kernel
+ 
+trace variables for subsystems: e.g., init, processswitch, protocol,
+processcreation, event, msg and ptbl.  These are defined in the file
+xkernel/include/xk_debug.h.
+<P>
+Note that the trace facility automatically supplies a newline at the
+end of the trace message, therefore the supplied format string need
+not.  Also, the trace facility prepends ``trace'' to the 
+tracevar argument passed in.  Thus, the first argument must be the
+protocol name with only ``p'' appended; e.g., udpp for udp.
+Because of this prepending, there should be no whitespace preceding a
+trace variable name in any tracing statement.  Whitespace will cause
+errors in the macro expansion and result in compilation errors.
+<P>
+<P>
+xTrace<b>n</b>(int tracevar, int tracelevel, char *formatstring, args, ...)
+<P>
+<P>
+For example:
+<P>
+<PRE>    int traceudpp;
+
+    xTrace2(udpp, TR_ERRORS, &quot;input port %d output port %d&quot;, inp, outp);
+</PRE>
+<P>
+will print the trace message if the x-kernel
+  was built in DEBUG mode (see
+Section <A HREF="node58.html#config">12</A> and if TR_ERRORS <b>&lt;</b>= traceudpp.
+<P>
+<H3><A NAME=SECTION00092200000000000000> xTraceP, xTraceS</A></H3>
+<A NAME=xTraceP>&#160;</A><A NAME=xTraceS>&#160;</A>
+<A NAME=1240></A>
+<A NAME=1241></A>
+<P>
+The xTraceP<b>n</b> and xTraceS<b>n</b> macros function much the
+same way as the xTrace<b>n</b> macros, except that they take a 
+Protl or Sessn as their first parameter (instead of a
+trace variable) and they print the protocol instance name before the
+rest of the trace statement.  This turns out to be very useful when
+reading an x-kernel
+  trace where several protocols were interleaving trace
+statements.  We recommend using the xTraceP<b>n</b> and xTraceS<b>n</b>
+macros whenever you have an appropriate Protl Sessn in
+scope, using the xTrace<b>n</b> macros only when there is no such
+Protl or Sessn available.
+<P>
+<P>
+xTraceP<b>n</b>(Protl protocol, int tracelevel, char *formatstring, args, ...)
+xTraceS<b>n</b>(Sessn session, int tracelevel, char *formatstring, args, ...)
+<P>
+<P>
+<H3><A NAME=SECTION00092300000000000000> xIfTrace, xIfTraceP, xIfTraceS</A></H3>
+<A NAME=xIfTrace>&#160;</A>
+<A NAME=1259></A>
+<A NAME=1260></A>
+<A NAME=1261></A>
+<P>
+If the tracelevel is less than or equal to the value of the
+tracevar, then execute the statement directly following.
+<P>
+<P>
+xIfTrace(int tracevar, int tracelevel)
+<P>
+<P>
+For example:
+<P>
+<PRE>        int traceudpp;
+
+        xIfTrace(udpp, TR_ERRORS)
+            dump_header();
+</PRE>
+<P>
+xIfTraceP and xIfTraceS are the analogous operations,
+taking a Protl or Sessn instead of a trace variable.
+<P>
+<P>
+xIfTraceP(Protl protocol, int tracelevel)
+xIfTraceS(Sessn session, int tracelevel)
+<P>
+<BR> <HR><A NAME=tex2html1019 HREF="node40.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1017 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1011 HREF="node38.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1021 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1022 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1020 HREF="node40.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html1018 HREF="node37.html"> Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html1012 HREF="node38.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

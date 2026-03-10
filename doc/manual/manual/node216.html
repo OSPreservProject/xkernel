@@ -1,0 +1,2600 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocol Specifications</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocol Specifications">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3486 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3484 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3478 HREF="node215.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3488 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3489 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3487 HREF="node217.html"> Device Drivers</A>
+<B>Up:</B> <A NAME=tex2html3485 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html3479 HREF="node215.html">References</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000170000000000000000> Protocol Specifications</A></H1>
+<A NAME=prot_specs>&#160;</A>
+<P>
+This appendix describes each of the protocols currently available in
+Version 3.3 of the <i> x</i>-kernel
+ .  (Additional protocols are available in
+Version 3.2.)  The description for each protocol provides the
+following information.
+<P>
+<H5><b> NAME</H5></b><BR>
+<P>
+Name of the protocol.  This name, given in all lower-case letters, can
+be given as an argument to <tt>
+  xGetProtlByName</tt> to get a capability
+for (pointer to) the protocol.  Note that there are multiple
+implementations of various protocols; i.e., a given name might map to
+multiple implementations.  The implementation bound to a name in a
+given kernel is set in <tt>
+  graph.comp</tt>.
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+Reference to a document that gives the specification for the protocol.
+In cases where no formal specification exists, this section gives a
+high-level description of the protocol.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+A brief description of what the protocol does.  Outlines any unusual
+features and bugs, including any features of the protocol
+specification not implemented.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+Indicates whether the protocol is in the ASYNC realm (supporting push,
+demux and pop), the RPC realm (supporting call, calldemux and
+callpop), the CONTROL realm (existing only to allow control
+operations), or the ANCHOR realm (interfacing with the host system).
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+A discussion of the number of participants the protocol expects to see
+and what it expects to see on the participants' stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+Non-standard control operations supported by the protocol.  For each
+control operation, the type of the input and output argument is given
+(i.e., the type used to interpret the buffer argument).  In the case
+of control operations that take multiple arguments, a set of types is
+given.  Non-primitive types are generally defined in the protocol's
+<tt>
+  .h</tt> file.
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+A description of interfaces not encapsulated within <i> x</i>-kernel
+  operations
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+A description of configuration options for the protocol, including
+descriptions of of what this protocol expects of the protocols below
+it.  If the protocol can only be configured above a certain protocol,
+the appropriate <tt>
+  graph.comp</tt> line is given explicitly.
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+Who to complain to if the protocol fails to work as advertised.
+
+<P>
+ARPARP (Address Resolution Protocol)
+<A NAME=2205>&#160;</A>
+<A NAME=2206>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ D. Plummer. <i> An Ethernet Address Resolution Protocol</i>.
+Request for Comments 826, USC Information Sciences Institute, Marina
+del Ray, Calif., Nov. 1982.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ ARP translates IP addresses into ethernet addresses, and
+vice versa (i.e., it also implements RARP).  This implementation of
+ARP supports a single interface, but may be multiply instantiated to
+support several network interfaces.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+ ARP is in the CONTROL realm.  There are no ARP sessions -- control
+operations may be performed on the protocol object only.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> RESOLVE:</tt>
+<DD>
+Maps an IP address into an ethernet address.
+<DL ><DT> Input:
+<DD> <tt> IPhost </tt>
+<DT> Output:
+<DD> <tt> ETHhost</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> RRESOLVE:</tt>
+<DD>
+Maps an ethernet address into an IP address.
+<DL ><DT> Input:
+<DD> <tt> ETHhost</tt>
+<DT> Output:
+<DD> <tt> IPhost</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> ARP_INSTALL:</tt>
+<DD>
+Installs an IP address to ETH address binding.
+<DL ><DT> Input:
+<DD>  ArpBinding == <tt> {ETHhost eth; IPhost ip;} </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> ARP_GETMYBINDING:</tt>
+<DD>
+Return the IP and ETH address of the local host for the interface.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD>  ArpBinding == <tt> {ETHhost eth; IPhost ip;} </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> ARP_FOREACH:</tt>
+<DD>
+This is a kludge to allow non-broadcast device drivers, such as
+SIMETH, to simulate broadcast without having to keep their own tables
+of reachable hosts.  When the ARP_FOREACH control operation is
+invoked, ARP will call-back the invoking protocol once for each
+binding in its table.  
+<DL ><DT> Input:
+<DD>  ArpForEach == <tt> { void *arg; ArpForEachFunc f; } </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<i> typedef int</i>      (<b> ArpForEachFunc</b>)
+( 
+<i> ArpBinding</i> *, 
+<i> void</i> * 
+);
+<P>
+<DT><tt> ETH_REGISTER_ARP:</tt>
+<DD>
+ARP invokes this control operation on its lower protocol at
+initialization time so the driver knows which protocol to use if it
+has to invoke an ARP_FOREACH.  This is not pretty.
+<DL ><DT> Input:
+<DD>  <tt> XObj </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+ <tt> name=arp protocols=eth;</tt>
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Larry Peterson and Norm Hutchinson
+
+<P>
+BIDBID (Boot ID Protocol)
+<A NAME=2274>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+BID is the filtering module of the BootId protocol. 
+The BootId protocol is designed to advise workstations that a peer has
+rebooted, to protect protocols from receiving messages generated
+during previous boot incarnations, and to inform higher protocols of a
+peer's reboot in a timely fashion.
+<P>
+If an upper protocol registers with BIDCTL protocol and messages
+from its session pass through BID sessions, the BootId protocol
+guarantees that a message from a rebooted peer will not be sent to an
+upper protocol until the upper protocol has been informed of the
+reboot.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+BID sessions stamp all outgoing messages with a local and remote
+BootId and filter out all incoming messages which do not have the
+correct BootIds.  Determination of the ``correct'' BootId is made by
+the BIDCTL protocol.  BID requires BIDCTL.
+<P>
+BID is not reliable.  If there is confusion between two peers as to
+what their mutual BootIds are, messages between them will be silently
+dropped until the confusion is resolved.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+BID is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+BID expects an IPhost on the top of each participant.  It examines
+this value but does not remove it form the participant stack before
+opening its transport protocol.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+BID expects to be configured above two protocols.  The first is the
+transport protocol and the second is the BIDCTL protocol.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+<P>
+
+<P>
+BIDCTLBIDCTL (Bootid Control Protocol)
+<A NAME=2296>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+BIDCTL is the control module of the BootId protocol. 
+The BootId protocol is designed to advise workstations that a peer has
+rebooted, to protect protocols from receiving messages generated
+during previous boot incarnations, and to inform higher protocols of a
+peer's reboot in a timely fashion.
+<P>
+If an upper protocol registers with BIDCTL protocol and messages
+from its session pass through BID sessions, the BootId protocol
+guarantees that a message from a rebooted peer will not be sent to an
+upper protocol until the upper protocol has been informed of the
+reboot.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+Upper protocols register their desire to be informed of a peer's
+reboot by openEnabling BIDCTL with that remote peer's IPhost.  When
+BIDCTL determines that the remote peer has rebooted, it informs all
+interested upper protocols via a control operation (see below.) If an
+upper protocol is no longer interested in learning about a peer's
+reboot, it may openDisable BIDCTL.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+BIDCTL is in the CONTROL realm.  There are no BIDCTL sessions.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+BIDCTL openEnable and openDisable expect a single participant
+containing the IPhost of the remote peer.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> BIDCTL_PEER_REBOOTED:</tt>
+<DD>
+Invoked <em> by</em> BIDCTL on registered upper protocols to inform them
+that a peer has rebooted.  The <em> id</em> field of the BidctlBootMsg
+contains the new remote BootId.  The upper protocol's control function
+should not block while handling this notification.
+<P>
+<DL ><DT> Input:
+<DD>  <tt> BidctlBootMsg ==  { IPhost h; BootId id; } </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+The remaining control operations are not necessary for most users of
+BIDCTL.  They are provided mostly for the use of filtering protocols
+(e.g., BID)
+which work in conjunction with BIDCTL.
+<P>
+<DL ><DT><tt> BIDCTL_FIRST_CONTACT:</tt>
+<DD>
+Invoked <em> by</em> BIDCTL on registered upper protocols to inform them
+that an initial bootid for the given peer has been discovered.  
+The <em> id</em> field of the BidctlBootMsg
+contains the new remote BootId. 
+<DL ><DT> Input:
+<DD>  <tt> BidctlBootMsg </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> BIDCTL_GET_LOCAL_BID:</tt>
+<DD>
+Returns the current BootId of the local host.  
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> BootId </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> BIDCTL_GET_PEER_BID:</tt>
+<DD>
+Returns the last confirmed BootId of the given remote host.  
+If the <em>
+id</em> field of the input structure is non-zero, it indicates a possible
+new value.  If this value differs from BIDCTL's confirmed value for
+that peer,
+BIDCTL will start a handshake with the remote peer to determine a new confirmed
+value.  The input id can be used by a filtering protocol to indicate that it
+has seen a new remote BootId value.
+<P>
+The BootId of the output structure will be 0
+(an invalid BootId) if
+BIDCTL doesn't yet know the peer's BootId.
+<DL ><DT> Input:
+<DD> <tt> BidctlBootMsg </tt>
+<DT> Output:
+<DD> <tt> BidctlBootMsg </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> BIDCTL_GET_PEER_BID_BLOCKING:</tt>
+<DD>
+Differs from <tt> BIDCTL_GET_PEER_BID</tt> in that the calling thread
+will block if BIDCTL has not yet learned the peer's BootId or if the
+suggested <em> id</em> field is non-zero and differs from the protocol's
+current value for the peer BootId.  If the operation blocks, it will
+not release the calling thread until the peer BootId has been
+confirmed.  There is no timeout.
+<P>
+<DL ><DT> Input:
+<DD> <tt> BidctlBootMsg </tt>
+<DT> Output:
+<DD> <tt> BidctlBootMsg </tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+BIDCTL expects only its transport protocol below it.  It will open the
+transport protocol with a single participant consisting of the remote
+IP host.
+<P>
+BIDCTL uses an internal checksum and works correctly in the presence
+of dropped messages, so a reliable transport protocol is not
+necessary.
+<P>
+As an optimization, BIDCTL can perform an IP local-net broadcast to
+inform interested peers that it has rebooted.  A rom file entry of the
+form:
+<PRE>         bidctl bcast
+</PRE>
+will cause the broadcast and an entry of the form:
+<PRE>         bidctl nobcast
+</PRE>
+will suppress it.  Without a rom file entry, BIDCTL will perform the broadcast
+unless BIDCTL_NO_BOOT_BCAST is defined during
+compilation.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+<P>
+
+<P>
+BLASTBLAST (RPC Blast Micro-Protocol)
+<A NAME=2364>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+ B. Welch. <i> The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+BLAST is a micro-protocol version of Sprite RPC's
+fragmentation algorithm. The algorithm was extracted from Sprite and
+made into a stand-alone protocol. BLAST takes a large message,
+fragments it into smaller packets, and sends them. 
+The maximum packet size accepted by BLAST (as returned by the GETMAXPACKET
+control op) is the product of the maximum number of fragments handled
+by BLAST (16 by default) and the optimal packet size of BLAST's lower
+protocol. Blast is tuned for the local area networks and should 
+not be used across the Internet.
+<P>
+The receiver gathers all of the packets and sends a NACK if it has
+reason to believe (through time-outs or other considerations) that
+a packet has been dropped.
+BLAST can handle any
+number on outstanding messages between two hosts (buffer space
+permitting, of course). The protocol is bidirectional; i.e., it
+supports blasts in both directions over the same session. Small
+messages take a short cut through the protocol and do not require the
+allocation of any resources.
+<P>
+The sender keeps a copy of the message
+around until a time-out occurs or the higher level protocol that sent
+the message notifies BLAST that it can free the message (through a
+FREERESOURCES control op.) Users of blast are strongly encouraged 
+to free messages as soon as possible. The sender knows which 
+BLAST (BLAST can be instantiated more than once) and which message
+to free because when a push was performed blast writes into a message
+attribute attached by CHAN (or some other high level protocol)  a pointer 
+to itself and a 32 bit integer ticket which uniquely identifies the message.
+<P>
+Because the sending BLAST may time-out and release a message before all
+fragments have been received, BLAST is not reliable. 
+It is, however, very persistent.
+<P>
+BLAST performance is critically dependant upon the time-out 
+strategy used and the initial values of those timers. As mentioned 
+earlier the sender uses a timer to free resources after a set 
+interval has occurred. Tuning this timer for use with higher 
+level protocols which do not explicitly free resources is very 
+difficult. For applications which do free resources this time-out 
+interval has no effect on performance unless it is set to too small a 
+value. The receiver sets a timer whenever a fragment from a 
+new packet arrives. The only purpose of this timer is to detect 
+the drop of the last fragment. This timer is set to some constant
+times the number of fragments in the message. If this timer 
+expires to early this is detected by the code and the constant 
+is increased by a factor of two. After a NACK is set to the 
+round trip time plus some constant times the number of 
+fragments. The purpose of this time is to generate a new NACK
+if the original NACK or retransmitted segments are lost.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+BLAST is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+BLAST neither removes nor adds anything to the participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> FREERESOURCES:</tt>
+<DD>
+Free the storage associted with the message handle passed as 
+argument. The handle should be a value returned by xPush. 
+(protocol and session).
+<DL ><DT> Input:
+<DD> <tt> xmsg_handle_t</tt> 
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> CHAN_RETRANSMIT:</tt>
+<DD>
+This is CHAN's way of asking BLAST if it should go ahead and retransmit
+the message. BLAST returns true (1)  if and only it has received no 
+NACK's for this message since the message was sent or the last time 
+CHAN_RETRANSMIT was called. The idea being that CHAN should not 
+retransmit while BLAST is in the process of sending the message.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> 0 or 1</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> BLAST_SETOUTSTANDINGMSGS:</tt>
+<DD>
+Set the number of outstanding messages allowed (protocol only).
+<DL ><DT> Input:
+<DD> <tt> int</tt> 
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> BLAST_GETOUTSTANDINGMSGS:</tt>
+<DD>
+Get the number of outstanding messages allowed (protocol only).
+<DL ><DT> Input:
+<DD>  none
+<DT> Output:
+<DD> <tt> int</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+BLAST requires only its lower transport protocol.  Since BLAST doesn't
+use host addresses, it can sit on top of protocols using different
+address types without modification.
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Sean O'Malley and Ed Menze
+<P>
+
+<P>
+CHANCHAN (RPC Channel Micro-Protocol)
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+ B. Welch. <i> The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ CHAN is a single protocol version of Sprite RPC's reliable
+request-reply channel. The algorithm was extracted from Sprite and
+made into a stand-alone protocol. Each CHAN session supports the
+Birrell-Nelson implicit acking RPC algorithm between two hosts.
+<P>
+CHAN provides ``at most once'' RPC semantics.  When a CHAN call
+returns successfully, the protocol guarantees that the request has
+been processed exactly once by the server.  If CHAN returns
+unsuccessfully (XK_FAILURE), the server may have processed the
+request once, or it may not have seen the request at all.
+<P>
+Channel numbers are entirely internal to the CHAN protocol.  When a
+new client channel session is created, a new host-host channel number
+is selected internally by CHAN.  When protocols openEnable CHAN, they
+will receive connections from any channel number on any remote host.  
+Each open of CHAN by a client session will result in the passive
+creation of a corresponding session on the server.
+<P>
+Each channel session will accept only a single outstanding request.
+Sending additional requests on a channel before the first request has
+returned is not allowed.
+<P>
+CHAN relies on the BIDCTL and BID protocols to determine when a peer
+has rebooted.  When notified of a peer's reboot, CHAN will disable all
+active channels to that host.  Outstanding calls will return
+XK_FAILURE, as will all subsequent calls on that channel session.
+Replies sent through disabled server channels will be discarded.
+<P>
+CHAN must know several things about the transport protocol used 
+to actually send the message. This information is represented in 
+the following structure:
+<P>
+<PRE>typedef struct {
+    XObj transport;
+    int  ticket;
+    int  reliable;
+    int  expensive;
+    unsigned int timeout;
+} chan_info_t;
+</PRE>
+<P>
+This structure is defined in the CHAN session state and a pointer 
+to it is attached as an attribute to each outgoing message. Before 
+the message is send CHAN zero's out all fields of the structure.
+When xPush returns CHAN assumes that some lower level 
+protocol may have filled in the fields.
+<P>
+If transport has been defined CHAN will perform a FREERESOURCES control 
+operation on transport when the current message has been acked. If 
+the lower level protocol is reliable CHAN will never retransmit the 
+entire message and will not start a timer. If the lower level protocol 
+is expensive CHAN will not retransmit the entire message when it times 
+out. It simply requests an ACK. The timeout field is ignored for the 
+moment. If transport has been defined CHAN will invoke a 
+CHAN_RETRANSMIT control operation on it before retransmitting. 
+If this control operation returns 0 CHAN will not retransmit the 
+body of the message. This allows  a lower level protocol like BLAST 
+to discourage CHAN from retransmitting while the message is still being 
+sent.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+CHAN lies on the boundary between the ASYNC realm and the RPC realm.
+That is, it looks like an ASYNC protocol to protocols below it, and
+an RPC protocol to protocols above it.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> CHAN_ABORT_CALL:</tt>
+<DD>
+When invoked on a channel session, it causes the current call (if one
+is outstanding) to abort and return XK_FAILURE.
+<DL ><DT> Input:
+<DD> <tt> none </tt>
+<DT> Output:
+<DD> <tt> none </tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+CHAN neither removes from nor adds to the participant stacks, passing
+the participants untouched to the transport protocol on an open and
+ignoring the participant structure on an openenable.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+CHAN requires its lower transport protocol configured as the first
+lower protocol and BIDCTL configured as the second lower protocol.
+CHAN requires that it's transport protocol will deliver incoming messages
+from different hosts through different lower sessions and that all
+CHAN messages from the same host come from the same lower session.
+<P>
+CHAN is a realm boundary protocol which assumes its transport protocol is
+symmetric (in the ASYNC realm.)
+<P>
+Because CHAN affixes a pointer to the outgoing message 
+it must be in the same address space as any transport 
+protocol which will attempt to set the structure passed 
+in the attribute.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Sean O'Malley
+<P>
+
+<P>
+ETHETH (Ethernet Protocol)
+<A NAME=2452>&#160;</A>
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+This hardware-independent protocol 
+provides the interface between the rest of the <i> x</i>-kernel
+  protocols and the
+actual ethernet drivers.  It has a UPI interface to protocols above it
+and interacts with the drivers through a specialized UPI interface.
+There should be a separate instantiation of the ETH protocol for each
+driver protocol.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+ETH is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+ETH expects a single remote participant with an ETHhost pointer on the
+top of the stack.  If the local participant is
+present it is ignored.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> ETH_SETPROMISCUOUS:</tt>
+<DD>
+Sets the corresponding device controller in promiscuous mode and
+deliver copies of all packets to this session.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+Ethernet driver protocols should include the file 
+<tt>
+  protocols/eth/eth_i.h</tt> which defines the interface between ETH
+and the drivers.
+<P>
+ETH will openenable its driver protocol once at initialization time,
+without a participant list.  This gives the driver protocol
+the XObj it should use in xDemux when it delivers messages.
+<P>
+ETH calls xPush with the driver <em> protocol</em> object (not a session)
+to send a message.  ETH never opens the lower protocol.
+<P>
+ETH will attach a pointer to an ETHhdr as a message attribute for each
+outgoing message:
+<P>
+<PRE>        typedef struct {
+            ETHhost     dst;
+            ETHhost     src;
+            u_short     type;
+        } ETHhdr;
+</PRE>
+<P>
+ETH requires that the driver attach a message attribute pointing to an
+appropriate ETHhdr structure for every incoming message.  For both
+incoming and outgoing messages, the ETHhdr type field will be in 
+network byte order.
+<P>
+ETH requires the driver protocol to implement the control op GETMYHOST.
+<P>
+ETH provides support for IEEE 802.3 packet formats.  An upper protocol
+registering with Ethernet type 0 is assumed to the recipient for all
+IEEE 802.3 packets.  Conversely, a protocol using an Ethernet type
+smaller than the maximum IEEE 802.3 data size will have its packets
+sent using IEEE 802.3 format (i.e., with the packet length overwriting
+the type field.)
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+Each instantiation of ETH should be configured above its corresponding
+driver protocol.
+<P>
+<P>
+<P>
+ETH recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> eth/xxx mtu N</tt>:
+Instantiation xxx of ETH should use an MTU of N (decimal).  Default is 1500.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+
+<P>
+FDDIFDDI (FDDI Protocol)
+<A NAME=2489>&#160;</A>
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+This hardware-independent protocol 
+provides the interface between the rest of the <i> x</i>-kernel
+  protocols and the
+actual FDDI drivers.  It has a UPI interface to protocols above it
+and interacts with the drivers through a specialized UPI interface.
+There should be a separate instantiation of the FDDI protocol for each
+driver protocol.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+FDDI is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+FDDI expects a single remote participant with an FDDIhost pointer on the
+top of the stack.  If the local participant is
+present it is ignored.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> MAC_SETPROMISCUOUS:</tt>
+<DD>
+Sets the corresponding device controller in promiscuous mode and
+deliver copies of all packets to this session.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+FDDI driver protocols should include the file 
+<tt>
+  protocols/fddi/fddi_i.h</tt> which defines the interface between FDDI
+and the drivers.
+<P>
+FDDI will openenable its driver protocol once at initialization time,
+without a participant list.  This gives the driver protocol
+the XObj it should use in xDemux when it delivers messages.
+<P>
+FDDI calls xPush with the driver <em> protocol</em> object (not a session)
+to send a message.  FDDI never opens the lower protocol.
+<P>
+FDDI will attach a pointer to an FDDIhdr as a message attribute for each
+outgoing message:
+<P>
+<PRE>        typedef struct {
+            FDDIhost     dst;
+            FDDIhost     src;
+            u_short     type;
+        } FDDIhdr;
+</PRE>
+<P>
+FDDI requires that the driver attach a message attribute pointing to an
+appropriate FDDIhdr structure for every incoming message.  For both
+incoming and outgoing messages, the FDDIhdr type field will be in 
+network byte order.
+<P>
+FDDI requires the driver protocol to implement the control op GETMYHOST.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+Each instantiation of FDDI should be configured above its corresponding
+driver protocol.
+<P>
+<P>
+<P>
+FDDI recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> fddi/xxx mtu N</tt>:
+Instantiation xxx of FDDI should an MTU of N.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+David Yates
+
+<P>
+ICMPICMP (Internet Control Message Protocol)
+<A NAME=2526>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ J. Postel. <i> Internet Protocol</i>. Request for Comments 
+792, USC Information Sciences Institute, Marina del Ray, Calif., Sept. 1981.
+;
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ ICMP handles control messages for IP. This implementation is
+complete in that it handles all possible incoming ICMP requests.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+ICMP is in the CONTROL realm.  ICMP sessions may be opened to allow
+control operations.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+ICMP neither removes nor adds anything to the participant stacks.  
+It passes the participants directly to IP.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> ICMP_ECHO_REQ:</tt>
+<DD>
+Send an ICMP Echo Request message to the peer host and wait for a
+reply.  The buffer contains the length of the message.  Returns 0 if
+successful, -1 if a timeout occurred.  (session only)
+<DL ><DT> Input:
+<DD> <tt> int</tt> 
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+ <tt> name=icmp protocols=ip;</tt>
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Clinton Jeffery
+
+<P>
+IPIP (Internet Protocol)
+<A NAME=2561>&#160;</A>
+<A NAME=IP>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ J. Postel. <i> Internet Protocol</i>. Request for Comments 
+768, USC Information Sciences Institute, Marina del Ray, Calif., Aug. 1980.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ IP handles fragmentation and routing required in
+transmitting messages across heterogeneous interconnected networks.
+This implementation is complete, with the exception of some of the
+optional header fields.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+IP is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+IP removes a pointer to an IPhost
+from the top of the stack of each participant.  If the local
+participant is missing or if the local IPhost pointer is ANY_HOST, 
+IP will select an appropriate local IPhost.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> IP_MYNET:</tt>
+<DD>
+Return local host's IP network number.
+This is an IP address with the host
+component set to 0.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> IPhost</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> IP_REDIRECT:</tt>
+<DD> Modifies routing table to use a specified
+gateway when delivering packets to a specified IP address.
+The first address is for the destination
+and the second is for the gateway.  (session or protocol)
+<DL ><DT> Input:
+<DD> <tt> IPhost[2]</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> IP_GETPSEUDOHDR:</tt>
+<DD> 
+Fills the buffer with a partial IP pseudoheader, containing the
+source address, destination address, and the upper protocol type.
+The packet length field and the zero-block are both set to zero. 
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> IPpseudoHdr</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> IP_PSEUDOHDR:</tt>
+<DD> 
+Used by protocols that use the IP pseudoheader (e.g., TCP and UDP) to
+alert protocols between them and IP that they must not change the
+length of packets without worrying about the length field in the
+pseudoheader.  IP itself simply absorbs this control operation and
+returns.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+IP must be configured above VNET:
+<P>
+<PRE>         name=ip protocols=vnet;
+</PRE>
+<P>
+<P>
+<P>
+If an explicit route for a remote network is not specified, 
+IP will forward packets for that network to a <em> default gateway</em>,
+if one has been configured.
+The default gateway can be set with a rom file entry of the
+form:
+<PRE>         ip    gateway     127.1.22.11
+</PRE>
+<P>
+If no default getway has been configured, or the specified default
+gateway can not be reached directly, IP will operate without a default
+gateway and ERR_XOBJ will be returned in cases where a default
+gateway would otherwise have been used.
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Clinton Jeffery, David Kays and Ed Menze
+
+<P>
+SELECTSELECT (RPC Select Micro-Protocol)
+<A NAME=2614>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+ B. Welch. <i> The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ SELECT is a micro-protocol that performs the addressing
+function of Sprite RPC; i.e., it demultiplexes request messages to the
+appropriate procedure.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+SELECT is in the RPC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+SELECT removes a pointer to a long (the remote procedure number) from
+the top of the stack of the first participant.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+SELECT expects one RPC realm protocol below it.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Sean O'Malley 
+
+<P>
+SIMSIMETHSIMSIMETH (Simulated Simulated Ethernet Driver Protocol)
+<A NAME=2638>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+SIMSIMETH simulates an <i> x</i>-kernel
+  ethernet driver by sending and receiving
+messages using any x-kernel protocol that accepts UDP addresses. SIMSIMETH is platform independent. SIMSIMETH interoperates with SIMETH
+( and itself). SIMSIMETH's primary purpose is to support the testing of 
+protocols between x-kernel simulators such as the SunOS simulator 
+and native mode x-kernel implementations such as the Mach 3.0 implementation.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+Each instantiation of SIMSIMETH is associates a <em> simulated</em> 
+Ethernet address with a specific UDP address and simulates an 
+Ethernet driver for a single interface.  
+SIMSIMETH reads the UDP port from the ROM file and gets its IP
+address by performing a GETMYHOST control operation on 
+the protocol configured below it.
+<P>
+The mapping between Unix UDP ports and SIMSIMETH Ethernet addresses is
+very simple.  The six bytes of SIMSIMETH Ethernet address are formed by
+the concatenation of the four byte IP host number for the Unix host on
+which the simulator is running and the two byte UDP port used
+by the SIMSIMETH instantiation.  Note that this IP host must be 
+valid and defined by the protocol graph below SIMSIMETH. Since one 
+generally runs two copies of ARP when SIMSIMETH is configured
+keeping your  IP addresses straight is sometimes difficult. 
+See the CONFIGURATION section below.
+<P>
+When a message is sent using SIMSIMETH a map is checked to see 
+if a lower level session exists for that destination address. 
+If no lower level  session exists one is created by performing an  
+open on the protocol  configured below SIMSIMETH (most probably) UDP. 
+Once SIMSIMETH has opened a lower level session it is never closed. 
+SIMSIMETH then pushes an Ethernet header on the message 
+and pushes the message using the lower level session.
+When a packet arrives at SIMSIMETH the Ethernet header is removed 
+and SIMSIMETH presents the packet received  as 
+an incoming Ethernet packet.
+<P>
+Note that an <i> x</i>-kernel
+  may be configured with multiple instantiations of
+SIMSIMETH, each with its own UDP port, to simulate a multihomed host.
+SIMSIMETH can awkwardly simulate Ethernet broadcast messages.  
+When an
+outgoing broadcast message is sent to SIMSIMETH, SIMSIMETH asks its
+corresponding  ARP
+protocol  for a dump of all hosts in its table.
+SIMSIMETH then sends the message to each of these hosts in a
+point-to-point fashion.  Note that for a reasonable simulation of
+Ethernet broadcast, all
+<i> x</i>-kernel
+ s in communication should have the same ARP table (see the ARP
+appendix.)
+<P>
+The primary purpose of SIMSIMETH is to allow simulated x-kernels and 
+native x-kernels to interoperate. This is possible because SIMSIMETH 
+interoperates with the SIMETH protocol. Interoperability is achieved as 
+follows. The graph.comp file for the simulated x-kernel is unchanged and 
+is rooted at SIMETH the simulated Ethernet driver.  The graph.comp for the
+machine running a native x-kernel must contain the same graph in the 
+simulated version accept that SIMSIMETH is configured instead of SIMETH
+and SIMSIMETH is configured on top of the standard Internet protocol 
+graph.  If the following was the graph.comp on the SunOS simulator:
+<P>
+<PRE>#SunOS Graph.comp
+@;
+name=simeth;
+name=eth protocols=simeth;
+name=arp protocols=eth; 
+name=vnet protocols=eth,arp; 
+name=ip protocols=vnet; 
+name=udp protocols=ip;
+name=udptest protocols=udp;
+@;
+prottbl = ../prottbl.simsimeth;
+</PRE>
+<P>
+The corresponding graph for the native mode x-kernel would be:
+<P>
+<PRE>#Mach 3.0 Graph.comp
+@;
+name=ethdrv/SE0;
+name=eth/lower protocols=ethdrv/SE0;
+name=arp/lower protocols=eth/lower;
+name=vnet/lower protocols=eth/lower,arp/lower;
+name=ip/lower protocols=vnet/lower;
+name=icmp/lower protocols=ip/lower;
+name=udp/lower protocols=ip/lower;
+name=simsimeth protocols=udp/lower;
+name=eth/upper protocols=simsimeth;
+name=arp/upper protocols=eth/upper;
+name=vnet/upper protocols=eth/upper,arp/upper;
+name=ip/upper protocols=vnet/upper;
+name=udp/upper protocols=ip/upper;
+name=udptest protocols=udp/upper;
+@;
+prottbl = ../prottbl.simsimeth;
+</PRE>
+<P>
+The /lower protocols in the above graph.comp correspond to the Internet 
+protocol suite implemented in the SunOS kernel. The /upper protocols 
+correspond the protocols running on the simulated x-kernel. Note that 
+a user defined protocol table is needed. This is done because the 
+protocol table must define the correct (800) relative ETH protocol id for 
+IP for this  technique to work. The default protocol table defined by 
+the x-kernel defines the IP protocol number as 3900 to avoid interference 
+when testing new protocols. Note also that if you use SIMSIMETH 
+please make sure that your versions of UDP, IP, ARP, VNET, and ETH
+are at least as new as SIMSIMETH.
+<P>
+There must be a similar correspondence between the ROM files on the 
+SunOS side and the native Mach 3.0 side. For example the following 
+is an example ROM file for the SunOS platform:
+<P>
+<PRE>simeth 9875
+eth mtu 1400
+arp 192.12.69.1 192.12.69.67 9875
+arp 192.12.69.2 192.12.69.99 1234
+</PRE>
+<P>
+While the following is an example ROM file for the Mach 3 
+platform:
+<P>
+<PRE>arp/lower     192.12.69.99    08:00:2b:23:6d:ec # mozart 
+simsimeth 1234
+eth/upper mtu 1400
+arp/upper 192.12.69.1 c0:0c:45:43:26:93 # translation:  192.12.69.67 9875
+arp/upper 192.12.69.2 c0:0c:45:63:04:d2 # translation:  192.12.69.99 1234
+</PRE>
+<P>
+The SunOS ROM file is identical to the standard ROM file except for the
+addition of a line to set the Ethernet MTU to 1400 bytes. 
+If the default MTU of 1500 bytes were to be used SunOS IP would 
+fragment the outgoing simulated Ethernet packets into two 
+real Ethernet packets of 1500 bytes and 64 bytes respectively. 
+This pattern of packets can result in a serious increase in the number 
+of dropped packets. The MTU of the simulated Ethernet driver 
+on the Mach platform (eth/upper) is also set to 1400 bytes to 
+avoid the same problem. Note you should always manually set 
+the MTU's of the simulated Ethernet drivers to the same number!
+<P>
+The ROM for Mach 3.0 must be changed 
+to set the appropriate IP to Ethernet address correspondence for the real
+ARP (ARP/lower). While the simulated ARP (ARP/upper) must be configured 
+with the same information as given in the SunOS ROM file. This is made
+more complex because ARP on Mach 3.0 platforms expects real Ethernet 
+addresses while the ARP on the SunOS platform expects to find simulated
+Ethernet address. Therefore the user must manually convert a port 
+IP address pair into an Ethernet address using the algorithm given 
+above. For example the &quot;Ethernet address&quot;: c0:0c:45:43:26:93 is 
+simply the hex translation of 192.12.69.67 9875.
+<P>
+Note that when the client is started it should be passed the simulated 
+IP address of the server (192.12.69.1or2) not the real IP address 
+of the server.
+<P>
+Working graph.comp, ROM, and protocol table files can be found in the 
+Template directory.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+SIMSIMETH is in the ASYNC realm, supporting the Ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+SIMSIMETH supports the Ethernet driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> ETH_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMSIMETH driver.  This is used to simulate Ethernet broadcasts as
+described above.  If no ARP protocol registers with a SIMSIMETH
+instantiation, broadcasts on that instantiation will not be
+possible. 
+<DL ><DT> Input:
+<DD> <tt> XObj /* ARP protocol object */ </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+SIMSIMETH supports the Ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+SIMSIMETH should be configured on top of any protocol that takes 
+UDP addresses and below any protocol which supports the ETH 
+lower level driver interface.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+SIMSIMETH recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> simsimeth nnnn</tt>:
+This instantiation of simsimeth should use UDP port nnnn.  There must be
+such a line for each instantiation of SIMSIMETH in the <i> x</i>-kernel
+ .
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Sean O'Malley
+<P>
+
+<P>
+SUNRPCSUNRPC (Sun Remote Procedure Call Protocol)
+<A NAME=2685>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ <i> Remote Procedure Calls: Protocol Specification</i>.
+Sun Microsystems, Inc., Mountain View, Calif., May 1988.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ Sun RPC is a fairly complete implementation of Sun's remote
+procedure call protocol. This implementation is compatible with Sun's
+native implementation. The interface to our implementation of Sun RPC
+in no way resembles Sun's. The Sun Portmapper is treated as a separate
+protocol that sits on top of Sun RPC. This implementation only
+supports UDP as a lower level protocol. The protocol supports
+unreliable remote procedure calls to possibly heterogeneous hosts. Our
+implementation of the Sun RPC protocol uses most but not all of the
+original Sun RPC include files and XDR files.  Thus, you must have
+access to Sun include and XDR files to compile this protocol.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+SUNRPC is in the RPC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+SUNRPC removes three pointers to longs from the remote
+participant stack, representing the procedure, version and program
+number (starting from the top of the stack.)
+<P>
+The local participant may be present, in which case it is passed on
+untouched to the next protocol, or it may be absent.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> SUNRPC_CLNTGETERROR:</tt>
+<DD>
+Returns an RPC error status structure.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> struct rpc_err</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_CLNTSETTOUT:</tt>
+<DD>
+Sets the client timeout value; the amount of time the client 
+will wait before resending the message.  (session only)
+<DL ><DT> Input:
+<DD> <tt> struct timeval </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_CLNTGETTOUT:</tt>
+<DD>
+Returns the client timeout value.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> struct timeval </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_CLNTSETWAIT:</tt>
+<DD>
+Sets the client wait value, the amount of time the client will 
+wait before returning an error.  (session only)
+<DL ><DT> Input:
+<DD> <tt> struct timeval </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_CLNTGETWAIT:</tt>
+<DD>
+Returns the client wait value.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> struct timeval </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_GETCREDTYPE:</tt>
+<DD>
+Returns the type of authentication credentials used.
+Valid types are NULL authentication, Unix authentication and DES
+authentication.  Note that the protocol or user above Sun RPC is 
+completely responsible for all authentication; the Sun RPC 
+protocol merely copies credentials into and out of the header.
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int  </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_GETCRED:</tt>
+<DD>
+Returns the authentication credentials used in an 
+opaque byte string.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> char *   </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SETCREDTYPE:</tt>
+<DD>
+Sets the type of authentication credentials used (session only) 
+<DL ><DT> Input:
+<DD> <tt> int  </tt>
+<DT> output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SETCRED:</tt>
+<DD>
+Sets the authentication credentials used in an 
+opaque byte string (already xdr'ed).  (session only) 
+<DL ><DT> Input:
+<DD> <tt> char * </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_GETVERFTYPE:</tt>
+<DD>
+Returns the type of authentication verification used.
+Valid types are NULL authentication, Unix authentication, and DES
+authentication.  (session only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int  </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_GETVERF:</tt>
+<DD>
+Returns the authentication verification used contained in an 
+opaque byte string.  (session only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> char *   </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SETVERFTYPE:</tt>
+<DD>
+Sets the type of authentication verification used.  (session only) 
+<DL ><DT> Input:
+<DD> <tt> int  </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SETVERF:</tt>
+<DD>
+Sets the authentication verification used contained in an 
+opaque byte string (already xdr'ed) (session only) 
+<DL ><DT> Input:
+<DD> <tt> char *   </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SVCAUTHERR:</tt>
+<DD>
+Causes session to return authentication error message and 
+terminate.  (session only) 
+<DL ><DT> Input:
+<DD> <tt> char *   </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> SUNRPC_SVCSYSTEMERR:</tt>
+<DD>
+Causes session to return a system error message and 
+terminate.  (session only) 
+<DL ><DT> Input:
+<DD> <tt> char *   </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+SUNRPC is a realm
+boundary protocol which assumes
+its lower protocol is symmetric (in the ASYNC realm.)
+<P>
+ <tt> name=sunrpc  protocols=udp;</tt>
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Sean O`Malley and Richard Schroeppel
+
+<P>
+PMAPPMAP Sun Portmapper
+<A NAME=2804>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ <i> ?</i>
+Sun Microsystems, Inc., Mountain View, Calif., May 1988.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ The portmapper supports four of the five of the
+procedures defined by Sun.  Indirect Call, Function 5, is
+not implemented.  This implementation is compatible with
+Sun's native implementation.  The <i> x</i>-kernel
+  portmapper is
+treated as a separate protocol that sits on top of the
+<i> x</i>-kernel
+  implementation of Sun RPC.  This implementation
+only supports UDP as a lower level protocol.  Client and
+server protocols running above the sunrpc protocol make
+remote procedures calls to the portmapper, using its
+well-known UDP port number 111.
+<P>
+Our implementation of the Sun Portmapper protocol uses some
+of the original SUN_RPC include files.  You must have access
+to Sun include files to compile this protocol.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+The portmapper is in the ASYNC realm.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+The portmapper is a realm boundary protocol which assumes its single
+lower protocol is in the RPC realm.
+<P>
+ <tt> name=pmap  protocols=sunrpc;</tt>
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Sean O`Malley and Richard Schroeppel
+
+<P>
+TCPTCP (Transmission Control Protocol)
+<A NAME=2829>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ <i> Transmission Control Protocol</i>. Request for Comments
+793, USC Information Sciences Institute, Marina Del Rey, Calif., Sept. 1981
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ TCP is a reliable stream transport protocol. It maintains
+a connection between the server and the client, and provides reliable
+stream delivery to the process. This implementation is an encapsulation
+of the Unix 4.3 BSD implementation.
+<P>
+This implementation of TCP supports input and output buffering.
+Output buffers are contained within TCP.  If the amount of data sent
+and unacknowledged by the peer reaches the output buffer size, TCP
+will block subsequent <em> xPush</em>'s (or will return
+XMSG_ERR_WOULDBLOCK in the case of non-blocking I/O.)
+<P>
+TCP provides support for users to work with finite input buffers.  TCP
+will limit the amount of input data sent to its upper protocol via
+<em> xDemux</em> to the size of the input buffer.  When data have been
+consumed from the user's input buffer, free buffer space must be
+signalled to TCP via a TCP_SETRCVBUFSPACE call (see below.)  If a
+user does not wish to use input buffering, a control message
+signalling an empty buffer should be sent in response to each <em>
+xDemux.</em>
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+TCP is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+TCP removes a pointer to a long (the TCP port number) from the
+participant stack.  TCP ports must be less than 0x10000.  
+If the local participant is missing, or if the
+local protocol number is ANY_PROT, TCP will select an unused local
+port.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> TCP_PUSH:</tt>
+<DD>
+Force a TCP message to be sent.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_GETSTATEINFO:</tt>
+<DD>
+Returns state of the connection.  (session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_DUMPSTATEINFO:</tt>
+<DD>
+Prints out statistics gathered by TCP.  (protocol only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_GETFREEPORTNUM:</tt>
+<DD>
+Returns an unused TCP port number.  This port number will not be given
+out to subsequent TCP_GETFREEPORTNUM calls until it is released with
+TCP_RELEASEPORTNUM.  This allows an opener to separate reservation of
+free ports from the actual open operation, if desired.
+(protocol only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> long
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_RELEASEPORTNUM:</tt>
+<DD>
+Releases a TCP portnumber previously acquired with TCP_GETFREEPORTNUM.
+(protocol only)
+<DL ><DT> Input:
+<DD> long
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_SETRCVBUFSPACE:</tt>
+<DD>
+Tells TCP how many bytes in the receive queue are free.
+(session only)
+<DL ><DT> Input:
+<DD> u_short
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_SETRCVBUFSIZE:</tt>
+<DD>
+Tells TCP the size of the TCP user's receive queue.
+(session only)
+<DL ><DT> Input:
+<DD> u_short
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_GETSNDBUFSPACE:</tt>
+<DD>
+Asks TCP for the number of free bytes its send queue.
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> u_short
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_SETSNDBUFSIZE:</tt>
+<DD>
+Tells TCP to change its send queue to the indicated size
+(session only)
+<DL ><DT> Input:
+<DD> u_short
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_SETOOBINLINE:</tt>
+<DD>
+Tells TCP whether users wants urgent data to be delivered inline
+(non-zero == yes.)  (session only)
+<P>
+<DL ><DT> Input:
+<DD> int
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_GETOOBDATA:</tt>
+<DD>
+reads the urgent data (exactly one byte), returning 1 on a successful
+read or returning 0
+if data was either read already or was not received yet
+(the OOB notification may precede the actual reception
+of the OOB data)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> char
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_OOBPUSH:</tt>
+<DD>
+send a msg in urgent mode
+<DL ><DT> Input:
+<DD> Msg *
+<DT> Output:
+<DD> char
+<P>
+ </DL>
+<P>
+<DT><tt> TCP_OOBMODE:</tt>
+<DD>
+TCP uses this to tell the user of TCP that it has
+urgent data present, i.e., TCP does an xControl() call on
+its parent --- THIS IS AN UPCALL!
+The first void pointer (args[0]) is of type XObj and is
+a pointer to the TCP session that invoked this operation.
+The second pointer (args[1]) is of type u_int and is the
+value of the urgent data mark. 
+The oobmark indicates that the &quot;oobmark-th&quot; byte in the
+receive queue is the oobdata (or will be the oobdata.)
+<P>
+Note: all protocols using TCP without having OOB data delivered
+in-band must be prepared to accept this upcall.
+<P>
+<DL ><DT> Input:
+<DD> void *args[2]
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+ <tt> name=tcp protocols=ip;</tt>
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+Norm Hutchinson, Herman Rao, and David Mosberger-Tang
+<P>
+
+<P>
+TESTTEST (instantiated as 'chantest', 'udptest', etc.)
+<A NAME=2927>&#160;</A>
+<A NAME=TEST>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+The test protocol runs a ``ping-pong'' test of the protocol below it
+for various message lengths and numbers of iterations.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+Transport test protocols run in one of two roles, either as ``client''
+or as ``server.''  The client will send a message to the server and
+wait for a reply before sending the next message.  There are no
+provisions for retransmission -- if the protocol below the test
+protocol drops a message, the test will fail.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+When the test protocol instantiates, it can determine which role it
+should assume in several ways.  Command line parameters can be used to
+cause the same kernel to run as the server on one machine and as the
+client on another.  The server should be started up with a ``-s''
+flag:
+<P>
+<blockquote> <tt> xkernel -s
+</tt></blockquote>
+<P>
+The client side must be told the host address of the server peer (note
+that on the sunos platform, this should be the address of the
+simulated IP host.)  This can be done with the ``-c'' command line
+option, e.g.:
+<P>
+<blockquote> <tt> xkernel -c192.12.69.54
+</tt></blockquote>
+<P>
+If you will be running several tests between the same hosts you may
+find it convenient to copy the test protocol to your build directory
+and edit the declaration of ServerAddr and ClientAddr in your local
+copy to name these hosts directly.  
+This will eliminate the need for client and server flags.  Note
+that most test protocols include other files from the <tt>
+<P>
+protocols/test</tt> directory, so you will either have to copy those files
+as well or add <tt>
+  $(XRT)/protocols/test</tt> to the 
+<tt>
+  TMP_INCLUDES</tt> variable in your Makefile.
+<P>
+If a test protocol is configured with an instance name of 'client' or
+'server', it will come up in the appropriate role.  This can be used
+to run both a client and server in the same kernel for loopback
+testing as in this graph.comp excerpt:
+<P>
+<PRE>...
+name=udp protocols=ip;
+name=udptest/server protocols=udp;
+name=udptest/client protocols=udp;
+</PRE>
+<P>
+If you have configured several standard test protocols into the
+kernel, you can run any subset of them by putting the test names onto
+the command line, e.g.:
+<P>
+<blockquote> <tt> xkernel -testip -testudp
+</tt></blockquote>
+<P>
+With no command line test selections, all of the configured test protocols
+will run.
+<P>
+The number of round trips for each packet size can be set with the
+``trips'' flag:
+<P>
+<blockquote> <tt> xkernel -trips=10000
+</tt></blockquote>
+<P>
+If you use ``dns'' lines (see <A HREF="node185.html#host_names">10.7</A>) in your rom file to map host
+names to IP addresses, then you can use the name in place of the IP
+address when starting the client, i.e.,
+<P>
+Rom file entry:
+<blockquote> <tt> dns mars 192.12.69.54
+</tt></blockquote>
+<P>
+Sample command lines for starting client:
+<blockquote> <tt> xkernel -c mars
+xkernel -cmars
+</tt></blockquote>
+<P>
+Note that the name on the command line must be an exact match (not a
+substring) of the rom file entry.
+<P>
+The test protocols all use the common trace variable <tt> prottest</tt>
+which can be set in the third section of graph.comp:
+<P>
+<blockquote> <PRE>@;
+...
+name=udptest    protocols=udp;
+@;
+name=prottest   trace=TR_EVENTS;
+</PRE>
+</blockquote>
+<P>
+If you set a
+trace level when you declare the test protocol in the second section
+of graph.comp, it will be ignored.
+<P>
+<H5><b> CAVEATS</H5></b><BR>
+<P>
+Remember that if you are using <em> simeth</em> you must use the name of
+the <em> simulated</em> host when you invoke the client, not the real host.
+
+<P>
+UDPUDP (User Datagram Protocol)
+<A NAME=2977>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+ J. Postel. <i> User Datagram Protocol</i>. Request for Comments 
+768, USC Information Sciences Institute, Marina del Ray, Calif., Aug. 1980.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ UDP is a trivial protocol that dispatches messages that arrive 
+at the host to a process running on the host.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+UDP is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+UDP removes a pointer to a long (the UDP port number) from the
+participant stack.  UDP ports must be less than 0x10000.  
+If the local participant is missing, or if the
+local protocol number is ANY_PORT, UDP will select an unused local
+port.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> UDP_ENABLE_CHECKSUM:</tt>
+<DD>
+Cause the session to use checksums on its outgoing packets.  
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> UDP_DISABLE_CHECKSUM:</tt>
+<DD>
+Cause the session to not use checksums on its outgoing packets.
+(session only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> UDP_GETFREEPORTNUM:</tt>
+<DD>
+Returns an unused UDP port number.  This port number will not be given
+out to subsequent UDP_GETFREEPORTNUM calls until it is released with
+UDP_RELEASEPORTNUM.  This allows an opener to separate reservation of
+free ports from the actual open operation, if desired.
+(protocol only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> long
+<P>
+ </DL>
+<P>
+<DT><tt> UDP_RELEASEPORTNUM:</tt>
+<DD>
+Releases a UDP portnumber previously acquired with UDP_GETFREEPORTNUM.
+(protocol only)
+<DL ><DT> Input:
+<DD> long
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+ <tt> name=udp protocols=ip;</tt>
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Larry Peterson and Sean O'Malley
+
+VCACHEVCACHE (Virtual Caching Protocol)
+<A NAME=3026>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+VCACHE is a simple session caching protocol which provides a time
+buffer between when an upper protocol closes a lower session and when
+that close is propagated to the lower session.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+When a VCACHE session is closed, it is placed in a time-expiration
+cache.  When VCACHE receives subsequent opens (active or passive), it
+first looks in its cache for sessions with the same hlp and the same
+remote host.  After a configurable amount of time, closed VCACHE
+sessions will be destroyed and the lower session actually closed.
+<P>
+As an example, VCACHE can be inserted between a UDP server and UDP to
+prevent UDP sessions from being closed when the server releases all
+references.
+<P>
+Server sessions (those created as a result of a match between an
+incoming packet and an openenable) are always cached.  If an
+instantiation of VCACHE is running in <em> symmetric</em> mode, client
+sessions (those created by an xOpen) will be cached as well.  It is
+reasonable to configure VCACHE in symmetric mode above symmetric
+(ASYNC realm) protocols and in asymmetric mode above asymmetric (RPC
+realm) protocols, though this usage is certainly not required.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VCACHE can be used with either ASYNC or RPC realm lower protocols and
+assumes the realm of the protocol below it.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VCACHE passes participants directly to the lower protocol and does not
+make direct use of any participant information.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VCACHE uses a single lower protocol.
+<P>
+VCACHE recognizes the following ROM options:
+<P>
+<DL ><DT><tt> vcache symmetric</tt>
+<DD>:
+<P>
+Run this instantiation in symmetric mode.
+<P>
+<DT><tt> vcache asymmetric</tt>
+<DD>:
+Run this instantiation in asymmetric mode (default).
+<P>
+<DT><tt> vcache interval n</tt>
+<DD>:
+Set the timeout interval for <tt> n</tt> seconds.  A cached VCACHE session
+is eligible to be destroyed if it is idle for <tt> n</tt> seconds and is
+guaranteed to be destroyed if it is idle for more than <tt> 2 * n</tt>
+seconds.
+<P>
+ </DL>
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+VCHANVCHAN (Channel Virtual-Protocol)
+<A NAME=3057>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+ B. Welch. <i> The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ VCHAN is a virtual protocol that multiplexes multiple client
+procedure invocations over some number of open channels. The call
+blocks if there are no idle channels available.  VCHAN was originally
+based on the Sprite RPC protocol.
+<P>
+VCHAN initially opens a default number of channels for a new session,
+though this number can be increased or decreased via control
+operations.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VCHAN is in the RPC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VCHAN expects an IPhost pointer on the stack of each participant.  It
+will not remove this pointer before passing the address down to the
+lower protocol.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> VCHAN_INCCONCURRENCY:</tt>
+<DD>
+Increase the number of active channels by the number given
+(<tt> xControlSessn</tt> only).
+<DL ><DT> Input:
+<DD> <tt> int</tt>
+<DT> Output:
+<DD> none;
+<P>
+ </DL>
+<P>
+<DT><tt> VCHAN_DECCONCURRENCY:</tt>
+<DD>
+Decrease the number of active channels by the number given
+(<tt> xControlSessn</tt> only).
+<DL ><DT> Input:
+<DD> <tt> int</tt>
+<DT> Output:
+<DD> none;
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VCHAN expects to be configured above another RPC realm protocol.  It
+expects that each xOpen on the lower protocol with the same
+participants will return a new lower session.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+<P>
+VDISORDERVDISORDER (Virtual Disorder Protocol)
+<A NAME=3100>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+Shuffles the order of incoming packets.  Used to exercise the
+recovery mechanisms of other protocols.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+VDISORDER sessions deliver packets in a somewhat different order than
+they receive them.  The characteristics of the reordering are 
+controlled by per-session parameters which can be set by
+control operations.  VDISORDER will eventually deliver all packets it
+receives.
+<P>
+VDISORDER has no effect on outgoing packets.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VDISORDER is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VDISORDER passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> VDISORDER_SET_ARRIVAL_INTERVAL:</tt>
+<DD>
+Sets the arrival interval for this session.  This is the number of
+packets that are delivered in-order before the session goes into a
+disordering state.  
+(session only)
+<DL ><DT> Input:
+<DD> <tt> int interval</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VDISORDER_GET_ARRIVAL_INTERVAL:</tt>
+<DD>
+Returns the arrival interval for this session.  
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int interval</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> VDISORDER_SET_DISORDER_INTERVAL:</tt>
+<DD>
+Sets the disorder interval for this session.  This is the number of
+packets that are held while a session is in a disordering state before 
+the set is delivered in a random order to the upper protocol (and the
+session leaves the disordering state.)  This
+parameter controls how far out-of-order a packet might arrive.
+(session only)
+<DL ><DT> Input:
+<DD> <tt> int interval</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VDISORDER_GET_DISORDER_INTERVAL:</tt>
+<DD>
+Returns the disorder interval for this session.  
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int interval</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> VDISORDER_SET_TIMEOUT_INTERVAL:</tt>
+<DD>
+Sets the timeout interval for this session.  When a session enters a
+disordering state, it starts a timeout event for this many
+milliseconds.  If this event fires before the session has received sufficient
+packets to satisfy the disorder interval, it disorders the packets and
+delivers them to the upper protocol anyway.  
+(session only)
+<DL ><DT> Input:
+<DD> <tt> int interval</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VDISORDER_GET_TIMEOUT_INTERVAL:</tt>
+<DD>
+Returns the timeout interval for this session.  
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int interval</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Erich Nahum
+
+<P>
+VDROPVDROP (Virtual Drop Protocol)
+<A NAME=3160>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+Throws away occasional incoming packets.  Used to exercise the
+recovery mechanisms of other protocols.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+VDROP sessions throw away incoming packets at regular intervals.  By
+default, this interval is set in a somewhat random fashion at session
+creation time, though it can be set explicitly on a per-protocol basis
+via a ROM option (see CONFIGURATION below) or on a per-session basis
+via a control operation.
+<P>
+VDROP has no effect on outgoing packets.
+<P>
+VDROP should probably
+allow sessions to have more interesting distributions of drop
+intervals than ``once every N packets.''
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VDROP is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VDROP passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> VDROP_SETINTERVAL:</tt>
+<DD>
+Sets the drop interval for this session.  An interval of 1 drops every
+packet, an interval of 2 drops every other packet, etc.  An interval
+of zero indicates that VDROP is disabled for that session.  (session only)
+<DL ><DT> Input:
+<DD> <tt> int interval</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VDROP_GETINTERVAL:</tt>
+<DD>
+Returns the current drop interval for this session.
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int interval</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VDROP recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> vdrop/xxx interval N</tt>: Instantiation <em> xxx</em> of VDROP
+will use N as the drop interval for all of its sessions.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+VMUXVMUX (Virtual Muliplexing Protocol)
+<A NAME=3201>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+VMUX sits above several lower protocols, making them appear as a
+single protocol.  VMUX makes very simple decisions about which
+protocol to use for each connection.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+VMUX is only active during connection establishment.  When
+openenabled, VMUX openenables all of its lower protocols on behalf of
+the upper protocol.  When opened, VMUX attempts opens its lower
+protocols in the order in which they were specified in the down vector
+until a successful open occurs.  The successfully opened lower session
+is then returned.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+Since VMUX is active only during open, it should be considered in the
+same realm as the protocols below it (which should probably all be in
+the same realm.)
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VMUX passes its participants to the lower protocols unmodified.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+VMUX forwards control operations to the last protocol in the down
+vector list.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+The lower protocols will be opened in the order in which they are
+listed in the configuration entry.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+<P>
+VNETVNET (Virtual Network Protocol)
+<A NAME=3226>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+VNET is a virtual protocol which manages multiple physical network
+protocols.  
+When opened with an IP address, VNET determines if the host can be
+reached directly on one of its physical networks.  If it can, a
+session on that network is opened.  If it can not be directly reached,
+an ERR_XOBJ is returned.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+VNET sits above pairs of network protocols (one per interface) and ARP
+protocols.  When opened with a remote IP address, VNET compares the
+net number with that of its lower protocols to determine if the host
+can be reached directly on a local network, opening the appropriate
+interface protocol (if possible.)
+<P>
+If opened with an IP broadcast address, VNET will determine which
+networks are matched by the broadcast address and will open a lower
+session on each of those networks.  A push on a VNET broadcast session will
+result in a push on all of these lower network sessions.
+<P>
+Use of the IP broadcast address 255.255.255.255 will result in a
+VNET session which broadcasts on all of the local networks.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VNET is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VNET removes a pointer to an IPhost from the top of the stack of the
+remote participant.  Only the remote participant is processed.  New
+participants are created for opening the lower network protocols.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> VNET_GETADDRCLASS:</tt>
+<DD>
+<P>
+Determines the address class of the given IP host.  The address class
+is one of the following:
+<P>
+<DL ><DT><tt> LOCAL_ADDR_C:</tt>
+<DD>
+        An address for the local host.
+<P>
+<DT><tt> REMOTE_HOST_ADDR_C:</tt>
+<DD>
+        Remote host directly reachable on a local net.
+<P>
+<DT><tt> REMOTE_NET_ADDR_C:</tt>
+<DD>
+        Remote host on a remote network.
+<P>
+<DT><tt> BCAST_LOCAL_ADDR_C:</tt>
+<DD>
+        255.255.255.255 -- broadcast address for all local nets.
+<P>
+<DT><tt> BCAST_NET_ADDR_C:</tt>
+<DD>
+        Broadcast address for a single network or a single subnet (if
+        subnets are being used.)
+<P>
+<DT><tt> BCAST_SUBNET_ADDR_C:</tt>
+<DD>
+        Broadcast for a network (more than a single subnet) when
+        subnets are being used.
+<P>
+ </DL>
+<P>
+<DL ><DT> Input:
+<DD>  VnetClassBuf == <tt> { int class; IPhost host; } </tt>
+<DT> Output:
+<DD> VnetClassBuf
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_GETNUMINTERFACES:</tt>
+<DD>
+<P>
+Indicate the number of interfaces used by the VNET protocol (protocol only.)
+<P>
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> <tt> int</tt>
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_HOSTONLOCALNET:</tt>
+<DD>
+
+<P>
+Indicates (through the xControl return value) whether the given host
+is on one of VNET's interfaces.  When performed on a session, only
+those interfaces active on that session will be considered (a typical
+VNET session only uses one interface, though a broadcast session may
+have more than one.)  When performed on a protocol, all interfaces are
+considered.
+<P>
+Returns sizeof(IPhost) if it is
+on a local network, 0 if it is not.
+
+<P>
+<DL ><DT> Input:
+<DD> <tt> IPhost</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_GETINTERFACEID:</tt>
+<DD>
+Returns an opaque identifier indicating the interface used by this
+session.  This identifier may be used in subsequent
+<tt> VNET_DISABLEINTERFACE</tt> and <tt> VNET_ENABLEINTERFACE</tt> calls.
+This operation will fail (and return 0) if performed on a broadcast session
+with more than one interface.  Broadcast sessions never process
+incoming packets, however, so this operation will always succeed when
+performed on a session delivering incoming packets.  (Session only.)
+<P>
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD>  <tt> VOID * </tt>
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_DISABLEINTERFACE:</tt>
+<DD>
+The session will no longer send messages out over the interface
+corresponding to the given interface identifier.  (Session only.)
+<P>
+<DL ><DT> Input:
+<DD>  <tt> VOID * </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_ENABLEINTERFACE:</tt>
+<DD>
+Undoes the effect of a previous <tt> VNET_DISABLEINTERFACE</tt>
+(Session only.)
+<P>
+<DL ><DT> Input:
+<DD>  <tt> VOID * </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VNET_ISMYADDR:</tt>
+<DD>
+<P>
+Indicates (through the xControl return value) whether the given host
+is an address which might be used to reach this host on VNET's local
+networks (i.e., if the address is one of this host's IP addresses or
+is a broadcast address.)
+Returns sizeof(IPhost) if it is local (or broadcast), 0 if it is not.
+<P>
+<DL ><DT> Input:
+<DD> <tt> IPhost</tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VNET expects its lower protocols to be configured in network/ARP
+pairs:
+<P>
+ <tt> name=vnet protocols=eth/1,arp/1,eth/2,arp/2;</tt>
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+<P>
+VSIZEVSIZE (Size Virtual-Protocol)
+<A NAME=3308>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+ VSIZE is a virtual protocol that multiplexes messages
+through N lower-level protocols based on the size of the message
+being sent.  By default, VSIZE determines the maximum packet size that 
+each lower level protocol can handle by performing a GETOPTPACKET 
+control operation on the first N-1 lower protocols (the last lower 
+protocol is assumed to have an infinite maximum packet size). 
+VSIZE sends each message using the lower level protocol with the
+smallest index
+whose optimum packet size is greater than the length of the 
+message.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VSIZE is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VSIZE passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+VSIZE forwards control operations to the ``largest message'' protocol.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VSIZE's lower
+protocols should be order by decreasing efficiency and increasing 
+packet size.
+<P>
+<P>
+<P>
+VSIZE recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> vsize/xxx cutoff C1 C2</tt>: Instantiation <em> xxx</em> of VSIZE 
+should use a cutoff length of C1 bytes for its first down protocol
+and a cutoff value of C2 bytes for its second down protocol. 
+This control operation allows the user of VSIZE to override the 
+GETOPTPACKET.  Note this operation does not check to see if 
+the specified cutoff value is less than the maximum packet size 
+of the lower level protocol.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ Ed Menze
+
+VTAPVTAP (Virtual Wiretap Protocol)
+<A NAME=3336>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+VTAP simulates a wiretap by intercepting all messages as they are sent
+or received.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+VTAP is a virtual protocol that intercepts messages.  It will print
+the entire message unless the tap has been disabled.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+VTAP is in the ASYNC realm.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+VTAP passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> VTAP_ENABLETAP:</tt>
+<DD>
+Cause the session to print the intercepted message.  
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VTAP_DISABLETAP:</tt>
+<DD>
+Cause the session to simply pass along the intercepted message without
+printing it.
+(session only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VTAP_PRINTHEX:</tt>
+<DD>
+If the tap is enabled, causes the session to print the hex
+representation of each byte of the message.
+(session only)
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> VTAP_PRINTCHARS:</tt>
+<DD>
+If the tap is enabled, causes the session to print the character
+representation of each byte of the message.
+(session only) 
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+VTAP expects to be configured between two ASYNC protocols.
+<P>
+<H5><b> AUTHOR</H5></b><BR>
+<P>
+ David C. Schwartz
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html3486 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3484 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3478 HREF="node215.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3488 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3489 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3487 HREF="node217.html"> Device Drivers</A>
+<B>Up:</B> <A NAME=tex2html3485 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html3479 HREF="node215.html">References</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

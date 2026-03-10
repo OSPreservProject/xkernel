@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Routers</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Routers">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html358 HREF="node25.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html356 HREF="node22.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html350 HREF="node23.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html360 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html359 HREF="node25.html"> Hosts</A>
+<B>Up:</B> <A NAME=tex2html357 HREF="node22.html"> Another Example 
+  xsim.data </A>
+<B> Previous:</B> <A NAME=tex2html351 HREF="node23.html"> Networks</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00052000000000000000> Routers</A></H2>
+<P>
+There are four routers shown in Figure <A HREF="node22.html#ans">6</A>.  Below is the entry
+that defines the router at San Francisco:
+<P>
+<PRE>    set rbufs = 60;
+
+    router FCFS SF;
+      rtable = 192.0.5.0 192.0.5.0, 192.0.6.0 192.0.6.0, 192.0.7.0 192.0.7.0, 
+               192.0.8.0 192.0.8.0, 192.0.1.0 192.0.50.1, 192.0.2.0 192.0.50.1, 
+               192.0.3.0 192.0.50.1, 192.0.4.0 192.0.50.1, 192.0.40.0 192.0.50.1, 
+               0.0.0.0 192.0.51.2;
+      args = buf=$rbufs, timeInc=10000, shortTrace=20000:4,
+             traceQueue=192.0.50.2, traceInOut=192.0.50.2, traceOut=192.0.50.2, 
+             traceQueueLen=192.0.50.2, traceQueue=192.0.51.1, traceInOut=192.0.51.1,
+             traceOut=192.0.51.1, traceQueueLen=192.0.51.1;
+</PRE>
+<P>
+The routing table given on the <tt>
+  rtable</tt> line is large but simple.
+It specifies that
+<P>
+<UL><LI> Packets destined for hosts on networks 192.0.5.0, 192.0.6.0,
+192.0.7.0, and 192.0.8.0 are sent to the appropriate host.  The router
+is directly connected to these networks.
+<P>
+<LI> Packets destined for networks 192.0.1.0, 192.0.2.0,
+192.0.3.0, and 192.0.4.0 are sent out on network 192.0.50.0 to address
+192.0.50.1 (this is the L.A. router).
+<P>
+<LI> All other packets are sent out on network 192.0.51.0 to
+address 192.0.51.2 (this is the Chicago router).
+<P>
+</UL>
+<P>
+The first arguments listed configure the router with 60 buffers; the
+<tt>
+  qmin</tt> and <tt>
+  qmax</tt> arguments have no effect at the present
+time, but will be included in a future release.  The rest of the
+arguments are trace options.  They specify that the router should
+trace activity on the network interfaces with addresses 192.0.50.2 and
+192.0.51.1; packets sent out on these interfaces are destined for the
+routers in L.A. and Chicago.  Information that will be traced for each
+interface includes the minimum, maximum, and average send queue size
+in packets and bytes; the average number of bytes/second forwarded to
+the interface; and the average number of bytes/second sent out on the
+interface.  Also, between seconds 5 and 8 of the simulation, trace
+information for each packet sent on interface 192.0.51.1 will be
+saved.
+<P>
+All of the other routers resemble this one.  All routers trace queue
+size and average bytes/second for the interfaces connected to the
+point-to-point links; the packets sent on these interfaces are
+destined for another router.  However, only the SF router uses the
+<tt>
+  pktTrace</tt> option to trace individual packets.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Mon Jun 24 16:40:03 MST 1996</I>
+</ADDRESS>
+</BODY>

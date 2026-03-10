@@ -1,0 +1,81 @@
+
+                The x-kernel Directory Hierarchy
+
+bin
+  The top level `bin' directory contains executable C-shell scripts that
+  are required for, or assist in, building x-kernels.  Subdirectories
+  for each platform/machine contain compiled executables for running
+  on that platform/machine.  These directories will need to appear in
+  your search path when you are building an x-kernel.  They need to be
+  in your path before /bin and /usr/bin in order to pick up GNU make
+  before the standard Unix make (Makefiles supplied with the x-kernel
+  distribution require GNU make).
+
+doc
+  The `doc' directory contains documentation pertinent to the x-kernel
+  release.  The following papers are available in the doc directory:
+    directory:		paper:
+      begin		  Getting Started with the x-kernel
+      idmap		  Map Library Design Notes
+      manual		  x-kernel Programmer's Manual
+      message		  The x-kernel Message Library
+      simulator		  x-Sim User's Manual
+      tutorial		  x-kernel Tutorial
+  Subdirectories in most of these directories contain html versions
+  of the document.
+
+etc
+  The `etc' directory contains two protocol table files, prottbl.std and
+  prottbl.nonstd, at least one of which is required to build an x-kernel.
+
+include
+  The `include' directory contains files included by C source files
+  during compilation (e.g., x-kernel libraries and protocols).
+
+lib
+  The `lib' directory contains external libraries used by the x-kernel.
+
+makefiles
+  The `makefiles' directory contains three Makefiles used when building
+  x-kernels.  These Makefiles are "included" in other Makefiles via the
+  GNU make include facility, and therefore must not be moved from this
+  directory, and need not be copied anywhere else.
+
+pi
+  The `pi' (platform independent) directory contains the C source files 
+  that make up x-kernel libraries (Uniform Protocol Interface Library, 
+  Message Library, Participant Library, Event Library, Map Library, 
+  Thread Library, Trace Library, Data-Trace Library and utility routines).  
+
+protocols
+  The `protocols' directory contains the C source files that make up
+  the following protocols:  ARP, ASP, BID, BIDCTL, BLAST, CHAN, ETH,
+  FDDI, ICMP, IP, SELECT, SWP TCP, TEST, UDP, VCHAN, VDROP, VNET and
+  VSIZE.  There is also an include directory, containing include files
+  required by the protocol code.
+
+util
+  The `util' directory contains the C source files that are used to
+  build the executables found in the bin subdirectories for each
+  platform/machine.
+
+user_level, simulator and stand_alone
+  These are the three modes in which the x-kernel runs: in user-space
+  on Unix, as a network simulator, and stand-alone on Alphas.  Each
+  mode has the following common subdirectories:
+    build/Template
+      contains mode-specific Makefiles, sample top-level Makefiles
+      for different platforms, and example graph.comp and rom files
+    build
+      contains build directories for individuals building x-kernels
+      of that mode
+    pi
+      contains mode-specific x-kernel libraries and may contain code
+      specific to the mode (e.g., a message tool specific to the
+      simulator)
+    platforms
+      contains platform-specific code for the mode
+    protocols
+      contains mode-specific protocol libraries and may contain code
+      for protocols that are specific to the mode (e.g., instrumented
+      for the simulator)

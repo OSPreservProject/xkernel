@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Adding and Stripping Headers</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Adding and Stripping Headers">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html208 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html206 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html200 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html210 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html209 HREF="node11.html"> Fragmenting and Reassembling </A>
+<B>Up:</B> <A NAME=tex2html207 HREF="node9.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html201 HREF="node9.html"> Message Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00041000000000000000> Adding and Stripping Headers</A></H2>
+<P>
+As outgoing messages move down the protocol graph, each protocol
+attaches (pushes) its header onto the front of the message. Similarly,
+as an incoming message moves up the protocol graph, each protocol
+strips (pops) its header from the front of the message. The message
+object supports the following two operations for pushing and popping
+headers:
+<P>
+<blockquote>  char *msgPush(Msg *message, int length)<BR> 
+<BR> 
+ char *msgPop(Msg *message, int length)
+</blockquote>
+<P>
+ Both operations return a pointer to a buffer that contains
+the header. In the case of  msgPush, room for  length
+bytes is attached to the front of the  message, and a pointer to
+this memory location is returned. The protocol can then write the
+header to this location to effectively add the header to the message.
+In the case of  msgPop,  length bytes are removed from the
+front of the message. The protocol can then read the header available
+at the returned memory location.  Figures <A HREF="node10.html#push">7</A> and <A HREF="node10.html#pop">8</A>
+illustrate the semantics of the two operations.
+<P>
+<P><A NAME=317>&#160;</A><A NAME=push>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img7.gif">
+<BR><STRONG>Figure 7:</STRONG> Effects of msgPush operation.<BR>
+<P>
+<P>
+<P><A NAME=322>&#160;</A><A NAME=pop>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img8.gif">
+<BR><STRONG>Figure 8:</STRONG> Effects of msgPop operation.<BR>
+<P><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

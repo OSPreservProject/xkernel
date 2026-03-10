@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html869 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html867 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html863 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html871 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html872 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html870 HREF="node28.html"> Map Library</A>
+<B>Up:</B> <A NAME=tex2html868 HREF="node24.html"> Event Library</A>
+<B> Previous:</B> <A NAME=tex2html864 HREF="node26.html"> Event Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00063000000000000000> Usage Rules</A></H2>
+<A NAME=event_usage>&#160;</A>
+<P>
+<H3><A NAME=SECTION00063100000000000000> Repeating Events</A></H3>
+<A NAME=repeat_events>&#160;</A>
+<P>
+Each event that is scheduled executes at most one time.  Repeating
+events are programmed as illustrated in Figure <A HREF="node27.html#figrepeat">3</A>.
+<P>
+<P><A NAME=986>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img3.gif">
+<BR><STRONG>Figure 3:</STRONG> Repeating events <A NAME=figrepeat>&#160;</A><BR>
+<P><H3><A NAME=SECTION00063200000000000000> Cancellable Events</A></H3>
+<A NAME=cancel_events>&#160;</A>
+<P>
+The evIsCancelled routine is designed to make it easy to write
+events which might be cancelled before (or while) they run.  It is
+common practice, for example, for a session to pass session state to a
+timeout event.  The evIsCancelled notification can be used to
+synchronize the timeout event and the possible destruction of the
+session state.  An example is given in Figure <A HREF="node27.html#figcancel">4</A>.
+<P>
+<P><A NAME=987>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img4.gif">
+<BR><STRONG>Figure 4:</STRONG> Cancellable events <A NAME=figcancel>&#160;</A><BR>
+<P><H3><A NAME=SECTION00063300000000000000> Event Granularity</A></H3>
+<A NAME=event_gran>&#160;</A>
+<P>
+Although the event library uses an efficient representation (timing
+wheels) protocol programmers should be careful to not schedule events
+that are too fine grained.  For example, in TCP, it is better to
+schedule one event for every session rather than for every message
+that is sent.
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

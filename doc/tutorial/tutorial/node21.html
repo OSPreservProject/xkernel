@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Initialization</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Initialization">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html334 HREF="node22.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html332 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html326 HREF="node20.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html336 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html335 HREF="node22.html"> Opening Connections</A>
+<B>Up:</B> <A NAME=tex2html333 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html327 HREF="node20.html"> Header Files</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00082000000000000000> Initialization</A></H2>
+<A NAME=initialization>&#160;</A>
+<P>
+The C functions that implement a given protocol can be distributed
+across multiple  .c files. In the case of ASP, they are all
+contained in a single file named  asp.c. The rest of this
+section walks through these functions one at at time.
+<P>
+We begin with function  asp_init, which is called at system
+startup time.  This function initializes the ASP protocol object,
+including protocol state and maps. It then does an  xOpenEnable
+call on the protocol configured below it (usually IP) to inform it
+that ASP is willing to accept messages from any host.   xGetDown
+is used to obtain a handle for the protocol that was configured below
+ASP. (In theory, ASP may have more than one protocol configured below
+it; the second argument to  xGetDown asks for the first of these.)
+<P>
+<PRE>void
+asp_init(Protl self)
+{
+    ProtlState *pstate;
+    Protl      llp;
+    Part       part;
+
+    getproc_protl(self);
+
+    /* create and initialize protocol state */
+    pstate = X_NEW(ProtlState);
+    bzero((char *)pstate, sizeof(ProtlState));
+    self-&gt;state = (void *)pstate;
+    pstate-&gt;activemap  = mapCreate(ACTIVE_MAP_SIZE, sizeof(ActiveId));
+    pstate-&gt;passivemap = mapCreate(PASSIVE_MAP_SIZE, sizeof(PassiveId));
+
+    /* find lower level protocol and do a passive open on it */
+    llp = xGetProtlDown(self, 0);
+    if (!xIsProtl(llp))
+        Kabort(&quot;ASP could not get lower protocol&quot;);
+    partInit(&amp;part, 1);
+    partPush(part, ANY_HOST, 0);
+    if (xOpenEnable(self, self, llp, &amp;part) == XK_FAILURE) {
+        xTrace0(aspp, TR_ALWAYS,
+               &quot;asp_init: openenable on lower protocol failed&quot;);
+        xFree((char *) pstate);
+        return;
+    }
+}
+</PRE>
+<P>
+Because in this example we are dealing not just with the interfaces
+between objects but with their implementation, we need to deal with
+some of the internal structure of the  Protl and  Sessn
+objects, which we have glossed over up until now. For example, in the
+preceding code, we initialized the  state data structure in the
+ASP  Protl object. One important part of initialization of the
+ Protl object is to fill in the table that will cause operations
+on the object (e.g.,  xOpen) to invoke the appropriate function
+to implement that operation (e.g.,  aspOpen). In the case of
+ASP, the subroutine  getproc_protl fills out this operation
+table:
+<P>
+<PRE>static void
+getproc_protl(Protl p)
+{
+    /* fill in the function pointers to implement protocol operations */
+    p-&gt;open         = aspOpen;
+    p-&gt;openenable   = aspOpenEnable;
+    p-&gt;demux        = aspDemux;
+    p-&gt;controlprotl = aspControlProtl;
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

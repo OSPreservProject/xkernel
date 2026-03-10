@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> VSIZE</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" VSIZE">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1698 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1696 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1692 HREF="node92.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1700 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1701 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1699 HREF="node94.html"> Device Drivers</A>
+<B>Up:</B> <A NAME=tex2html1697 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1693 HREF="node92.html"> VDROP</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001721000000000000000> VSIZE</A></H2>
+<P>
+<A NAME=2975></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+VSIZE (Size Virtual-Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+VSIZE is a virtual protocol that multiplexes messages
+through N lower-level protocols based on the size of the message
+being sent.  By default, VSIZE determines the maximum packet size that 
+each lower level protocol can handle by performing a GETOPTPACKET 
+control operation on the first N-1 lower protocols (the last lower 
+protocol is assumed to have an infinite maximum packet size). 
+VSIZE sends each message using the lower level protocol with the
+smallest index
+whose optimum packet size is greater than the length of the 
+message.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+VSIZE is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+VSIZE passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+VSIZE forwards control operations to the ``largest message'' protocol.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+VSIZE's lower protocols should be order by decreasing efficiency and
+increasing packet size.
+<P>
+<P>
+<P>
+VSIZE recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt>vsize/xxx cutoff C1 C2</tt>: Instantiation <em>xxx</em> of VSIZE 
+should use a cutoff length of C1 bytes for its first down protocol
+and a cutoff value of C2 bytes for its second down protocol. 
+This control operation allows the user of VSIZE to override the 
+GETOPTPACKET.  Note this operation does not check to see if 
+the specified cutoff value is less than the maximum packet size 
+of the lower level protocol.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+<P>
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

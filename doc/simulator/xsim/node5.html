@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The 
+  set Entry</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The 
+  set Entry">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html123 HREF="node6.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html121 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html115 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html125 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html124 HREF="node6.html"> The 
+  convert Entry</A>
+<B>Up:</B> <A NAME=tex2html122 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html116 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00041000000000000000> The 
+  set Entry</A></H2>
+<P>
+The <tt>
+  set</tt> entry allows you to associate a string with a variable;
+the string will replace references to the variable later in the text.
+For example,
+<P>
+<PRE>    set ip = ip, ip vnet, vnet eth arp, arp eth, eth ethd, ethd sim;
+
+    ...
+
+    host h1n1;
+      protocols = megtest vtcp, vtcp $ip;
+</PRE>
+<P>
+means that the reference to <tt>
+  $ip</tt> is replaced by the
+protocol stack on the right side of the <tt>
+  set</tt> command, which is
+equivalent to the following
+<P>
+<PRE>host h1n1;
+      protocols = megtest vtcp, vtcp ip, ip vnet, vnet eth arp, arp eth, 
+                  eth ethd, ethd sim;
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

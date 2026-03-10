@@ -1,0 +1,2 @@
+FILES = ttcp_input ttcp_output ttcp_x
+DIRS =

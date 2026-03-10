@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Configuring a Protocol Graph</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Configuring a Protocol Graph">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html140 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html138 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html132 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html142 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html141 HREF="node5.html"> Operations on Protocol </A>
+<B>Up:</B> <A NAME=tex2html139 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html133 HREF="node3.html"> Protocols and Sessions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00031000000000000000> Configuring a Protocol Graph</A></H2>
+<A NAME=secconfig>&#160;</A>
+<P>
+Before presenting the operations that protocol and session objects
+export, we first explain how a protocol programmer configures a
+protocol graph. Standardization bodies like the ISO and the IETF
+define a particular network architecture that includes a specific set
+of protocols. In the Internet architecture, for example, TCP depends
+on IP, by definition.  This suggests that it is possible to
+``hard-code'' TCP's dependency on IP into the TCP implementation.
+While this could be done in the case of TCP, the <b>x</b>-kernel supports a
+more flexible mechanism for configuring a protocol graph. This makes
+it easy to plug protocols together in different ways. While this is a
+quite powerful thing to be able to do, one has to be careful that it
+makes sense to have any two protocols adjacent to each other in the
+protocol graph.
+<P>
+Quite simply, a user that wants to configure a protocol graph
+specifies the graph with a text file, called  graph.comp, of the
+following form:
+<P>
+<blockquote>  name=lance;<BR> 
+ name=eth protocols=lance;<BR> 
+ name=arp protocols=eth;<BR> 
+ name=ip protocols=eth,arp;<BR> 
+ name=icmp protocols=ip;<BR> 
+ name=udp protocols=ip;<BR> 
+ name=tcp protocols=ip;
+</blockquote>
+<P>
+ This specification results in the protocol graph depicted in
+Figure <A HREF="node4.html#prot_graph">2</A>. In this example graph,  lance and 
+eth combine to implement an Ethernet device driver:  lance is
+the device-specific half and  eth is the device-independent
+half. Also,  arp is the Address Resolution Protocol (it is used
+to translate IP addresses into Ethernet addresses) and  icmp is
+the Internet Control Message Protocol (it sends error messages on
+behalf of TCP and IP). The  name field in each line specifies a
+protocol (by name) and the  protocols field says which other
+protocols this protocol depends on. Not shown in this example is a
+ dir field that identifies the directory where the named
+protocol implementation can be found; by default, it is the same as
+the name of the protocol.  The <b>x</b>-kernel build program, called 
+compose, parses this specification, and generates some C code that
+initializes the protocol graph when the system is booted.
+<P>
+<P><A NAME=110>&#160;</A><A NAME=prot_graph>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img2.gif">
+<BR><STRONG>Figure 2:</STRONG> Example Protocol Graph.<BR>
+<P><BR> <HR><A NAME=tex2html140 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html138 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html132 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html142 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html141 HREF="node5.html"> Operations on Protocol </A>
+<B>Up:</B> <A NAME=tex2html139 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html133 HREF="node3.html"> Protocols and Sessions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

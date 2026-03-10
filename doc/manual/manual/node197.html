@@ -1,0 +1,193 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocol Tables</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocol Tables">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3254 HREF="node198.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3252 HREF="node194.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3246 HREF="node196.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3256 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3257 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3255 HREF="node198.html"> ROM options</A>
+<B>Up:</B> <A NAME=tex2html3253 HREF="node194.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3247 HREF="node196.html"> Specifying a Protocol </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000133000000000000000> Protocol Tables</A></H2>
+<A NAME=protocol_tables>&#160;</A>
+<P>
+The <i> x</i>-kernel
+  runtime environment always includes a protocol table that
+defines the number space protocols use to identify each other.  The
+<i> x</i>-kernel
+  builds a table of protocol numbers by reading configuration
+files at runtime, and provides an operation for protocols to query
+this table to determine the protocol corresponding to a protocol
+number.  This frees protocol developers from having to embed explicit
+protocol numbers in the protocol code itself.
+<P>
+The reason that the protocol table is needed may not be obvious.
+After an <i> x</i>-kernel
+  protocol receives an incoming data message and finishes
+processing it, the message must be passed up to the appropriate
+higher-level protocol.  To do this, the protocol must determine the
+high level protocol to which the message belongs; for example, the IP
+protocol must decide if a received message should be passed up to UDP
+or TCP.  Each <i> x</i>-kernel
+  message carries in its message headers fields
+containing the numbers of the protocols that sent it, and these
+determine which protocols should process the message on the receiving
+host.  Thus, the protocol holding the message extracts the protocol
+number of the next high level protocol from the message header,
+queries the protocol table, and passes the message on to the indicated
+protocol.
+<P>
+If the <tt>
+  graph.comp</tt> file does not include any non-standard
+protocols, one of the default protocol tables in <tt>
+<P>
+/usr/xkernel/etc</tt> may safely be used.
+<P>
+The following is an example protocol table file.
+<P>
+<PRE>      #
+      # prottbl
+      #
+      # This file describes absolute protocol id's and gives relative
+      # protocol numbers for those protocols that use them.
+      #
+
+      eth      1
+      {
+          ip       x0800
+          arp      x0806
+          rarp     x8035
+          #
+          # ethernet types x3*** are not reserved
+          #
+          blast    x3001
+      }
+      ip       2
+      {
+          icmp     1
+          tcp      6
+          udp      17
+          #
+          # IP protocol numbers n, 91 &lt; n &lt; 255, are unassigned
+          #
+          blast    101
+      }
+      arp      3
+      rarp     4
+      udp      5
+      tcp      6
+      icmp     7
+      blast    8
+      sunrpc   9
+</PRE>
+<P>
+Each protocol has an entry of the form:
+<P>
+<P>
+<P>
+<blockquote> <tt>
+  name  idNumber  [ {  hlp1  relNum1  hlp2  relNum2  ... } ] </tt>
+</blockquote>
+<P>
+<P>
+<P>
+where <tt>
+  idNumber</tt> uniquely identifies each protocol.
+<P>
+There are two ways for a protocol to define its protocol number space.
+The first technique uses an <em> explicit numbering</em> scheme; the
+protocol explicitly indicates which protocols may be configured above
+it and the relative number that should be used for each higher-level
+protocol.  Use of this numbering scheme is indicated by the presence
+of the optional <em> hlp</em> list after the protocol's <em> idNumber</em>.
+<P>
+The second technique uses an <em> implicit numbering</em> scheme; the
+protocol does not explicitly name its allowed upper protocols, but
+will implicitly use each protocol's unique <em> idNumber</em> as its
+relative protocol number.  BLAST, for example, employs this technique
+and would use SUNRPC's <em> idNumber</em> 9 as its protocol number
+relative to BLAST.  Protocol ID numbers are 4-byte quantities in the
+<i> x</i>-kernel
+ , so protocols using implicit numbering have a 4-byte field in
+their headers for the upper protocol number.
+<P>
+Implicit numbering clearly allows more flexibility in how protocols
+may be composed.  As flexible composability is one of the goals of the
+<i> x</i>-kernel
+ , all new protocols written in the <i> x</i>-kernel
+  should use this implicit
+numbering scheme.
+<P>
+The <i> x</i>-kernel
+  is distributed with two useful protocol table files: <tt>
+<P>
+prottbl.std</tt> and <tt>
+  prottbl.nonstd</tt>. These files are located in
+<tt>
+  /usr/xkernel/etc</tt>. The first of these two files, <tt>
+<P>
+prottbl.std</tt>, contains the standard protocol numbers; e.g., TCP is
+known as protocol ``6'' relative to IP, IP is known as protocol
+``x0800'' relative to the ethernet, and so on.  This file should be
+used when there is no danger of interfering with the standard protocol
+suite on the platform you are using.  The second file, <tt>
+<P>
+prottbl.nonstd</tt>, uses non-standard protocol numbers.  You will want to
+use this file when there is a danger of interfering with the
+platform's native protocol stack; e.g., when both the <i> x</i>-kernel
+  and the
+native stack are running and getting packets diverted their way by a
+packet filter.
+<P>
+All <i> x</i>-kernel
+ s must load at least one protocol table, and all protocols
+configured in a kernel must have an entry in the protocol table.  If
+you are writing a new protocol, you will probably want to define an
+auxiliary protocol table which assigns a temporary <em> idNumber</em> to
+your new protocol and then configure your kernel to read in both the
+system table and your auxiliary table.  If you need to configure your
+new protocol above an existing protocol which uses explicit numbering,
+you can augment the table for the existing protocol as in this
+example.
+<P>
+<PRE>      #
+      # Auxiliary protocol table
+      #
+
+      asp  1000
+
+      ip   2  {
+          asp  200
+      }
+</PRE>
+<P>
+Here, we define our new protocol ASP and indicate that it has protocol
+number 200 relative to IP.  Note that when augmenting the tables of
+other protocols, the <em> idNumber</em> of the other protocol must match
+its number in the system file.
+<P>
+The <i> x</i>-kernel
+  runs consistency checks on the protocol tables and will give
+error messages and abort in the presence of inconsistencies.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html3258 HREF="node198.html#SECTION000133100000000000000"> ROM options</A>
+</UL>
+<BR> <HR><A NAME=tex2html3254 HREF="node198.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3252 HREF="node194.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3246 HREF="node196.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3256 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3257 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3255 HREF="node198.html"> ROM options</A>
+<B>Up:</B> <A NAME=tex2html3253 HREF="node194.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3247 HREF="node196.html"> Specifying a Protocol </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

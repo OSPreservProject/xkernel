@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> BID</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" BID">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1484 HREF="node76.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1482 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1476 HREF="node74.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1486 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1487 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1485 HREF="node76.html"> BIDCTL</A>
+<B>Up:</B> <A NAME=tex2html1483 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1477 HREF="node74.html"> ASP</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000173000000000000000> BID</A></H2>
+<P>
+<A NAME=2119></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+BID (Boot ID Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+BID is the filtering module of the BootId protocol. 
+The BootId protocol is designed to advise workstations that a peer has
+rebooted, to protect protocols from receiving messages generated
+during previous boot incarnations, and to inform higher protocols of a
+peer's reboot in a timely fashion.
+<P>
+If an upper protocol registers with BIDCTL protocol and messages
+from its session pass through BID sessions, the BootId protocol
+guarantees that a message from a rebooted peer will not be sent to an
+upper protocol until the upper protocol has been informed of the
+reboot.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+BID sessions stamp all outgoing messages with a local and remote
+BootId and filter out all incoming messages which do not have the
+correct BootIds.  Determination of the ``correct'' BootId is made by
+the BIDCTL protocol.  BID requires BIDCTL.
+<P>
+BID is not reliable.  If there is confusion between two peers as to
+what their mutual BootIds are, messages between them will be silently
+dropped until the confusion is resolved.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+BID is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+BID expects an IPhost on the top of each participant.  It examines
+this value but does not remove it form the participant stack before
+opening its transport protocol.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+BID expects to be configured above two protocols.  The first is the
+transport protocol and the second is the BIDCTL protocol.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+<P>
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

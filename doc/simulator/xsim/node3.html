@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Example Internet Configuration</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Example Internet Configuration">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html96 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html94 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html88 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html98 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html97 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B>Up:</B> <A NAME=tex2html95 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html89 HREF="node2.html"> Overview</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00030000000000000000> Example Internet Configuration</A></H1>
+<A NAME=example>&#160;</A>
+<P>
+A simulated internet is constructed out of three kinds of building
+blocks: <i>networks</i>, <i>routers</i>, and <i>hosts</i>.  The <tt>
+<P>
+xsim.data</tt> file describes all aspects of the simulated internet,
+including its topology, its link types and speeds, the buffer space
+available on its routers, and the protocol stacks running on its
+hosts.  The following section presents an <tt>
+  xsim.data</tt> file for
+a simple internetwork.
+<P>
+Our example internet contains two Ethernets and a 200KBps
+point-to-point link.  A FCFS router attaches to each Ethernet, and the
+point-to-point link connects the routers.  Two hosts, ``1'' and ``2'',
+are configured on each Ethernet, for a total of four hosts.  When the
+simulator is executed, a 1MB file is transferred between the hosts
+named ``1''; the hosts named ``2'' conduct random <i>tcplib</i>
+transfers to provide the background traffic [<A HREF="node20.html#Danzig91sigcomm">CDJM91</A>].
+Figure <A HREF="node3.html#internet">3</A> shows a picture of our example internet.
+<P>
+<P><A NAME=164>&#160;</A><A NAME=internet>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img3.gif">
+<BR><STRONG>Figure 3:</STRONG> The internet to be simuated.<BR>
+<P>
+<P>
+Here is the <tt>
+  xsim.data</tt> file we've constructed to represent the
+pictured internet:
+<P>
+<PRE>    set ip = ip, ip vnet, vnet eth arp, arp eth, eth ethd, ethd sim;
+    set buf = 50;
+    set db = db.out;
+    set delay = 10ms;
+    set megTime = 30;
+    set time = 90;
+    set rbuf = 15;
+
+    #
+    # Define hosts
+    #
+    host h1n1;
+      protocols = megtest rtcp, rtcp $ip;
+      args = -c192.0.2.1 -buf=$buf -tcpTrace=60000 
+             -db=$db -delay=$delay -megTime=$megTime;
+ 
+    host h2n1;
+      protocols = traffic rtcp, rtcp $ip;
+      args = -hosts 1 192.0.2.2 -cit=30 -db=$db -trafficTime=$time 
+             -trafficTrace=60000 -ethdTraceOut -reset=10;
+
+    host h1n2;
+      protocols = megtest rtcp, rtcp $ip;
+      args = -s;
+ 
+    host h2n2;
+      protocols = traffic rtcp, rtcp $ip;
+      args = -s;
+
+    #
+    # Define routers
+    #
+    router FCFS r1;
+      rtable = 192.0.1.0 192.0.1.0, 192.0.2.0 192.0.3.2;
+      args = buf=$rbuf, shortTrace=10000, traceQueue=192.0.3.1, 
+             traceOut=192.0.3.1;
+ 
+    router FCFS r2;
+      rtable = 192.0.2.0 192.0.2.0, 192.0.1.0 192.0.3.1;
+      args = buf=$rbuf, shortTrace=10000, traceIn=192.0.2.100, 
+             traceQueue=192.0.3.2;
+
+    # 
+    # Define networks, connectivity
+    #
+    net ETH 192.0.1.0;
+      connections = r1 192.0.1.100, h1n1 ethd 192.0.1.1, h2n1 ethd 192.0.1.2;
+      args = collisions=off;
+ 
+    net ETH 192.0.2.0;
+      connections = r2 192.0.2.100, h1n2 ethd 192.0.2.1, h2n2 ethd 192.0.2.2;
+      args = collisions=off;
+
+    net PP 192.0.3.0;
+      connections = r1 192.0.3.1, r2 192.0.3.2;
+      args = rate=200KB, delay=10ms;
+</PRE>
+<P>
+We now highlight certain aspects of this <tt>
+  xsim.data</tt> file, and
+point out how parts of this file correspond to features of the
+internet of Figure <A HREF="node3.html#internet">3</A>.  For more details on any of the
+items discussed, see Section <A HREF="node4.html#spec">3</A>.
+<P>
+The first lines of the example file contain <tt>
+  set</tt> commands.  The
+<tt>
+  set</tt> command simply associates a variable with a string.
+Subsequent references to the variable, prefixed with a <tt>
+  $</tt> sign,
+are replaced by the associated string.
+<P>
+Next, we find a group of <tt>
+  host</tt> entries.  These entries define
+the configurations and behaviors of the four hosts shown in
+Figure <A HREF="node3.html#internet">3</A>.  Following the keyword <tt>
+  host</tt> in each
+entry is the host's name.  The <tt>
+  protocols</tt> line in each <tt>
+<P>
+host</tt> entry indicates the protocol stack on that host; those hosts
+with <tt>
+  megtest</tt> at the top of their stack will stream the 1MB
+file, while those with <tt>
+  traffic</tt> on the stack will conduct the
+random transfers. (The protocol stacks are not shown in
+Figure <A HREF="node3.html#internet">3</A>.)  Finally, the <tt>
+  args</tt> line contains
+arguments interpreted by the host's protocols.  An argument of
+particular significance is the <tt>
+  -c192.0.2.1</tt> of host <tt>
+  h1n1</tt>,
+which indicates that this host is a <tt>
+  megtest</tt> client talking to a
+server at IP address 192.0.2.1; correspondingly, host <tt>
+  h1n2</tt>
+specifies the <tt>
+  -s</tt> argument to indicate its willingness to accept
+a <tt>
+  megtest</tt> connection from any client.  The <tt>
+  -hosts 1
+192.0.2.2</tt> argument of host <tt>
+  h2n1</tt> similarly indicates that this
+host is a <tt>
+  traffic</tt> client, talking to a server at the given IP
+address.
+<P>
+Following the host specifications are entries to define the two
+routers.  The keyword <tt>
+  router</tt> is followed by the type of router
+(FCFS) and the router's name.  The <tt>
+  rtable</tt> line lists the
+routing table for the router.  Referring to Figure <A HREF="node3.html#internet">3</A> and
+the entry for router <tt>
+  r1</tt>, we note that since the router connects
+to network 192.0.1.0, it forwards packets with that network
+destination directly to the appropriate host. However, it directs
+packets addressed to network 192.0.2.0 to the router at IP address
+192.0.3.2.  The final lines of a given <tt>
+  router</tt> entry contain
+arguments used to configure that router.
+<P>
+Now consider the <tt>
+  net</tt> entries that specify the two Ethernets and
+the point-to-point link.  The first line lists the type of network
+(e.g., ETH) and its network IP address.  The <tt>
+  connections</tt> line
+lists all of the routers and hosts connected to the network, and
+assigns them their IP addresses. In the case of hosts, a driver
+instance---<tt>
+  ethd</tt> in the example---is also specified.  The <tt>
+<P>
+args</tt> line sets various network-specific parameters, such as the
+200KBps rate of the point-to-point link.
+<P>
+The next section documents all aspects of the <tt>
+  xsim.data</tt> file in
+detail.  Section <A HREF="node10.html#more_examples">4</A> then presents a second, much larger,
+<tt>
+  xsim.data</tt> file.
+<P>
+<BR> <HR><A NAME=tex2html96 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html94 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html88 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html98 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html97 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B>Up:</B> <A NAME=tex2html95 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html89 HREF="node2.html"> Overview</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

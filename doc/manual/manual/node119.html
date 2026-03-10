@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> mapResolve</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" mapResolve">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2241 HREF="node120.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2239 HREF="node116.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2233 HREF="node118.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2243 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2244 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2242 HREF="node120.html"> mapRemoveBinding</A>
+<B>Up:</B> <A NAME=tex2html2240 HREF="node116.html"> Map Operations</A>
+<B> Previous:</B> <A NAME=tex2html2234 HREF="node118.html"> mapBind</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00072300000000000000> mapResolve</A></H3>
+<A NAME=mapResolve>&#160;</A>
+<A NAME=1071>&#160;</A>
+<P>
+Looks for the internal <tt>
+  id</tt> bound to the external <tt>
+  key</tt> in
+<tt>
+  map</tt>.  The resolution will be done with <tt>
+  keySize</tt> bytes
+of what <tt>
+  key</tt> points to, where <tt>
+  keySize</tt> is the parameter
+that was used in the <tt>
+  mapCreate</tt> call.  If a binding is found,
+<tt>
+  *id</tt> is assigned the value of the internal identifier and <tt>
+<P>
+XK_SUCCESS</tt> is returned.  If no appropriate binding is found, <tt>
+<P>
+mapResolve</tt> returns <tt>
+  XK_FAILURE</tt>.  If <tt>
+  id</tt> is NULL, only
+the error code is returned.
+<P>
+<P>
+<tt>
+  XkReturn mapResolve(Map map, void *key, void **id)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

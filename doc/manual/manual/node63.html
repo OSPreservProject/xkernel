@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Build Procedure</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Build Procedure">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1319 HREF="node64.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1317 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1311 HREF="node62.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1321 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1322 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1320 HREF="node64.html"> Examples</A>
+<B>Up:</B> <A NAME=tex2html1318 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1312 HREF="node62.html"> ROM Files</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000135000000000000000> Build Procedure</A></H2>
+<A NAME=build_proc>&#160;</A>
+<P>
+Once you have edited the graph.comp file to include all
+protocols and device drivers to be configured into the x-kernel
+ , an
+instance of the x-kernel
+  can be built.  Execute the following steps.
+(The protocol table and ROM files can be specified and even changed at
+a later time because they are read at runtime.)
+<P>
+<OL><LI>
+Put /usr/xkernel/bin/BINTYPE and /usr/xkernel/bin in
+your search path, where BINTYPE is one of sunos-sparc,
+solaris-sparc, osf1-alpha, linux-alpha, 
+linux-x86 or irix-mips.
+<P>
+These must occur before /bin and /usr/bin.  This allows
+use of the version of make distributed with the x-kernel
+  (GNU make
+v. 3.66), which is included in the BINTYPE directory, rather
+than the standard Unix make.
+<P>
+<LI>
+Modify the Makefile in the build directory.  The variable XRT
+in this Makefile must be a path to the root of the x-kernel
+  source tree;
+e.g., /usr/xkernel.  The x-kernel
+  uses a trace package to generate
+debugging information; to enable the tracing facility, set the
+Makefile variable HOWTOCOMPILE to DEBUG.  To obtain
+accurate performance timings, variable HOWTOCOMPILE should be
+assigned OPTIMIZE.  This causes all trace of tracing code to be
+eliminated from the kernel.
+<P>
+<LI>
+Type: make compose
+<P>
+If this is the first time make compose has been run, you may
+see what appear to be error messages about missing files, such as
+Makefile.local and DEPS/Makedep.*.  These warnings can
+be ignored, since these files will be created by the running of 
+make compose.
+<P>
+<LI>
+Type: make depend
+<P>
+<LI>
+Type: make
+<P>
+</OL>
+<P>
+Object files will be placed in a subdirectory of the OBJS
+directory, whose name reflects the chosen configuration and platform
+(e.g., UL-DEBUG-sunos-sparc). Object files are stored
+similarly throughout the x-kernel
+  hierarchy.  The final x-kernel
+  executable
+(xkernel) will be placed in your build directory.
+<P>
+Steps 3 through 5 must be repeated whenever you change the 
+graph.comp file.  If the Makefile is changed, only step 5 must be
+repeated.  Changes to the protocol tables and ROM files do not require
+rebuilding tke x-kernel
+ .
+<P>
+<BR> <HR><A NAME=tex2html1319 HREF="node64.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1317 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1311 HREF="node62.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1321 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1322 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1320 HREF="node64.html"> Examples</A>
+<B>Up:</B> <A NAME=tex2html1318 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1312 HREF="node62.html"> ROM Files</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

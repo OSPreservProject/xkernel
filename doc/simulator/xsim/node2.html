@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Overview</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Overview">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html85 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html83 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html77 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html87 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html86 HREF="node3.html"> Example Internet Configuration</A>
+<B>Up:</B> <A NAME=tex2html84 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html78 HREF="node1.html">Contents</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00020000000000000000> Overview</A></H1>
+<P>
+<i>x</i>-Sim
+  is a network simulator based on the <i>x</i>-kernel
+ . It provides a
+framework for developing, analyzing, and testing network protocols;
+for evaluating congestion control mechanisms; and for studying network
+dynamics. This document is intended to be used as a reference to <i>x</i>-sim
+ 
+by those already familiar with the <i>x</i>-kernel
+ .
+<P>
+<i>x</i>-Sim
+  includes all of the modules necessary to simulate a large and
+arbitrarily complex internetwork.  An internet composed of Ethernets
+and point-to-point links, FCFS and RED routers, and hosts with arbitrary
+protocol graphs can be specified.  In addition, the user may write
+code to implement other types of networks and routers for inclusion in
+a simulation.
+<P>
+<i>x</i>-Sim
+  is tightly integrated with the <i>x</i>-kernel
+  architecture; it runs <i>x</i>-kernel
+ 
+protocols and protocols can be moved between the simulator and the
+<i>x</i>-kernel
+  without any changes. <i>x</i>-Sim
+  Version 1.0 adheres to Version 3.3 of
+the <i>x</i>-kernel
+  interface [<A HREF="node20.html#ProgMan_33">NSR96</A>]. Despite the close relationship
+between <i>x</i>-sim
+  and the <i>x</i>-kernel
+ , there are two important differences
+between the standard <i>x</i>-kernel
+  and the simulator of which the user should
+be aware.  We discuss these differences here.
+<P>
+First, the <i>x</i>-kernel
+  allows the hosts on which it runs to communicate with
+each other, either through direct network access (i.e., directly
+accessing the network device), or by emulating a low-level network
+connection via sockets.  In contrast, the simulator does not use the
+network at all.  Instead, it simulates communications between
+potentially thousands of hosts over an internetwork specified by the
+user.  A special protocol called SIM is included at the bottom of all
+host protocol stacks; host driver protocols pass messages to SIM, and
+SIM implements the networks and routers that make up this internet.
+<P>
+Figures <A HREF="node2.html#userlvl">1</A> and <A HREF="node2.html#simgraph">2</A> show the protocol graphs of a
+user-level <i>x</i>-kernel
+  and an instance of <i>x</i>-sim
+ , respectively.
+Figure <A HREF="node2.html#userlvl">1</A> shows two hosts, each running a user-level <i>x</i>-kernel
+ 
+with its own protocol stack, connected by an Ethernet.  Protocol
+SIMETH on each host uses the Unix socket interface to send messages
+across the network.<A NAME=tex2html4 HREF="footnode.html#70"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/foot_motif.gif"></A> In contrast,
+Figure <A HREF="node2.html#simgraph">2</A> shows a protocol graph representing four
+simulated hosts connected by an internetwork.  Protocol SIM contains
+code that implements the entire internetwork to which the hosts are
+attached.  Note that in <i>x</i>-sim
+ , each simulated host is implemented by
+its own protocol stack; this leads to multiple instantiations of
+protocol objects, and a large protocol graph.
+<P>
+Second, in a user-level <i>x</i>-kernel
+ , the protocol graph is static and it is
+specified at compile time in the <tt>
+  graph.comp</tt> file. In contrast,
+the simulator has been enhanced so that the protocol graph is created
+at runtime, allowing different simulations to be run without
+recompiling.  The <tt>
+  graph.comp</tt> file is still used by <i>x</i>-sim
+ , but
+only as a means of specifying which protocol modules to include in the
+executable.  In other words, if any simulated host is going to be
+running protocol <b>P</b>, then protocol <b>P</b> must appear somewhere in <tt>
+<P>
+graph.comp</tt>.  The relationships between protocols specified in <tt>
+<P>
+graph.comp</tt> are ignored by the simulator.
+<P>
+At runtime, <i>x</i>-sim
+  reads a configuration file, called <tt>
+  xsim.data</tt>,
+or any other file that can be specified by the <tt>
+  -simfile</tt> option,
+which specifies the network topology: the number and types of networks;
+the number of hosts and routers; how the networks, hosts and routers
+are connected; the protocol graph for each host; and various other
+parameters such as the addresses of each host and network, the speed
+and delay of each point-to-point link and network, whether Ethernet
+networks should simulate collisions, and so on.
+<P>
+<P><A NAME=117>&#160;</A><A NAME=userlvl>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img1.gif">
+<BR><STRONG>Figure 1:</STRONG> A user-level <i>x</i>-kernel
+  protocol graph<BR>
+<P>
+<P>
+<P><A NAME=119>&#160;</A><A NAME=simgraph>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img2.gif">
+<BR><STRONG>Figure 2:</STRONG> An <i>x</i>-sim
+  protocol graph<BR>
+<P>
+<P>
+In summary, building the protocol graph for a simulation involves two
+stages: including the necessary protocol modules in the simulator
+executable (via <tt>
+  graph.comp</tt>), and specifying at runtime the
+protocol graphs for the individual simulated hosts (via <tt>
+<P>
+xsim.data</tt>).  To illustrate this point, here is the <tt>
+  graph.comp</tt>
+file for the simulator instance shown in Figure <A HREF="node2.html#simgraph">2</A>:
+<P>
+<PRE>    @;
+
+    name=sim;
+    name=ethd;
+    name=eth;
+    name=arp;
+    name=vnet;
+    name=ip;
+    name=ttcp;
+    name=rtcp;
+    name=btcp;
+    name=vtcp;
+    name=megtest;
+    name=traffic;
+
+    @;
+
+    prottbl=prottbl.default;
+    prottbl=prottbl.xsim;
+</PRE>
+<P>
+Notice that nowhere are multiple hosts mentioned in this <tt>
+<P>
+graph.comp</tt> file, and no explicit protocol relationships are given.
+(You can give them if you want, but they have no effect.)  Also note
+that we included multiple TCP protocols (i.e., TTCP, BTCP, VTCP), not
+all of which are involved in the simulation illustrated in
+Figure <A HREF="node2.html#simgraph">2</A>.  If later we want to replace RTCP in our simulation
+with another TCP, or have different TCP protocols running on different
+hosts, we can do so without recompiling because we've already included
+these protocols in the simulator.
+<P>
+Following the standard <i>x</i>-kernel
+  build procedures defined in the <i>x</i>-kernel
+ 
+Programmer's Manual [<A HREF="node20.html#ProgMan_33">NSR96</A>], the above <tt>
+  graph.comp</tt>
+file produces an <i>x</i>-sim
+  executable in the build directory.
+Section <A HREF="node3.html#example">2</A> shows the <tt>
+  xsim.data</tt> file that is read at
+runtime by this executable, resulting in the protocol graph shown in
+Figure <A HREF="node2.html#simgraph">2</A>.
+<P>
+Finally, we reiterate that only minimal modifications to the <i>x</i>-kernel
+ 
+were necessary so it could be used as the <i>x</i>-sim
+  infrastructure.  No
+modifications were made to the <i>x</i>-kernel
+  interface, thereby making it
+possible to move protocols between the simulator and the standard
+<i>x</i>-kernel
+  without modification.
+<P>
+The next section provides an example configuration file for a simple
+internetwork and explains its components; Figure <A HREF="node2.html#simgraph">2</A> shows
+the protocol graph produced by this file.  Section <A HREF="node4.html#spec">3</A> then
+documents all aspects of the <tt>
+  xsim.data</tt> file in detail.
+Section <A HREF="node10.html#more_examples">4</A> includes a more complex example <tt>
+<P>
+xsim.data</tt> file.  Finally, running a complex simulation is only half
+the battle. Often, analyzing the results takes much longer than
+running the simulation itself. A set of graphical display tools are included
+with <i>x</i>-sim
+  to aid in analyzing the behavior of different parts of the
+simulator.  These tools display graphs based on traces saved by
+protocols and routers, and have proven invaluable in helping to
+understand complex protocols. The final section of this documents
+briefly describes these display tools.
+<P>
+<BR> <HR><A NAME=tex2html85 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html83 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html77 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html87 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html86 HREF="node3.html"> Example Internet Configuration</A>
+<B>Up:</B> <A NAME=tex2html84 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html78 HREF="node1.html">Contents</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

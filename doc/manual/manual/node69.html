@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Troubleshooting</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Troubleshooting">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1391 HREF="node70.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1389 HREF="node65.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1385 HREF="node68.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1393 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1394 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1392 HREF="node70.html"> Releasing a Protocol</A>
+<B>Up:</B> <A NAME=tex2html1390 HREF="node65.html"> Running a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1386 HREF="node68.html"> Running Test Suites</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000144000000000000000> Troubleshooting</A></H2>
+<A NAME=troubleshooting>&#160;</A>
+<P>
+Many of the problems encountered when running an x-kernel
+  turn out to be
+configuration problems.  Setting the debugging variable 
+traceprotocol to TR_EVENTS or higher can be very helpful in
+identifying problems.  A few common symptoms and some things you might
+want to check if these symptoms occur are:
+<P>
+<UL><LI>
+The x-kernel
+  aborts before the first protocol's init routine is called.
+<P>
+Your x-kernel
+  may have been configured without a protocol table.  Make
+sure your graph.comp or ROM files mention at least one protocol
+table and that the specified protocol table exists and is readable.
+<P>
+<LI>
+The x-kernel
+  hangs in arp_init.
+<P>
+ARP's initialization routine will not return until it has discovered
+the binding for its local IP address.  If the x-kernel
+  hangs in 
+arp_init, ARP is probably sending out RARP requests which are not
+being answered.  Multiple warning messages of the form:
+<P>
+<blockquote> <P><IMG  ALIGN=BOTTOM ALT="" SRC="img6.gif"><P></blockquote>
+<P>
+are an indicator of this problem.
+<P>
+If you are running the sunos simulator, you must have an ARP
+binding in your ROM file for your local host (see
+Section <A HREF="node66.html#user_level">13.1</A>).  On other platforms, an ARP binding for the
+local host is not necessary if another host on your network will
+respond to RARP broadcasts.  If you do not have such a host (or if it
+is not responding for whatever reason), adding a local binding to your
+ROM file should fix the problem.
+<P>
+<LI>
+Messages sent out on one host are never received on the destination host.
+<P>
+Check your ROM file.  If it contains an initial binding for the
+destination host which is incorrect, the destination host will not see
+packets from the sending host.
+<P>
+<LI>
+An xOpen hangs for a while and then fails.
+<P>
+An open may fail if ARP cannot resolve the IP address of the
+destination (turning ARP tracing on can help identify this problem).
+ARP requests should never be sent on the sunos simulator
+platform.  If you are running on the sunos platform and you see
+ARP requests being sent, check the ROM file on the sending host and
+make sure there is an ARP binding for the destination host.
+<P>
+<LI>
+The x-kernel
+  aborts before a specific protocol's init routine is called.
+<P>
+If the x-kernel
+  cannot find a protocol number for your protocol in any of
+its tables, it will abort before calling that protocol's
+initialization routine.  You will need to add an entry for your
+protocol in one of the tables (see Section <A HREF="node61.html#protocol_tables">12.3</A>).
+<P>
+<LI>
+Messages get to the destination host but never make it up to the
+appropriate protocol.
+<P>
+Make sure that the source and destination hosts are running with
+identical protocol table entries for the protocol in question.  If the
+numbers are different, messages won't get to the appropriate protocol
+on the destination host.
+<P>
+</UL>
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1391 HREF="node70.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1389 HREF="node65.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1385 HREF="node68.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1393 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1394 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1392 HREF="node70.html"> Releasing a Protocol</A>
+<B>Up:</B> <A NAME=tex2html1390 HREF="node65.html"> Running a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1386 HREF="node68.html"> Running Test Suites</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

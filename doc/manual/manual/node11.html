@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Utility Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Utility Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html674 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html672 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html666 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html676 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html677 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html675 HREF="node12.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html673 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html667 HREF="node10.html"> Graph Manipulation Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00034000000000000000> Utility Operations</A></H2>
+<A NAME=utility_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION00034100000000000000> xIsProtl</A></H3>
+<A NAME=xIsProtl>&#160;</A>
+<A NAME=459></A>
+<P>
+Returns true if object is a protocol; returns false if 
+object was either never initialized or has been badly clobbered.
+<P>
+<P>
+bool xIsProtl(Protl object)
+<P>
+<H3><A NAME=SECTION00034200000000000000> xIsSessn</A></H3>
+<A NAME=xIsSessn>&#160;</A>
+<A NAME=465></A>
+<P>
+Returns true if object is a session; returns false if 
+object was either never initialized or has been badly clobbered.
+<P>
+<P>
+bool xIsSessn(Sessn object)
+<P>
+<H3><A NAME=SECTION00034300000000000000> xIsValidProtl</A></H3>
+<A NAME=xIsValidProtl>&#160;</A>
+<A NAME=471></A>
+<P>
+A protocol created with xCreateProtl is kept in a system map
+and removed when the protocol is destroyed.  xIsValidProtl
+can be used to determine whether a random Protl handle 
+(protocol) is in this map and can thus be used safely.
+<P>
+<P>
+bool xIsValidProtl(Protl protocol)
+<P>
+<H3><A NAME=SECTION00034400000000000000> xIsValidSessn</A></H3>
+<A NAME=xIsValidSessn>&#160;</A>
+<A NAME=479></A>
+<P>
+A session created with xCreateSessn is kept in a system
+map and removed when the session is destroyed.  xIsValidSessn
+can be used to determine whether a random Sessn handle 
+(session) is in this map and can thus be used safely.
+<P>
+<P>
+bool xIsValidSessn(Sessn session)
+<P>
+<H3><A NAME=SECTION00034500000000000000> xPrintProtl</A></H3>
+<A NAME=xPrintProtl>&#160;</A>
+<A NAME=487></A>
+<P>
+Displays some information about the state of protocol.
+<P>
+<P>
+void xPrintProtl(Protl protocol)
+<P>
+<H3><A NAME=SECTION00034600000000000000> xPrintSessn</A></H3>
+<A NAME=xPrintSessn>&#160;</A>
+<A NAME=492></A>
+<P>
+Displays some information about the state of session.
+<P>
+<P>
+void xPrintSessn(Sessn session)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

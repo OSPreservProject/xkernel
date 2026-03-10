@@ -1,0 +1,15 @@
+# Example ROM file for use with NIT packet filter
+
+# NIT options -- block packets of following types
+nit block x0800     # IP
+
+# Testbed SunOS machines in GS 748
+#     IP Addr      Ethernet Addr     Name
+#   ------------   --------------  --------------------------
+arp 192.12.69.64   8:0:20:8:56:9b  # tumbleweed.CS.Arizona.EDU 
+arp 192.12.69.117  8:0:20:8:56:b3  # madrone.CS.Arizona.EDU 
+arp 192.12.69.87   8:0:20:8:33:85  # sycamore.CS.Arizona.EDU 
+arp 192.12.69.106  8:0:20:8:33:8b  # ocotillo.CS.Arizona.EDU 
+arp 192.12.69.20   8:0:20:8:30:2c  # gilamonster.CS.Arizona.EDU 
+
+

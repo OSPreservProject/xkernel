@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Running a Kernel</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Running a Kernel">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3361 HREF="node207.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3359 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3353 HREF="node205.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3363 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3364 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3362 HREF="node207.html"> Unix User Level </A>
+<B>Up:</B> <A NAME=tex2html3360 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html3354 HREF="node205.html"> Simulator</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000140000000000000000> Running a Kernel</A></H1>
+<A NAME=running>&#160;</A>
+<P>
+This section describes the procedure for running a user_level,
+standalone, or simulator <i> x</i>-kernel
+ .  A user_level <i> x</i>-kernel
+  runs in Unix user
+space, and usually uses a Unix socket interface (or other OS-specific
+interfaces, such as NIT) to send and receive messages on the network.
+A simulator <i> x</i>-kernel
+  also runs in user space, but doesn't use the network
+hardware at all; instead, it simulates traffic between hosts on a
+configurable network in virtual time.  In contrast, the standalone
+<i> x</i>-kernel
+  is a real, bootable kernel image.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html3365 HREF="node207.html#SECTION000141000000000000000"> Unix User Level (SunOS/Solaris/OSF/Irix/Linux)</A>
+<UL> 
+<LI> <A NAME=tex2html3366 HREF="node208.html#SECTION000141100000000000000"> Simulated Drivers</A>
+<LI> <A NAME=tex2html3367 HREF="node209.html#SECTION000141200000000000000"> Running</A>
+</UL> 
+<LI> <A NAME=tex2html3368 HREF="node210.html#SECTION000142000000000000000"> Standalone</A>
+<LI> <A NAME=tex2html3369 HREF="node211.html#SECTION000143000000000000000"> Simulator</A>
+<LI> <A NAME=tex2html3370 HREF="node212.html#SECTION000144000000000000000"> Running Test Suites</A>
+<LI> <A NAME=tex2html3371 HREF="node213.html#SECTION000145000000000000000"> Troubleshooting</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

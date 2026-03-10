@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Simulator</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Simulator">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3349 HREF="node206.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3347 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3343 HREF="node204.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3351 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3352 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3350 HREF="node206.html"> Running a Kernel</A>
+<B>Up:</B> <A NAME=tex2html3348 HREF="node201.html"> Examples</A>
+<B> Previous:</B> <A NAME=tex2html3344 HREF="node204.html"> Standalone on Alpha</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000136400000000000000> Simulator</A></H3>
+<A NAME=sim>&#160;</A>
+<P>
+Directory <tt>
+  /usr/xkernel/simulator/build/Template/example</tt>
+contains the configuration files needed to build and run the
+simulator.  The <tt>
+  graph.comp</tt> file is the only one needed to
+compile the simulator; the others must be in the working directory at
+runtime.
+<P>
+The files residing in the example directory configure a simulated
+network consisting of two Ethernets connected by a point-to-point
+link.  Each Ethernet has two hosts, for a total of four.  One host on
+each Ethernet runs the <tt>
+  traffic</tt> protocol to simulate background
+traffic from TCP connections.  The two other hosts run <tt>
+  megtest</tt>,
+which uses TCP to stream one megabyte of data from one host to the
+other.  Three flavors of TCP are configured into the simulator: <tt>
+<P>
+rtcp</tt> (TCP Reno), <tt>
+  ttcp</tt> (TCP Tahoe), and <tt>
+  vtcp</tt> (TCP
+Vegas).  Any of these TCPs can be run on the <tt>
+  traffic</tt> and <tt>
+<P>
+megtest</tt> hosts.
+<P>
+The simulator treats the <tt>
+  graph.comp</tt> file differently than the
+user_level and standalone <i> x</i>-kernel
+ s do.  The simulator does not set up
+its protocol graph using the <tt>
+  graph.comp</tt>; it only uses it to
+decide what protocols it must include in the executable.  At runtime,
+the simulator creates the protocol graph using the <tt>
+  xsim.data</tt>
+file.  Note that in the example <tt>
+  graph.comp</tt> file, <tt>
+  megtest</tt>
+is configured over TCP Reno, but the <tt>
+  xsim.data</tt> file runs it
+over TCP Vegas.
+<P>
+There is only one ROM file, and this file contains information for all
+of the hosts in the simulation.  The example ROM file specifies the
+gateway to which a host will send when its IP datagram is addressed to
+a machine residing on another network.  Note that the ROM entries
+begin first with the name of the protocol (<tt>
+  ip</tt>) and then the
+name of the host which uses that entry (e.g., <tt>
+  h1n0</tt> -- host 1 on
+network 0).
+<P>
+Most of the difficulting in configuring the simulator is how to
+specify the network you want to simulate. This specification is
+given in the file <tt>
+  xsim.data</tt>, which is described elsewhere
+[<A HREF="node215.html#xsim">1</A>].
+
+<P>
+<BR> <HR><A NAME=tex2html3349 HREF="node206.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3347 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3343 HREF="node204.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3351 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3352 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3350 HREF="node206.html"> Running a Kernel</A>
+<B>Up:</B> <A NAME=tex2html3348 HREF="node201.html"> Examples</A>
+<B> Previous:</B> <A NAME=tex2html3344 HREF="node204.html"> Standalone on Alpha</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

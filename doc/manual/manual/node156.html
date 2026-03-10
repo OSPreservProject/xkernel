@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> dtClose</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" dtClose">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2730 HREF="node157.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2728 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2722 HREF="node155.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2732 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2733 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2731 HREF="node157.html"> dtCloseAll</A>
+<B>Up:</B> <A NAME=tex2html2729 HREF="node150.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2723 HREF="node155.html"> dtRegisterCloseFunc</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000102600000000000000> dtClose</A></H3>
+<A NAME=dtClose>&#160;</A>
+<A NAME=1405>&#160;</A>
+<P>
+This function first calls the function registered with <tt>
+  dtobj</tt> by
+<tt>
+  dtRegisterCloseFunc()</tt>, if there is one.  It then removes the
+trace object from the trace object list, flushes the trace buffer to
+disk, and frees all storage associated with the object.
+<P>
+<P>
+<tt>
+  void dtClose(dt *dtobj)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

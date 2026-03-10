@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Virtual Protocols</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Virtual Protocols">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html537 HREF="node40.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html535 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html531 HREF="node38.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html539 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html538 HREF="node40.html">References</A>
+<B>Up:</B> <A NAME=tex2html536 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html532 HREF="node38.html"> Purely Synchronous Protocol</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000105000000000000000> Virtual Protocols</A></H2>
+<A NAME=virtual>&#160;</A>
+<P>
+In the <b>x</b>-kernel, we sometimes implement modules called <i> virtual
+protocols</i>. Virtual protocols are configured into a protocol graph
+just like any other protocol, but they are different from regular
+protocols in that they do not add a header to messages; i.e., they do
+not directly communicate with their peer on the other machine.
+Instead, virtual protocols serve to ``route messages'' through the
+protocol graph.  For example, the virtual protocol VSIZE is configured
+on top of some number of low-level protocols (usually two).  VSIZE
+takes a message from some high-level protocol, and based on how big
+the message is (this can be determined using the <b>x</b>-kernel's 
+msgLength operation), decides which of the two low-level protocols to
+pass the message on to. For example, VSIZE might be configured into
+the protocol graph to route large messages (those greater than 1KB) to
+BLAST, and small messages (those less than or equal to 1KB) to IP.
+The advantage of using a protocol like VSIZE is that it allows
+messages that are too small to need fragmenting from incurring the
+overhead of yet another protocol layer.
+<P>
+The following shows VSIZE's open routine.  The main thing to notice
+about  vsizeOpen is that it passes the  hlpType it was
+given from above as the  hlpType to the protocol below it,
+rather than using  self. This is because VSIZE wants to
+intercept all of the higher-level protocol's messages, and it has no
+header of its own to stick this protocol's demux key in.
+<P>
+<PRE>static Sessn
+vsizeOpen(Protl self, Protl hlp, Protl hlpType, Part *p)
+{
+    Sessn  s;
+    Sessn  lls[VSIZEMAXDOWN];
+    Part   savedPart[3];
+    PSTATE *pstate = (PSTATE *)self-&gt;state;
+    int    plen;
+    int    i,j;
+
+    /*
+     * Save the original participants before opening since we need to
+     * use it in both opens and it will get munged in the first open
+     */
+    plen = partLength(p) * sizeof(Part);
+    bcopy((char *)p, (char *)savedPart, plen);
+
+    for (i = 0; i &lt; pstate-&gt;numdown; i++) {
+        lls[i] = xOpen(self, hlpType, xGetProtlDown(self, i), p);
+        if (lls[i] == ERR_SESSN) {
+            /* could not open session */
+            for (j = 0; j &lt; i; j++)
+                xClose(lls[j]);
+            return ERR_SESSN;
+        }
+        bcopy((char *)savedPart, (char *)p, plen);
+    }
+    if (mapResolve(pstate-&gt;activeMap, lls, (void **)&amp;s) == XK_SUCCESS) {
+        /* found an existing session */
+        for (i = 0; i &lt; pstate-&gt;numdown; i++)
+            xClose(lls[i]);
+    }
+    else {
+        /* creating a new session */
+        if ((s = vsizeCreateSessn(self, hlp, hlpType, lls)) == ERR_SESSN) {
+            for (i = 0; i &lt; pstate-&gt;numdown; i++)
+                xClose(lls[i]);
+        }
+    }
+    return s;
+}
+</PRE>
+<P>
+VSIZE's push routine is very simple---it checks the size of the
+message pushed to it, and calls the appropriate session below it.
+The code for  vsizePush follows.
+<P>
+<PRE>static XkHandle
+vsizePush(Sessn s, Msg *msg)
+{
+    SSTATE *sstate;
+    int    i;
+
+    sstate = (SSTATE *)s-&gt;state;
+    for (i = 0; i &lt; sstate-&gt;numdown-1; i++) {
+        if (msgLength(msg) &lt;= sstate-&gt;cutoff[i])
+            return xPush(xGetSessnDown(s, i), msg);
+    }
+    return xPush(xGetSessnDown(s, sstate-&gt;numdown-1), msg);
+}
+</PRE>
+<P>
+
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

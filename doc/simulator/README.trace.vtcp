@@ -1,0 +1,197 @@
+		Events Traced by TCP Vegas
+		--------------------------
+
+What is traced in Vegas TCP: (Similarly for the other simulator
+TCP versions, but not exactly).
+
+First, tracing is initialized with the -tcpTrace=x:y argument. This 
+creates an internal trace buffer containing x entries (each 8 bytes) 
+and this buffer will be saved on a file which can contain y such buffers.
+The internal buffers are written to the file as they are filled, in a
+circular fashion (so the file keeps the last y internal buffers).
+
+Protocol initialization
+-----------------------
+During initialization of the protocol (in the _init function), a trace is
+entered indicating that windows will be shifted 4 bits to the right before
+they are written into traces. This tells any program reading the traces that
+they will need to shift window values 4 bits to the left to get the accurate
+value. We use the event TCP_EVENT_OTHER9 with a sub-id of 6. This event is
+used for different things based on the sub-id. Historically, the events
+of type OTHER were used when tracing new things. Events OTHER1 .. OTHERx
+were predefined and then used so we wouldn't need to recompile everything
+by defining a new type of event. At some stage these events will be renamed
+with a descriptive name. 
+The code entering this trace is:
+DO_TRACE(pstate, TCP_EVENT_OTHER9, 4, 6, 0);
+
+
+Opening a connection
+--------------------
+DO_TRACE(ps, TCP_EVENT_OPEN, tcpGetTime(), remotePort, 0);
+
+This trace saved the time when the open function of the protocol starts
+executing. it also saved the remotePort.
+
+If the open fails, the following trace is entered:
+DO_TRACE(ps, TCP_EVENT_OPEN0, 0, localPort, 0);
+
+Else, if the open succeeds, the following traces are entered:
+
+(1) To save the local port and the connection id (used to differentiate
+    between different conncetions):
+DO_TRACE(ps, TCP_EVENT_OPEN1, 0, localPort, sototcpst(s)->tid);
+
+(2) In TCP Vegas, we also save some of its parameters (TCP_EVENT_DATA is
+    used to indicate that the traces belong to the previous (non TCP_EVENT_DATA
+    event):
+DO_TRACE(ps, TCP_EVENT_OTHER7, tcpGetTime(), ps->vegasFlags,ts->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->v_exp_inc_nseg, 0, ts->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->v_cong_detect_top_nseg, 
+	 tp->v_cong_detect_bot_nseg, ts->tid);
+
+Pushing data (xPush)
+--------------------
+1st we save the time and length of the message (with the id to differentiatie
+between different connections):
+DO_TRACE(ps, TCP_EVENT_PUSH, tcpGetTime(), msgLen(msg), tcpst->tid);
+
+If TCP's buffer is full, then the thread will block. 
+DO_TRACE(ps, TCP_EVENT_PUSHW, msgLen(msg), space, tcpst->tid);
+
+The thread will wake up when some of the buffer frees up:
+DO_TRACE(ps, TCP_EVENT_PUSHA, tcpGetTime(), 0, tcpst->tid);
+
+If the connection closed while the thread was waiting, we trace it:
+DO_TRACE(ps, TCP_EVENT_PUSHEC, 0, 0, tcpst->tid);
+
+If there wasn't enough space to copy the whole message into the buffer,
+the thread will block again and the PUSHW and PUSHA events will repeat).
+Otherwise, the xPush routine will call the output routine. If this 
+routine returns an error, it is traced as:
+DO_TRACE(ps, TCP_EVENT_PUSHEO, error, 0, tcpst->tid);
+
+Control operations
+------------------
+If setting the retransmit threshold (start the fast retransmit after n 
+duplicate ACKs):
+DO_TRACE(ps, TCP_EVENT_CTL_NDUP, tp->t_rexmtthresh, 0, 0);
+
+If setting the number of packets to start with in slow-start:
+DO_TRACE(ps, TCP_EVENT_CTL_SSN, tp->t_slowstart, 0, 0);
+
+If doing a push:
+DO_TRACE(ps, TCP_EVENT_CTL_PUSH, tcpGetTime(), 0, ts->tid);
+
+If changing Vegas' parameters:
+DO_TRACE(ps, TCP_EVENT_OTHER7, tcpGetTime(), flags, ts->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->v_exp_inc_nseg, 0, ts->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->v_cong_detect_top_nseg,
+
+Output function
+---------------
+Trace the fact that the output function was called:
+DO_TRACE(ps, TCP_EVENT_OUT, currentTime, tp->t_state, tcpst->tid);
+
+Trace the internal state of TCP: how much data is in the buffer, send
+window size, seq no. of next byte to send, congestion window size,
+seq no of 1st unacknoledged byte, threshold window size:
+DO_TRACE(ps, TCP_EVENT_OUT0, sblength(tcpst->snd), tp->snd_wnd>>4, tcpst->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->snd_nxt, tp->snd_cwnd>>4, tcpst->tid);
+DO_TRACE(ps, TCP_EVENT_DATA, tp->snd_una, tp->snd_ssthresh>>4, tcpst->tid);
+
+If we've sent some of this data before, this is a (partly or fully) duplicate
+packet:
+DO_TRACE(ps, TCP_EVENT_DUP, 0, len, 0);
+
+If we are sending some data we trace the sequence number of the 1st byte
+and the data bytes in the packet.:
+DO_TRACE(ps, TCP_EVENT_OUT1, tHdr.th_seq, msgLen(&m), tcpst->tid);
+
+Input function:
+---------------
+Called when a packet arrives. The trace the time, the length of the packet
+(msg), the packet's seq no., the packet's adv. window, the ack no., and
+the packet flags:
+DO_TRACE(ps, TCP_EVENT_IN, currentTime, msgLen(m),
+	 GET_TID(tHdr.th_sport,tHdr.th_dport));
+DO_TRACE(ps, TCP_EVENT_DATA, tHdr.th_seq, tHdr.th_win>>4, 0);
+DO_TRACE(ps, TCP_EVENT_DATA, tHdr.th_ack, tHdr.th_flags, 0);
+
+If we are doing checksums and it is a bad checksum, we trace it:
+DO_TRACE(ps, TCP_EVENT_BADSUM, 0, 0, 0);
+
+If we have options, we trace the option's length:
+DO_TRACE(ps, TCP_EVENT_ROPT, option_len, 0, 0);
+
+And we trace the following options:
+Max segment option:
+DO_TRACE(ps, TCP_EVENT_OTHER9, tp->t_maxseg, 0, 0);
+Window scaling:
+DO_TRACE(ps, TCP_EVENT_OTHER9, tp->requested_s_scale, 2, 0);
+
+Next we find the tcpcb (state information for this connection) and trace
+the following connection information: the expected next seq no. and the
+state of the connection:
+DO_TRACE(ps, TCP_EVENT_IN0, tp->rcv_nxt, tp->t_state, tcpst->tid);
+
+If this is an ack of the syn, we use the RTT to set the initial averaged
+RTT and the RTT var. Once again we are using the event OTHER9, but now
+with a different sub-id (4). This type of event is used later on whenever
+the RTO (retransmit time out) is modified. This event traces the new
+RTO:
+DO_TRACE(ps, TCP_EVENT_OTHER9, tp->t_rxtcur, 4, 0);
+
+In TCP Vegas, we check for fine grained timeouts when the next two 
+non-duplicate ACKs are received after a retransmission. If we decide
+to retransmit something, this is traced as a "worry" send:
+DO_TRACE(ps, TCP_EVENT_WSND, len, tp->v_worried, tHdr.th_dport);
+
+If we did a worry send, we may need to do exponential backoff of the
+fine grained Vegas RTO:
+DO_TRACE(ps, TCP_EVENT_RTO, tp->v_timeout<<1, tp->v_timeout, tHdr.th_dport);
+
+If we did a worry send, we may need to decrease the congestion window. The
+trace we use depends on wether the ACK we got acknowledged some data:
+DO_TRACE(ps, TCP_EVENT_RCWND, tp->snd_cwnd, TCP_NOTE_WORRIED, tHdr.th_dport);
+
+Or if it was a duplicate ACK:
+DO_TRACE(ps, TCP_EVENT_RCWND, tp->snd_cwnd, TCP_NOTE_DUPACK, tHdr.th_dport);
+
+Now, if the packet we got Acked some data, we trace the sequence number acked
+and the number of bytes acked:
+DO_TRACE(ps, TCP_EVENT_IN1, tHdr.th_ack, acked, tcpst->tid);
+
+As mentioned earlier, if this is the ACK of a packet that was being timed to
+get a coarse-grained RTT, we trace the new coarse grained RTO:
+DO_TRACE(ps, TCP_EVENT_OTHER9, tp->t_rxtcur, 4, 0);
+
+At this stage there are other possible traces for Vegas TCP which we will
+skip. This trace things like the baseRTT, the actual rate, etc. Look at the 
+Vegas TCP code in vtcp_input.c if you are interested.
+
+If this packet is being droped after processing the ACK, we trace the fact:
+DO_TRACE(ps, TCP_EVENT_DROPAA, tiflags, 0, 0);
+
+If we are droping the packet and reseting, the trace the fact:
+DO_TRACE(ps, TCP_EVENT_DROPWR, tiflags, 0, 0);
+
+If we are just droping it:
+DO_TRACE(ps, TCP_EVENT_DROP, tiflags, 0, 0);
+
+Timer function:
+---------------
+When a fast timeout occurs:
+DO_TRACE(ps, TCP_EVENT_FAST_TO, (currentTime=tcpGetTime()), 0, 0);
+
+When a slow timeout occurs:
+DO_TRACE(ps, TCP_EVENT_SLOW_TO, tcpGetTime(), 0, 0);
+
+When doing timer processing:
+DO_TRACE(ps, TCP_EVENT_TIMER, tcpGetTime(), timer, 0);
+
+If it is a retransmit timeout, we trace the new RTO:
+DO_TRACE(ps, TCP_EVENT_OTHER9, tp->t_rxtcur, 4, 0);
+
+
+

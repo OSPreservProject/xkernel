@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Relative Protocol Numbers</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Relative Protocol Numbers">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html810 HREF="node23.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html808 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html802 HREF="node21.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html812 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html813 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html811 HREF="node23.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html809 HREF="node19.html"> Participant Library</A>
+<B> Previous:</B> <A NAME=tex2html803 HREF="node21.html"> Participant List Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00053000000000000000> Relative Protocol Numbers</A></H2>
+<A NAME=relProtNum>&#160;</A>
+<A NAME=882></A>
+<P>
+Participant lists are used for passing addressing information between
+protocols.  An additional problem is how a high-level protocol
+identifies <i>itself</i> to a low-level protocol.  In most
+conventional protocols, a low-level protocol uses a <i>relative
+protocol number</i> to identify the protocols above it; e.g., IP
+identifies UDP with protocol number 17 and TCP as protocol number 6.
+However, protocols that have been especially designed to use the x-kernel
+ 
+use an <i>absolute</i> addressing scheme.
+<P>
+The x-kernel
+  reconciles these two approaches by maintaining a table of
+relative protocol numbers.  (See Section <A HREF="node61.html#protocol_tables">12.3</A> for the
+format of this table.)  Rather than embed protocol numbers in the
+protocol source code, protocols learn the protocol numbers of
+protocols above them by querying this table using the following
+operation.<A NAME=889></A>
+<P>
+<P>
+ProtId relProtNum(Protl hlp, Protl llp)
+<P>
+<P>
+This operation returns the protocol number of the high-level protocol
+relative to the low-level protocol, or -1 if no such binding has been
+configured in the protocol tables.  This number will have to be cast
+into the appropriate type; e.g., an unsigned short by the ETH protocol
+and an unsigned char by IP.
+<P>
+Two other operations provide an alternate query interface. The operation
+<A NAME=891></A>
+<P>
+<P>
+ProtId protTblGetId(char *protocolName)
+<P>
+<P>
+returns the protocol ID number for the named protocol. This ID number
+can be used with
+<A NAME=893></A>
+<P>
+<P>
+ProtId relProtNumById(ProtId hlpId, Protl llp)
+<P>
+<P>
+which has the same semantics as relProtNum, except that the
+high-level protocol is identified by its ID number rather than by the
+Protl object itself.  This interface can be useful when you
+need to determine relative protocol numbers, but do not have the
+appropriate Protl objects in scope.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

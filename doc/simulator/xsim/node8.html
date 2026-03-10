@@ -1,0 +1,390 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The 
+  router Entry</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The 
+  router Entry">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html156 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html154 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html148 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html158 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html157 HREF="node9.html"> The 
+  host Entry</A>
+<B>Up:</B> <A NAME=tex2html155 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html149 HREF="node7.html"> The 
+  net Entry</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00044000000000000000> The 
+  router Entry</A></H2>
+<A NAME=router_entry>&#160;</A>
+<P>
+A <tt>
+  router</tt> entry indicates a type of router, gives its routing
+table, and sets the number of router buffers.  Routers can output
+several different kinds of trace information, and the type and amount
+of tracing is specified here too.  The format of the entry is:
+<P>
+<PRE>router &lt;type&gt; &lt;name&gt;;
+  rtable = &lt;destination&gt; &lt;next hop&gt;, &lt;destination&gt; &lt;next hop&gt;,... ;
+  args = &lt;arg&gt;, &lt;arg&gt;, ... ;
+</PRE>
+<P>
+The <tt>
+  router</tt> line specifies the type of network. Two types of routers
+are supported at present: <tt>
+  FCFS</tt> and <tt>
+  RED</tt>.  The router's name must match that
+used in the <tt>
+  net</tt> entry.
+<P>
+The <tt>
+  rtable</tt> line specifies the routing table.  The <tt>
+<P>
+destination</tt> is the network portion of a packet's IP address and the
+<tt>
+  next hop</tt> is where the router should send a packet with that
+network destination.  If the next hop has no host address, then it is
+assumed that the router is directly connected to the destination
+network and it should send the packet to the final destination host.
+Note that the entries specified on the <tt>
+  rtable</tt> line are scanned
+<i>in order</i> by the simulator.  In other words, if multiple <tt>
+<P>
+next hops</tt> are present for a particular destination, the router sends
+the packet to the first one listed.  This fact becomes important when
+using shortcuts to set up a routing table, as described below.
+<P>
+The simulator interprets a few IP addresses in a nonstandard way. This
+is done to make it easier to configure a large internetwork.  If IP
+addresses are chosen so that networks with similar IP addresses are
+near each other in an internetwork, then routing tables can be
+specified quickly and easily by using the special addresses as
+``destinations'' in the routing table.  Given a packet with
+destination IP address of the form <b>a.b.c.d</b>, the following IP
+addresses have special meaning when used in the <tt>
+  destination</tt>
+field:
+<P>
+<UL><LI> 0.0.0.0: Route packet to the specified next hop, regardless of
+destination.  This allows the specification of a default route.
+<P>
+<LI> 1.0.<b>x</b>.0: If <IMG  ALIGN=MIDDLE ALT="" SRC="img4.gif">, route packet to specified next hop.
+<P>
+<LI> 2.0.<b>x</b>.0: If <IMG  ALIGN=MIDDLE ALT="" SRC="img5.gif">, route packet to specified next hop.
+<P>
+<LI> 3.<b>x</b>.<b>y</b>.0: If <IMG  ALIGN=MIDDLE ALT="" SRC="img6.gif">, route packet to specified next hop.
+<P>
+</UL>
+<P>
+The <b>c</b> in all of the above relations refers to the third
+component in the packet's destination address, <b>a.b.c.d</b>.
+Clearly, these special addresses are most useful if all networks in a
+simulation are uniquely identified by their <b>c</b> components.
+<P>
+For example, consider the following entry in a routing table:
+<P>
+<PRE>    router FCFS r1;
+      rtable = 3.1.5.0 192.1.10.100, 0.0.0.0 192.1.20.100;
+</PRE>
+<P>
+Packets with IP destination address of the form <b>a.b.c.d</b> will be
+routed to 192.1.10.100 if <IMG  ALIGN=MIDDLE ALT="" SRC="img7.gif">.  Therefore, a packet
+destined to 192.12.3.79 will be sent there, but 192.12.6.3 will not.
+The latter packet falls through to the last entry, which routes that
+packet to 192.1.20.100.
+<P>
+The <tt>
+  args</tt> line of the <tt>
+  router</tt> entry contains parameters
+for the router. These parameters set the number of router buffers and
+select trace options.  Parameters for the FCFS router are listed in
+Section <A HREF="node8.html#FCFS">3.4.1</A>.  A syntactic point to be aware of is that no
+spaces should be included anywhere between the argument and its value;
+e.g., <tt>
+  buf=30</tt>.
+<P>
+<H3><A NAME=SECTION00044100000000000000> First Come First Serve (
+  FCFS)</A></H3>
+<A NAME=FCFS>&#160;</A>
+<P>
+A <tt>
+  FCFS</tt> router queues and forwards packets in the order in which
+they arrive.  Each output port of the router has a queue associated
+with it.  These queues are of limited size, and packets routed to an
+output port while its queue is full are dropped by the router.
+<P>
+The following arguments can be used with the router:
+<P>
+<PRE>buf=&lt;integer&gt;
+</PRE>
+<P>
+Sets the number of buffers in the router's queue.  The router will be
+able to queue up to this number of messages; any additional messages
+will be dropped.  The default is 0, so this parameter must be
+specified.
+<P>
+<PRE>shortTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+Specifies the lowest level of trace detail, mainly information about
+losses. The integer arguments specify the quantity of resources
+dedicated to saving the trace information.  The first integer argument
+specifies the size, in trace entries (about 8 bytes each), of the
+circular buffer used to hold trace information in memory.  If the
+optional <tt>
+  :&lt;integer&gt;</tt> portion of the argument is <i>not</i>
+specified, this number also represents the maximum size of the trace
+file. Thus, an argument of <tt>
+  10000</tt> specifies a buffer size of
+10,000 entries, and the trace file will contain no more than this
+number of entries. If the second integer argument is given, it
+specifies the maximum number of memory buffers that the disk file may
+contain.  When this argument is specified, then once the circular
+buffer is full, the buffer is dumped to the trace file before its
+traces are overwritten.  Thus, <tt>
+  10000:3</tt> specifies a buffer size
+of 10,000 entries and a trace file of up to 30,000 entries.  Be aware
+that the trace file also operates as a circular buffer, and if more
+than the maximum number of trace entries are generated, the earliest
+will be overwritten.  In general, it is recommended that the file be
+bigger than the internal trace buffer. Also note that niether for the
+vaules for the variable can exceed 320000. Therefore the largest trace
+buffer you can have is <tt>
+  320000:320000</tt> which means there will be
+a maximum of 320000 entries of 320000 length buffers in the trace file.
+<P>
+<PRE>pktTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+Specifies a medium level of trace detail, mainly information is saved
+for each packet routed (e.g., packet length, IP addresses, TCP ports).
+See <tt>
+  shorttrace</tt> for information on the meaning of the integer
+arguments.  Also see <tt>
+  pktTracePortIn</tt> and <tt>
+  pktTracePortOut</tt>.
+<P>
+<PRE>trace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+Specifes the highest level of trace detail.  This option traces
+everything a router does, and is used mostly for debugging.  Since
+<tt>
+  trace</tt> implies all of the tracing of <tt>
+  pktTrace</tt>, the
+options used to identify interfaces to be traced with <tt>
+  pktTrace</tt>
+(e.g., <tt>
+  pktTracePortIn</tt>) can also be specified with <tt>
+  trace</tt>.
+See <tt>
+  shorttrace</tt> for information on the integer arguments.
+<P>
+<PRE>pktTracePortIn=&lt;IP address&gt;
+</PRE>
+<P>
+If <tt>
+  pktTrace</tt> is specified, save trace information for packets
+arriving on the router interface specified by <tt>
+  &lt;IP address&gt;</tt>.  If
+you wish to trace multiple ports, include multiple <tt>
+<P>
+pktTracePortIn</tt> options, one for each port.
+<P>
+<PRE>pktTracePortOut=&lt;IP address&gt;
+</PRE>
+<P>
+If <tt>
+  pktTrace</tt> is specified, save trace information for packets
+leaving by the router interface specified by <tt>
+  &lt;IP address&gt;</tt>.  If
+you wish to trace multiple ports, include multiple <tt>
+<P>
+pktTracePortOut</tt> options, one for each port.
+<P>
+<PRE>traceIn=&lt;IP address&gt;
+</PRE>
+<P>
+In conjunction with any trace function (e.g., <tt>
+  shorttrace</tt>, <tt>
+<P>
+pktTrace</tt>, or <tt>
+  trace</tt>), traces the average number of bytes/second
+arriving on the specified interface.  If you wish to trace multiple
+ports, include multiple <tt>
+  traceIn</tt> options, one for each port.
+<P>
+<PRE>traceOut=&lt;IP address&gt;
+</PRE>
+<P>
+In conjunction with any trace function (i.e., <tt>
+  shorttrace</tt>, <tt>
+<P>
+pktTrace</tt>, or <tt>
+  trace</tt>), traces the average number of bytes/second
+sent on the specified interface.  If you wish to trace multiple ports,
+include multiple <tt>
+  traceOut</tt> options, one for each port.
+<P>
+<PRE>traceInOut=&lt;IP address&gt;
+</PRE>
+<P>
+In conjunction with any trace function (i.e., <tt>
+  shorttrace</tt>, <tt>
+<P>
+pktTrace</tt>, or <tt>
+  trace</tt>), traces the average number of bytes/second
+arriving on any interface, but directed to the specified interface.
+Note that this number may be higher than the <tt>
+  traceOut</tt> for the
+same interface, since more packets may be arriving than the bandwidth
+of the outgoing link can accommodate.  If you wish to trace multiple
+ports, include multiple <tt>
+  traceInOut</tt> options, one for each port.
+<P>
+<PRE>pktTraceBeginTime=&lt;real&gt;[unit]
+pktTraceEndTime=&lt;real&gt;[unit]
+</PRE>
+<P>
+Denote an interval during which to save packet traces.  Frequently,
+packet traces are not of interest until traffic connections have
+stabilized, so the interval can exclude the first few seconds of a
+simulation.  The optional <tt>
+  unit</tt> can be <tt>
+  s</tt> (seconds), <tt>
+<P>
+ms</tt> (milliseconds), or <tt>
+  us</tt> (microseconds). The default is
+milliseconds.
+<P>
+<PRE>timeInc=&lt;integer&gt;[unit]
+</PRE>
+<P>
+Specifies a time period used by some of the trace functions.
+Functions <tt>
+  traceIn</tt>, <tt>
+  traceInOut</tt>, <tt>
+  traceOut</tt>, and
+<tt>
+  traceQueue</tt> compute an average and a minimum/maximum over this
+time period, at the end of which a trace entry is saved and a new
+interval begun.  The default value is 100ms.  The optional unit can be
+<tt>
+  us</tt> (microseconds), <tt>
+  ms</tt> (milliseconds), or <tt>
+  s</tt>
+(seconds). The default unit is microseconds.  Multiple <tt>
+  timeInc</tt>
+options can be specified per line, and the ordering of arguments is
+important.  When a <tt>
+  timeInc</tt> is encountered, all appropriate
+trace functions following this <tt>
+  timeInc</tt> will use its time
+period, until another <tt>
+  timeInc</tt> occurs.  This allows a different
+tracing granularity to be used for separate network interfaces.
+<P>
+<PRE>traceQueue=&lt;IP address&gt;
+</PRE>
+<P>
+In conjunction with any trace function (i.e., <tt>
+  shorttrace</tt>, <tt>
+<P>
+pktTrace</tt>, or <tt>
+  trace</tt>), traces the minimum, maximum, and average
+number of packets queued to be sent on the specified interface.  If
+you wish to trace multiple ports, include multiple <tt>
+  traceQueue</tt>
+options, one for each port.
+<P>
+<PRE>traceQueueLen=&lt;IP address&gt;
+</PRE>
+<P>
+In conjunction with any trace function (i.e., <tt>
+  shortTrace</tt>, <tt>
+<P>
+pktTrace</tt>, or <tt>
+  trace</tt>), this option traces the minimum, maximum,
+and average number of bytes queued to be sent on the specified
+interface.  This option works like <tt>
+  traceQueue</tt>, except that the
+number of <i>bytes</i> in the queue are traced, rather than the number
+of <i>packets</i>.
+<P>
+<H3><A NAME=SECTION00044200000000000000> Random Early Detection (
+  RED)</A></H3>
+<A NAME=RED>&#160;</A>
+A <tt>
+  RED</tt> router queues and forwards packets in the order in which
+they arrive, but also implements the RED algorithm to control the
+queue sizes in the routers.  Each output port of the router has a
+queue associated with it.  These queues are of limited size,
+and packets routed to an output port while its queue is full or if the
+RED algorithm decides packets are dropped by the router. For more
+information on the RED algorithm see [<A HREF="node20.html#Van93TransNet">FJ93</A>].
+<P>
+The following arguments can be used with the router. They have the
+same meanings as specified above for the FCFS router.
+<P>
+<PRE>buf=&lt;integer&gt;
+shortTrace=&lt;integer&gt;[:&lt;integer&gt;]
+pktTrace=&lt;integer&gt;[:&lt;integer&gt;]
+trace=&lt;integer&gt;[:&lt;integer&gt;]
+pktTracePortIn=&lt;IP address&gt;
+pktTracePortOut=&lt;IP address&gt;
+traceIn=&lt;IP address&gt;
+traceOut=&lt;IP address&gt;
+traceInOut=&lt;IP address&gt;
+pktTraceBeginTime=&lt;real&gt;[unit]
+pktTraceEndTime=&lt;real&gt;[unit]
+timeInc=&lt;integer&gt;[unit]
+traceQueue=&lt;IP address&gt;
+traceQueueLen=&lt;IP address&gt;
+</PRE>
+ Other options specific to the <tt>
+  RED</tt> router which speicify <tt>
+  RED</tt>
+ parameters include
+<P>
+<PRE>minThresh=&lt;integer&gt;
+</PRE>
+This sets the size of the queue for the minimum threshold for the
+<tt>
+  RED</tt>
+algorithm. IF no value is specified this defaults to zero.
+<P>
+<PRE>maxThresh=&lt;integer&gt;
+</PRE>
+This sets the size of the queue for the maximum threshold for the <tt>
+<P>
+RED </tt>
+algorithm. If no value is specified this defaults to the number of
+router buffers - 10.
+<P>
+<PRE>qWeight=&lt;real&gt;
+</PRE>
+<P>
+This specifies the queue weight for the average queue calucation for
+the <tt>
+  RED</tt> algorithm. If now value is specified the default is <tt>
+  0.008</tt>
+<P>
+<BR> <HR><A NAME=tex2html156 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html154 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html148 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html158 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html157 HREF="node9.html"> The 
+  host Entry</A>
+<B>Up:</B> <A NAME=tex2html155 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html149 HREF="node7.html"> The 
+  net Entry</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

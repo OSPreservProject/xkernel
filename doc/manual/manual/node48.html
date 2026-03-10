@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Panic Conditions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Panic Conditions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1134 HREF="node49.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1132 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1126 HREF="node47.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1136 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1137 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1135 HREF="node49.html"> Byte Order: ntohs</A>
+<B>Up:</B> <A NAME=tex2html1133 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1127 HREF="node47.html"> Time</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000113000000000000000> Panic Conditions</A></H2>
+<P>
+<H3><A NAME=SECTION000113100000000000000> xAssert</A></H3>
+<A NAME=xAssert>&#160;</A>
+<A NAME=1430></A>
+<P>
+If the expression exp evaluates to FALSE, the x-kernel
+  will print
+a message and halt.
+<P>
+<P>
+xAssert(bool exp)
+<P>
+<P>
+Note that xAssert statements are macros which are only active
+in DEBUG mode (see Section <A HREF="node58.html#config">12</A>).  In OPTIMIZE mode, xAssert
+and trace statements go away completely.  You should keep this in mind
+to avoid bugs that show up only in OPTIMIZE mode.  For example, the
+statment:
+<P>
+<PRE>      xAssert(mapResolve(map, key, &amp;p) == XK_SUCCESS);
+</PRE>
+<P>
+will have no effect in OPTIMIZE mode.  You should be careful to
+separate the operation and the check of the return code, as follows.
+<P>
+<PRE>      res = mapResolve(map, key, &amp;p);
+      xAssert(res == XK_SUCCESS);
+</PRE>
+<P>
+<H3><A NAME=SECTION000113200000000000000> xError</A></H3>
+<A NAME=xError>&#160;</A>
+<A NAME=1439></A>
+<P>
+Non-fatal error conditions can print warnings even in nondebugging
+mode by using the xError call.
+<P>
+<P>
+xError(char *ErrorString)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

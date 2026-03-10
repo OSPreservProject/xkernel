@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ROM options</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ROM options">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3265 HREF="node199.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3263 HREF="node197.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3259 HREF="node197.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3267 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3268 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3266 HREF="node199.html"> ROM Files</A>
+<B>Up:</B> <A NAME=tex2html3264 HREF="node197.html"> Protocol Tables</A>
+<B> Previous:</B> <A NAME=tex2html3260 HREF="node197.html"> Protocol Tables</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000133100000000000000> ROM options</A></H3>
+<A NAME=rom_opts>&#160;</A>
+<P>
+The protocol table files used by a particular instance of the <i> x</i>-kernel
+ 
+can be specified in either the <tt>
+  graph.comp</tt> file
+(Section <A HREF="node196.html#prot_graph">12.2</A>), or in a ROM file (see
+Section <A HREF="node199.html#rom_files">12.4</A>).  The ROM file format is:
+<P>
+<blockquote> <tt> prottbl FILENAME1<BR> 
+prottbl FILENAME2<BR> 
+...
+</tt></blockquote>
+<P>
+In both cases, the named protocol tables are loaded at runtime.
+<P>
+By default, the protocol table allows multiple upper protocols to use
+the same protocol number relative to a single lower protocol.  To
+restrict this behavior, so that each upper protocol must have a unique
+relative protocol number, the <tt> unique_hlps</tt> ROM option may be
+used.
+<P>
+<blockquote> <tt> prottbl unique_hlps on
+</tt></blockquote><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

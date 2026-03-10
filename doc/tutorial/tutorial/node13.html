@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Other Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Other Operations">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html239 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html237 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html233 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html241 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html240 HREF="node14.html"> Participant Library</A>
+<B>Up:</B> <A NAME=tex2html238 HREF="node9.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html234 HREF="node12.html"> Traversing Messages</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00044000000000000000> Other Operations</A></H2>
+<P>
+There are additional operations that can be applied to message objects,
+as summarized below:
+<P>
+<blockquote>  void msgConstructEmpty(Msg *message)<BR> 
+<BR> 
+ void msgConstructBuffer(Msg *message, char *buffer, int length)<BR> 
+<BR> 
+ char *msgConstructAllocate(Msg *message, int length)<BR> 
+<BR> 
+ void msgAssign(Msg *message_1, Msg *message_2)<BR> 
+<BR> 
+ int msgLength(Msg *message)
+</blockquote>
+<P>
+The first three operations are used to create messages. Each is used
+under a different set of circumstances.  msgConstuctEmpty creates
+an empty message. It is used in conjunction with  msgAssign to
+save a reference to a message. For example, if a given protocol wants
+to send a particular message <b>m</b> out over the network, but at the same
+time save a copy of <b>m</b> in case it needs to retransmit it in the
+future, it might use  msgConstructEmpty to create an empty
+message <b>n</b>, and then do  msgAssign(<b>m, n</b>). At this point both
+<b>m</b> and <b>n</b> represent the same message (the same byte string).
+<P>
+The other two message constructors create messages with an associated
+data component.  msgConstructBuffer builds a message from the
+existing byte string referenced by  buffer. This operation is
+used, for example, by an application program that already possesses a
+buffer of data it wants to transmit; it uses  msgConstructBuffer
+to encapsulate this buffer in a message object.  In contrast, 
+msgConstructAllocate is used when a protocol knows it is going to
+need a message to hold  length bytes of data, but it does not
+yet have the data to place in the message. This operation is used, for
+example, in a device driver that knows it will eventually receive a
+packet from the network of some size. It invokes 
+msgConstructAllocate to create the message, and gets a pointer to a
+memory buffer that is free to hold data in return. The device driver
+would then program the network adaptor to receive the next packet into
+this buffer.
+<P>
+<BR> <HR><A NAME=tex2html239 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html237 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html233 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html241 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html240 HREF="node14.html"> Participant Library</A>
+<B>Up:</B> <A NAME=tex2html238 HREF="node9.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html234 HREF="node12.html"> Traversing Messages</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

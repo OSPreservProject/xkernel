@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Build Directory</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Build Directory">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1271 HREF="node60.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1269 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1263 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1273 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1274 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1272 HREF="node60.html"> Specifying a Protocol </A>
+<B>Up:</B> <A NAME=tex2html1270 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1264 HREF="node58.html"> Configuring a Kernel</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000131000000000000000> Build Directory</A></H2>
+<A NAME=build_dir>&#160;</A>
+<P>
+The x-kernel
+  user must set up a ``build directory'' in which to construct
+an instance of the x-kernel
+ . Build directories are usually created within
+a user's home directory.
+<P>
+Each build directory can support one x-kernel
+  configuration at a time.
+The contents of three types of files determine an x-kernel
+  configuration.
+They are:
+<P>
+<UL><LI>
+A graph.comp file specifies the collection of protocols that
+are to be included in the kernel and the relations between them.
+<P>
+<LI>
+Protocol table files (prottab) define the number space for
+protocols to identify each other.
+<P>
+<LI>
+ROM files specify runtime options, such as the IP address of the host
+machine on which an x-kernel
+  will be run.
+<P>
+</UL>
+<P>
+The graph.comp file must reside in the build directory.
+Protocol table files and ROM files are not required to be in the build
+directory; later, we show how to specify the locations of these files.
+Note that the graph.comp file is read in during the build
+phase, and so represents an x-kernel
+ 's static configuration.  The
+protocol table files and ROM files are scanned at runtime, and so allow
+dynamic configuration of the x-kernel
+ .
+<P>
+Directory /usr/xkernel/user_level/build/Template contains
+samples of common graph.comp and ROM files.  The 
+graph.comp file should be copied from this directory to your build
+directory.  Also, the appropriate Makefile for your platform must be
+copied from this directory to the build directory; it should be
+renamed Makefile, and made writable.  The sample ROM file found
+in this directory may be copied to a directory from which you intend
+to run the x-kernel
+ ; more on this in Section <A HREF="node65.html#running">13</A>.
+<P>
+For the purpose of the remaining discussion, we assume you are
+configuring a kernel so as to implement and evaluate protocol ASP (A
+Simple Protocol), the example protocol used in the x-kernel
+  Tutorial
+[<A HREF="node71.html#Tutorial">8</A>].
+<P>
+<BR> <HR><A NAME=tex2html1271 HREF="node60.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1269 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1263 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1273 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1274 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1272 HREF="node60.html"> Specifying a Protocol </A>
+<B>Up:</B> <A NAME=tex2html1270 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1264 HREF="node58.html"> Configuring a Kernel</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

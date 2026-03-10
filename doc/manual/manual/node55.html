@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Standard Control Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Standard Control Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1219 HREF="node56.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1217 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1211 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1221 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1222 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1220 HREF="node56.html"> Protocol-Specific Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1218 HREF="node54.html"> Control Operations</A>
+<B> Previous:</B> <A NAME=tex2html1212 HREF="node54.html"> Control Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000121000000000000000> Standard Control Operations</A></H2>
+<A NAME=stand_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION000121100000000000000> Operations Common to Both Protocols and Sessions</A></H3>
+<A NAME=protl_sessn_ops>&#160;</A>
+<P>
+These operations can be performed on both protocols and sessions.
+<P>
+<blockquote> GETMYHOST, GETMYHOSTCOUNT
+<P>
+<blockquote> When used on a protocol, GETMYHOST asks for all possible host
+addresses for the local host.  When used on a session, 
+GETMYHOST asks for the local host addresses actually being used on
+the connection.  If the buffer is too small for all of the hosts,
+GETMYHOST will write as many hosts as the buffer allows 
+(GETMYHOST with a buffer large enough to hold one host will return 
+the most common or default host). GETMYHOSTCOUNT asks for the
+number of hosts which could be returned by GETMYHOST.
+</blockquote>
+<P>
+<P>
+GETMAXPACKET, GETOPTPACKET
+<P>
+<blockquote> Treats the buffer as a pointer to an integer and sets it to the length
+of the longest message that the protocol can deliver 
+(GETMAXPACKET) or the length of the longest message that can be
+delivered without fragmentation (GETOPTPACKET).  A protocol
+typically implements this operation by querying its lower protocol and
+then subtracting its header length.
+<P>
+<P>
+Although GETMAXPACKET and GETOPTPACKET can be performed
+on protocols, it is preferable to use them on sessions, since
+different sessions of the same protocol may return different values.
+</blockquote>
+<P>
+<P>
+RESOLVE, RRESOLVE
+<P>
+<blockquote> These operations map high-level addresses into low-level addresses
+(RESOLVE) and vice versa (RRESOLVE).
+</blockquote></blockquote><H3><A NAME=SECTION000121200000000000000> Session-Only Operations</A></H3>
+<A NAME=sessn_ops>&#160;</A>
+<P>
+These operations can be performed on sessions only.
+<P>
+<blockquote> GETPEERHOST, GETPEERHOSTCOUNT
+<P>
+<blockquote> GETPEERHOST returns the host addresses of all peers of a
+session.  It is an error to submit a buffer that is too small for all
+of the peer hosts, and -1 will be returned.  GETPEERHOSTCOUNT
+asks for the number of hosts which will be returned by 
+GETPEERHOST.
+</blockquote>
+<P>
+GETMYPROTO, GETPEERPROTO
+<P>
+<blockquote> Treats the buffer as a pointer to a long and sets it to the local or
+remote ``protocol number'' of the session.  For example, UDP returns
+the local UDP port from a GETMYPROTO operation.
+</blockquote>
+<P>
+FREERESOURCES
+<P>
+<blockquote> Treats the buffer as a pointer to an XkHandle.  This value is
+interpreted as the result of a previous xPush and frees the
+resources associated with that message.
+</blockquote>
+<P>
+SETNONBLOCKINGIO
+<P>
+<blockquote> Treats the buffer as a pointer to an int (non-zero == TRUE).
+This operation is interpreted by sessions which do output buffering.
+Such sessions may block threads executing an xPush until
+sufficient buffer space is available to hold the outgoing message.  If
+SETNONBLOCKINGIO with value TRUE is performed on such a
+session, a thread which would normally block in such a situation
+returns with an XMSG_ERR_WOULDBLOCK message handle instead.
+</blockquote></blockquote><BR> <HR><A NAME=tex2html1219 HREF="node56.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1217 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1211 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1221 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1222 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1220 HREF="node56.html"> Protocol-Specific Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1218 HREF="node54.html"> Control Operations</A>
+<B> Previous:</B> <A NAME=tex2html1212 HREF="node54.html"> Control Operations</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

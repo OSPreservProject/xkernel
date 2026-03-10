@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocols and Sessions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocols and Sessions">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html124 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html122 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html116 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html126 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html125 HREF="node4.html"> Configuring a Protocol </A>
+<B>Up:</B> <A NAME=tex2html123 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html117 HREF="node2.html"> Object-Based Protocol Implementation</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00030000000000000000> Protocols and Sessions</A></H1>
+<A NAME=secupi>&#160;</A>
+<P>
+The two main classes of objects supported by the <b>x</b>-kernel are <i>
+protocols</i> and <i> sessions</i>. Protocol objects represent just what
+you would expect---protocols such as IP or TCP. Session objects
+represent the local end-point of a channel, and as such, typically
+implement the code that interprets messages and maintains any state
+associated with the channel. The protocol objects available in a
+particular network subsystem, along with the relationships among these
+protocols, is defined by a protocol graph at the time a kernel is
+configured.  Session objects are dynamically created as channels are
+opened and closed.  Loosely speaking, protocol objects export
+operations for opening channels---resulting in the creation of a
+session object---and session objects export operations for sending and
+receiving messages.
+<P>
+The set of operations exported by protocol and session objects is
+called the <i> uniform protocol interface</i>---it defines how protocols
+and sessions invoke operations on each other. At this stage, the
+important thing to know about the uniform protocol interface is that
+it specifies how high-level objects invoke operations on low-level
+objects to send outgoing messages, as well as how low-level objects
+invoke operations on high-level objects to handle incoming messages.
+For example, consider the specific pair of protocols TCP and IP in the
+Internet architecture. TCP sits directly above IP in this
+architecture, so the <b>x</b>-kernel's uniform protocol interface defines
+the operations that TCP invokes on IP, as well as the operations IP
+invokes on TCP, as illustrated in Figure <A HREF="node3.html#upi">1</A>.
+<P>
+Keep in mind that the following discussion defines a common <i>
+interface</i> between protocols, that is, the operations one protocol is
+allowed to invoke on the other. This is only half the story, however.
+The other half is that each protocol has to provide a routine that
+<i> implements</i> this interface. Thus, for an operation like 
+xOpen, protocols like TCP and IP must include a routine that
+implements  xOpen; by convention, we name this routine 
+tcpOpen and  ipOpen, respectively. Therefore, the following
+discussion not only defines the interface to each operation, but it
+also gives a rough outline of what every protocol's implementation of
+that operation is expected to do.
+<P>
+<P><A NAME=82>&#160;</A><A NAME=upi>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img1.gif">
+<BR><STRONG>Figure 1:</STRONG> Uniform Protocol Interface.<BR>
+<P><BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html127 HREF="node4.html#SECTION00031000000000000000"> Configuring a Protocol Graph</A>
+<LI> <A NAME=tex2html128 HREF="node5.html#SECTION00032000000000000000"> Operations on Protocol Objects</A>
+<LI> <A NAME=tex2html129 HREF="node6.html#SECTION00033000000000000000"> Operations on Session Objects</A>
+<LI> <A NAME=tex2html130 HREF="node7.html#SECTION00034000000000000000"> Asynchronous versus Synchronous Protocols</A>
+<LI> <A NAME=tex2html131 HREF="node8.html#SECTION00035000000000000000"> Process Models for Protocols</A>
+</UL>
+<BR> <HR><A NAME=tex2html124 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html122 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html116 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html126 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html125 HREF="node4.html"> Configuring a Protocol </A>
+<B>Up:</B> <A NAME=tex2html123 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html117 HREF="node2.html"> Object-Based Protocol Implementation</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

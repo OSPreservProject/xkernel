@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ROM file parsing utilities</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ROM file parsing utilities">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1192 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1190 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1186 HREF="node52.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1194 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1195 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1193 HREF="node54.html"> Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1191 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1187 HREF="node52.html"> Host Name Service</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000118000000000000000> ROM file parsing utilities</A></H2>
+<A NAME=ROM>&#160;</A>
+<A NAME=1508></A>
+<P>
+When writing a protocol that provides user-configurable ROM file
+options, you can make use of the ROM file parsing utilities to process
+the ROM file entries.  To use these utilities:
+<P>
+<OL><LI>
+Write separate routines to handle each ROM option your protocol will
+support.  These routines should be of the following type:
+<P>
+<PRE><TT> 
+		typedef XkReturn (*ProtlRomOptFunc)(Protl protl, char **fields,
+int numFields,
+<P>
+				int lineNumber, void *arg)
+<P>
+</TT></PRE>
+<P>
+The ROM file parsing code will call this handler routine when it finds
+an appropriate line in the ROM file.  The number of fields on that
+line and the fields themselves will be placed in numFields and
+fields, respectively.  The line number is provided to allow the
+handler to produce error messages if desired.
+<P>
+If the handler returns XK_FAILURE, the parsing code will print
+a generic ``ROM file format error'' message, specifying the name of
+the protocol and the line number.
+<P>
+<LI>
+Create an array of ProtlRomOpt structures which bind option
+names to their handling functions.  There is one ProtlRomOpt
+structure for each ROM option.
+<P>
+<PRE><TT> 
+		typedef struct {
+<P>
+				char      		*name;     		/* name of the option as specified in ROM file */
+<P>
+				int       		minFields; 		/* minimum number of fields for this option */
+<P>
+				ProtlRomOptFunc 		func; 		/* handler function */
+<P>
+		} ProtlRomOpt;
+<P>
+</TT></PRE>
+<P>
+<A NAME=1521></A>
+<P>
+<LI>
+Somewhere in your protocol's initialization code, call 
+findProtlRomOpts.
+<A NAME=1524></A>
+<P>
+<PRE><TT> 
+		XkReturn findProtlRomOpts(Protl protocol, ProtlRomOpt *opts, int numOpts,
+void *arg)
+<P>
+</TT></PRE>
+<P>
+This routine scans through the ROM file, looking for lines where the
+first field matches either the protocol name or the full instance name
+of protocol (e.g., if the protocol instance is 
+ethdrv/SE0, ROM file entries with either ethdrv/SE0 or 
+ethdrv would match).  When such a match is found, the array 
+opts, of ProtlRomOpts, is scanned.  If the second field 
+of the line matches the name field of one of the opts entries, or if
+the name field of one of the opts entries is the empty string,
+the ProtlRomOptFunc for that option is called with the
+protocol, all ROM fields on that line, the number of fields on that
+line, the line number and the user-supplied argument.
+<P>
+If the first field of a ROM line appears to match protocol, but
+none of the supplied opts entries matches the second field, an
+error message will be printed and XK_FAILURE will be returned.
+The rest of the ROM entries will not be scanned.  This same behavior
+results from the ProtlRomOptFunc returning XK_FAILURE
+and from a ROM line with too few fields for its associated handler.
+<P>
+</OL>
+<P>
+As an example, consider a protocol which supports two ROM options, a
+port option and an mtu option, both of which take single
+integer parameters.  The example in Figure <A HREF="node53.html#figromopt">5</A> shows how
+this protocol would interface with the romopt parsing
+utilities.
+<P>
+<P><A NAME=1551>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img5.gif">
+<BR><STRONG>Figure 5:</STRONG> Interfacing with the romopt parsing utilities <A NAME=figromopt>&#160;</A><BR>
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1192 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1190 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1186 HREF="node52.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1194 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1195 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1193 HREF="node54.html"> Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1191 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1187 HREF="node52.html"> Host Name Service</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

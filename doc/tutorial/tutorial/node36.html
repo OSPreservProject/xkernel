@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Reassembly</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Reassembly">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html506 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html504 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html498 HREF="node35.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html508 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html507 HREF="node37.html"> SynchronyTimeouts, and </A>
+<B>Up:</B> <A NAME=tex2html505 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html499 HREF="node35.html"> Fragmentation</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000102000000000000000> Reassembly</A></H2>
+<P>
+This example shows how IP reassembles fragments that arrive over the
+network back into a complete datagram. One reason we give this
+particular piece of code is that it is representative of a large
+fraction of networking code---it does little more than tedious and
+unglamorous bookkeeping. In this case, the code has to keep track of
+what fragments have and have not arrived.
+<P>
+First, we define the key data structure ( FragList) that is used
+to hold the individual fragments that arrive at the destination.
+Incoming fragments are saved in this data structure until all the
+fragments in the original datagram have arrived, at which time they
+are reassembled into a complete datagram and passed up to some higher
+level protocol. Note that each element in  FragList contains
+either a fragment or a hole.
+<P>
+<PRE>#define FRAGOFFMASK      0x1fff
+#define FRAGOFFSET(flag) ((fragflag) &amp; FRAGOFFMASK)
+#define INFINITE_OFFSET  0xffff
+
+typedef struct fid {
+    IpHost  source;
+    IpHost  dest;
+    u_char  prot;
+    u_char  pad;
+    u_short ident;
+} FragId;
+
+typedef struct hole {
+    u_int first;
+    u_int last;
+} Hole;
+
+#define HOLE  1
+#define FRAG  2
+
+typedef struct fragif {
+    u_char type;
+    union {
+        Hole hole;
+        Msg  frag;
+    } u;
+    struct fragif *next, *prev;
+} FragInfo;
+
+typedef struct FragList {
+    u_short  nholes;
+    FragInfo head;       /* dummy header node */
+    Bind     binding;
+    bool     gcMark;
+} FragList;
+</PRE>
+<P>
+The reassembly routine,  ipReassemble, takes the session to
+which the datagram belongs ( s), an incoming datagram (
+dg), and the IP header for that datagram ( hdr) as arguments.
+The final argument ( fragMap) is used to map the incoming
+datagram into appropriate  FragList. (Recall that the group of
+fragments that are being reassembled together are uniquely identified
+by several fields in the IP header, as defined by structure 
+FragId given above.)
+<P>
+The actual work done in  ipReassemble is straightforward; as
+stated above, it is mostly bookkeeping. First, the routine extracts
+the fields from the IP header that uniquely identify the datagram
+being reassembled, constructs a key from these fields, and looks this
+key up in  fragMap to find the appropriate  FragList.
+Next, it inserts the new fragment into this  FragList.  This
+involves comparing the sum of the offset and length of this fragment
+with the offset of the next fragment in the list. Some of this work is
+done in subroutine  hole_create, which is given below.  Finally,
+ ipReassemble checks to see if all the holes are filled. If all
+the fragments are present, it calls the <b>x</b>-kernel routine 
+msgJoin to actually reassemble the fragments into a whole datagram
+and then calls  xDemux to pass this datagram up the protocol
+graph.
+<P>
+<PRE>static XkReturn
+ipReassemble(Sessn s, Msg *dg, IpHdr *hdr, Map fragMap)
+{
+    FragId   fragid;
+    FragList *list;
+    FragInfo *fi, *prev;
+    Hole     *hole;
+    u_short  offset, len;
+
+    /* extract fragmentation info from header and create id for this frag */
+    offset = FRAGOFFSET(hdr-&gt;frag)*8;
+    len = hdr-&gt;dlen - GET_HLEN(hdr) * 4;
+    bzero((char *)&amp;fragid, sizeof(FragId));
+    fragid.source = hdr-&gt;source;
+    fragid.dest   = hdr-&gt;dest;
+    fragid.prot   = hdr-&gt;prot;
+    fragid.ident  = hdr-&gt;ident;
+
+    /* find reassembly list for this frag; create one if this none exists */
+    if (mapResolve(fragMap, &amp;fragid, (void **)&amp;list) == XK_FAILURE) {
+        list = X_NEW(FragList);
+        list-&gt;binding = mapBind(fragMap, &amp;fragid, list);
+
+        /* initialize list with a single hole spanning the whole datagram */
+        list-&gt;nholes     = 1;
+        list-&gt;head.next  = fi = X_NEW(FragInfo);
+        fi-&gt;next         = 0;
+        fi-&gt;type         = HOLE;
+        fi-&gt;u.hole.first = 0;
+        fi-&gt;u.hole.last  = INFINITE_OFFSET;
+    }
+    list-&gt;gcMark = FALSE;
+
+    prev = &amp;list-&gt;head;
+    for (fi = prev-&gt;next; fi != 0; prev = fi, fi = fi-&gt;next) {
+        if (fi-&gt;type == FRAG)
+            continue;
+        hole = &amp;fi-&gt;u.hole;
+        if (offset &lt; hole-&gt;last &amp;&amp; offset + len &gt; hole-&gt;first) {
+            /* check to see if frag overlaps previously received frags */
+            if (offset &lt; hole-&gt;first) {
+                /* truncate message from left */
+                msgPop(dg, hole-&gt;first - offset);
+                offset = hole-&gt;first;
+            }
+            if (offset + len &gt; hole-&gt;last) {
+                /* truncate message from right */
+                msgTruncate(dg, hole-&gt;last - offset);
+                len = hole-&gt;last - offset;
+            }
+
+            /* now check to see if new hole(s) need to be made */
+            if (offset + len &lt; hole-&gt;last &amp;&amp; hdr-&gt;frag &amp; MOREFRAGMENTS) {
+                /* creating new hole above */
+                hole_create(prev, fi, (offset+len), hole-&gt;last);
+                list-&gt;nholes++;
+            }
+            if (offset &gt; hole-&gt;first) {
+                /* creating new hole below */
+                hole_create(fi, fi-&gt;next, hole-&gt;first, (offset));
+                list-&gt;nholes++;
+            }
+
+            /* change this FragInfo structure to be an FRAG */
+            list-&gt;nholes--;
+            fi-&gt;type = FRAG;
+            msgConstructCopy(&amp;fi-&gt;u.frag, dg);
+            break;
+        } /* if found a hole */
+    } /* for loop */
+
+    /* check to see if we're done, and if so, pass datagram up */
+    if (list-&gt;nholes == 0)
+    {
+        Msg fullMsg;
+
+        /* now have a full datagram */
+        msgConstructEmpty(&amp;fullMsg);
+        for (fi = list-&gt;head.next; fi != 0; fi = fi-&gt;next)
+            msgJoin(&amp;fullMsg, &amp;fi-&gt;u.frag, &amp;fullMsg);
+        mapRemoveBinding(fragMap, list-&gt;binding);
+        ipFreeFragList(list);
+        xDemux(xGetUp(s), s, &amp;fullMsg);
+        msgDestroy(&amp;fullMsg);
+    }
+    return XK_SUCCESS;
+}
+</PRE>
+<P>
+Subroutine  hole_create creates a new hole in the fragment list
+that begins at offset  first and continues to offset 
+last. It makes use of the <b>x</b>-kernel utility  X_NEW, which
+creates an instance of the given structure.
+<P>
+<PRE>static int
+hole_create(FragInfo *prev, FragInfo *next, u_int first, u_int last)
+{
+    FragInfo *fi;
+
+    /* creating new hole from first to last */
+    fi = X_NEW(FragInfo);
+    fi-&gt;type         = HOLE;
+    fi-&gt;u.hole.first = first;
+    fi-&gt;u.hole.last  = last;
+    fi-&gt;next         = next;
+    prev-&gt;next       = fi;
+}
+</PRE>
+<P>
+Finally, note that these routines do not capture the entire picture of
+reassembly. What is not shown is a background process (<b>x</b>-kernel
+event) that periodically checks to see if there has been any recent
+activity on this datagram (it looks at field  gcMark), and if
+not, deletes the corresponding  FragList. IP does not attempt to
+recover from the situation where one or more of the fragments does not
+arrive; it simply gives up and reclaims the memory that was being used
+for reassembly.
+<P>
+<BR> <HR><A NAME=tex2html506 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html504 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html498 HREF="node35.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html508 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html507 HREF="node37.html"> SynchronyTimeouts, and </A>
+<B>Up:</B> <A NAME=tex2html505 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html499 HREF="node35.html"> Fragmentation</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

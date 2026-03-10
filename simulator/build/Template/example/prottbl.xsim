@@ -1,0 +1,20 @@
+xsimtest 2000
+traffic 5400
+megtest 5300
+ttcp 5000 
+rtcp 5100
+vtcp 5200
+
+sim      3000 {
+		ethd 201
+}
+ethd     4000 {
+		eth  202
+}
+ip 2 {
+	ttcp     201
+	vtcp	 201
+	rtcp	 201
+	xsimtest 200
+}
+

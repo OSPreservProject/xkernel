@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Default Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Default Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html696 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html694 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html690 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html698 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html699 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html697 HREF="node14.html"> Message Library</A>
+<B>Up:</B> <A NAME=tex2html695 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html691 HREF="node12.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00036000000000000000> Default Operations</A></H2>
+<A NAME=default_ops>&#160;</A>
+<P>
+Since many protocols' UPI operations look very similar, the x-kernel
+ 
+provides some library operations that do much of the standard work of
+some of the operations.  Many protocols can call these default
+operations, or at the very least, these default routines can serve as
+a template for writing the corresponding protocol-specific routine.
+<P>
+<H3><A NAME=SECTION00036100000000000000> defaultOpenEnable</A></H3>
+<A NAME=defaultOpenEnable>&#160;</A>
+<A NAME=583></A>
+<P>
+Binds key to an Enable object with hlp and 
+hlpType.  If a previous binding exists for the given key and
+protocols, the reference count of that Enable object will be
+increased.  defaultOpenEnable will fail if a previous binding
+exists for this key that does not match the protocols.
+<P>
+<P>
+XkReturn defaultOpenEnable(Map map, Protl hlp, Protl hlpType, void *key)
+<P>
+<H3><A NAME=SECTION00036200000000000000> defaultOpenDisable</A></H3>
+<A NAME=defaultOpenDisable>&#160;</A>
+<A NAME=593></A>
+<P>
+Undoes the effect of a previous defaultOpenEnable. Returns
+failure if no appropriate Enable object exists (e.g., if
+nothing exists for the given key or if the protocols don't match the
+saved values in the Enable object).
+<P>
+<P>
+XkReturn defaultOpenDisable(Map map, Protl hlp, Protl hlpType, void *key)
+<P>
+<H3><A NAME=SECTION00036300000000000000> defaultOpenDisableAll</A></H3>
+<A NAME=defaultOpenDisableAll>&#160;</A>
+<A NAME=600></A>
+<P>
+Removes all Enable objects bound in map with protocol
+hlp.  If func is non-zero, it is called with the 
+(key, Enable *) pair for each Enable object in the map
+before it is removed.
+<P>
+<P>
+XkReturn defaultOpenDisableAll(Map map, Protl hlp, DisableAllFunc func)
+<P>
+<P>
+typedef void (*DisableAllFunc)(void *key, Enable *e)
+<P>
+<H3><A NAME=SECTION00036400000000000000> defaultVirtualOpenEnable</A></H3>
+<A NAME=defaultVirtualOpenEnable>&#160;</A>
+<A NAME=612></A>
+<P>
+Designed to be used by virtual protocols.  In addition to the binding
+performed by defaultOpenEnable, an xOpenEnable is
+performed on each lower protocol in the null-terminated array 
+llp (using participants), causing the lower protocols to
+deliver packets for hlpType to the virtual protocol 
+self.  If any of these xOpenEnables fail, 
+defaultVirtualOpenEnable backs out of the entire operation.  Assumes
+that the passive map is keyed on hlpType.
+<P>
+<P>
+<PRE><TT> 
+XkReturn defaultVirtualOpenEnable(Protl self, Map map, Protl hlp,
+Protl hlpType, Protl *llp,
+<P>
+		Part *participants)
+<P>
+</TT></PRE>
+<P>
+<H3><A NAME=SECTION00036500000000000000> defaultVirtualOpenDisable</A></H3>
+<A NAME=defaultVirtualOpenDisable>&#160;</A>
+<A NAME=626></A>
+<P>
+Undoes the effect of a previous defaultVirtualOpenEnable.
+<P>
+<P>
+<PRE><TT> 
+XkReturn defaultVirtualOpenDisable(Protl self, Map map, Protl hlp,
+Protl hlpType, Protl *llp,
+<P>
+		Part *participants)
+<P>
+</TT></PRE>
+<P>
+<H3><A NAME=SECTION00036600000000000000> Usage</A></H3>
+<A NAME=upi_def_usage>&#160;</A>
+<P>
+Figure <A HREF="node13.html#figdefault">1</A> illustrates an example of how a protocol might
+simplify its enable/disable routines using these operations.
+<P>
+<P><A NAME=639>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img1.gif">
+<BR><STRONG>Figure 1:</STRONG> Using default routines <A NAME=figdefault>&#160;</A><BR>
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html696 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html694 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html690 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html698 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html699 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html697 HREF="node14.html"> Message Library</A>
+<B>Up:</B> <A NAME=tex2html695 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html691 HREF="node12.html"> Usage Rules</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

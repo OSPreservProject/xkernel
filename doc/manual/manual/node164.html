@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2822 HREF="node165.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2820 HREF="node148.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2816 HREF="node163.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2824 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2825 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2823 HREF="node165.html"> Utility Routines</A>
+<B>Up:</B> <A NAME=tex2html2821 HREF="node148.html"> Data-Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html2817 HREF="node163.html"> dtLoadXObjRomOpts</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000103000000000000000> Usage Rules</A></H2>
+<A NAME=dtUsage>&#160;</A>
+<P>
+A romfile entry can be used to create a trace object for a protocol
+that supports tracing.  The protocol's initialization routine should
+include a call to <tt>
+  dtLoadXObjRomOpts()</tt>; when this function is
+invoked, the romfile is scanned looking for entries that bear the name
+of that protocol and that have meaning to the datatrace facility.
+<P>
+A romfile entry to create a trace object for the IP protocol would
+look like:
+<P>
+<PRE>    ip   trace   name=ip_trace   logsize=10000   filesize=3;
+</PRE>
+<P>
+The first argument in the romfile entry must be the protocol name, and
+the second is ``<tt> trace</tt>''.  The ``<tt> name</tt>'' argument is
+optional; if not specified, the trace object is given no name.  The
+above romfile entry would result in a call to <tt>
+<P>
+dtCreateTraceObj()</tt> with the specified parameters when the <tt>
+<P>
+dtLoadXObjRomOpts()</tt> function was invoked.
+<P>
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

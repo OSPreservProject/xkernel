@@ -1,0 +1,831 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The 
+  host Entry</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The 
+  host Entry">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html165 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html163 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html159 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html167 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html166 HREF="node10.html"> Another Example 
+  xsim.data </A>
+<B>Up:</B> <A NAME=tex2html164 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html160 HREF="node8.html"> The 
+  router Entry</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00045000000000000000> The 
+  host Entry</A></H2>
+<A NAME=hostApp>&#160;</A>
+<P>
+The <tt>
+  host</tt> entries are used to configure the protocol stacks of
+the hosts attached to the internetwork.  The actions a host takes when
+the simulator is run is determined by its protocol stack, especially
+by the ``application-level'' protocol(s) (i.e., <tt>
+  megtest</tt> and/or
+<tt>
+  traffic</tt>) located at the top of the stack.
+<P>
+The only difference between a simulated host's protocol graph in <i>x</i>-sim
+ 
+and a real host's protocol graph in the <i>x</i>-kernel
+  is that they specified
+through different means.  In the <i>x</i>-kernel
+ , the <tt>
+  graph.comp</tt> file
+configures the protocol graph.  In <i>x</i>-sim
+ , the <tt>
+  graph.comp</tt> file
+is used only to determine which protocols to include in the simulator
+executable; the relationships between the protocols are ignored.  The
+simulator uses the <tt>
+  host</tt> entries in the <tt>
+  xsim.data</tt> file to
+configure protocol graphs for each host.  Note that although we have
+created special, heavily-instrumented, versions of many protocols,
+<i>any</i> <i>x</i>-kernel
+  protocol can be included in the simulator.
+<P>
+The syntax of a host entry is:
+<P>
+<PRE>host &lt;name&gt;;
+  protocols = &lt;hlp&gt; &lt;llp&gt; &lt;llp&gt; ... , &lt;hlp&gt; &lt;llp&gt; &lt;llp&gt; ... , ... ;
+  args = &lt;arg&gt; &lt;arg&gt; ... ;
+  pargs &lt;protocol instance&gt; = &lt;arg&gt; &lt;arg&gt; ... ;
+  pargs &lt;protocol instance&gt; = &lt;arg&gt; &lt;arg&gt; ... ;
+  ...
+</PRE>
+<P>
+The name given in the <tt>
+  host</tt> line must match the name given in
+the <tt>
+  net</tt> entry.
+<P>
+The <tt>
+  protocols</tt> line configures the protocol stack running on the
+simulated host.  It consists of groups of protocols separated by
+commas.  The first protocol in a group (<tt>
+  hlp</tt>) is configured over
+the remaining protocols (<tt>
+  llp</tt>) in the same group.
+<P>
+There are a couple of points to be aware of when building a host's
+protocol graph.  First, all protocol graphs in the simulator must
+contain the special <tt>
+  sim</tt> protocol on the bottom.  Second, an
+application-level protocol like <tt>
+  megtest</tt> or <tt>
+  traffic</tt> must
+be placed at the top of the stack, otherwise the hosts will not have
+any reason to send data to each other
+<P>
+<P><A NAME=425>&#160;</A><A NAME=graph2>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img8.gif">
+<BR><STRONG>Figure 4:</STRONG> Example protocol graph<BR>
+<P>
+<P>
+The following sections contain more information about these, and
+other, special simulator protocols. Figure <A HREF="node9.html#graph2">4</A> shows a
+typical protocol graph.  This graph is represented in the <tt>
+<P>
+protocol</tt> line of a <tt>
+  host</tt> entry as shown below.
+<P>
+<PRE> protocols = megtest rtcp, rtcp ip, ip vnet, vnet eth arp, arp eth, 
+             eth ethd, ethd sim;
+</PRE>
+<P>
+Many protocols accept configuration parameters; the <tt>
+  args</tt> line
+lists those parameters that all the protocols interpret.  Each
+protocol instance, at initialization, scans through the <tt>
+  args</tt>
+line to see if it contains any arguments that the protocol
+understands.
+<P>
+In addition to, or in place of, the <tt>
+  args</tt> line, there can occur
+one or more <tt>
+  pargs</tt> lines (<tt>
+  pargs</tt> stands for ``protocol
+args'').  A <tt>
+  pargs</tt> line allows you to an specify argument list
+for a specific protocol instance that appeared in the <tt>
+  protocols</tt>
+line.
+<P>
+An argument listed on the <tt>
+  args</tt> line is interpreted by <i>all</i>
+protocol instances that understand the argument.  However, a <tt>
+<P>
+pargs</tt> entry becomes necessary when multiple instances of a protocol
+are configured on a host, and each instance must be given different
+parameters.  For example, assume that a host's protocol stack contains
+two instances of the Ethernet driver, named <tt>
+  ethd/1</tt> and <tt>
+<P>
+ethd/2</tt>.  An <tt>
+  -ethdDelay</tt> argument meant exclusively for the
+<tt>
+  ethd/2</tt> instance may be specified as:
+<P>
+<PRE>  pargs ethd/2 = -ethdDelay=10us;
+</PRE>
+<P>
+The following subsections list, by protocol, arguments that can be
+included on the <tt>
+  args</tt> and <tt>
+  pargs</tt> lines.
+<P>
+<H3><A NAME=SECTION00045100000000000000> Simulator Interface (
+  sim)</A></H3>
+<P>
+<tt>
+  sim</tt> is a protocol that lies at the bottom of the protocol
+graph. It <tt>
+  sim</tt>ulates the networks and routers that make up an
+internetwork.  Passing a message to the <tt>
+  sim</tt> protocol is
+equivalent to putting it onto a network's physical wire. The <tt>
+<P>
+sim</tt> protocol then <tt>
+  sim</tt>ulates the message's journey through the
+modeled network until it reaches a protocol subgraph representing the
+final destination host, at which time <tt>
+  sim</tt> passes the message up
+to that host's protocol graph. <tt>
+  sim</tt> also replies to ARP and RARP
+requests made by hosts.  Special protocols, called driver protocols,
+are used between standard <i>x</i>-kernel
+  protocols and the <tt>
+  sim</tt> protocol.
+There are no arguments used with the <tt>
+  sim</tt> protocol.
+<P>
+<H3><A NAME=SECTION00045200000000000000> Ethernet Driver (
+  ethd)</A></H3>
+<A NAME=ethdsim>&#160;</A>
+<P>
+The <tt>
+  ethd</tt> protocol is the ``device driver'' that a host uses to
+connect to either an Ethernet or a point-to-point link.  The following
+arguments for <tt>
+  ethd</tt> may be specified on an <tt>
+  args</tt> or <tt>
+<P>
+pargs</tt> line.
+<P>
+<PRE>-ethdDelay=&lt;integer&gt;
+</PRE>
+<P>
+Used to simulate the time it takes, in microseconds, for a host to
+process a packet.  During the time period specified, the host cannot
+accept or process any other packets.  If this option is not specified,
+hosts are assumed to be infinitely fast.
+<P>
+<PRE>-ethdDelayRange=&lt;integer&gt;
+</PRE>
+<P>
+A random number of microseconds is added to each delay period
+specified by <tt>
+  -ethdDelay</tt>.  If the argument given is <b>x</b>, then
+the interval of the modification is between <b>-x</b> and <b>x</b>.  Note that
+the range specified should be less than or equal to the delay
+specified using <tt>
+  -ethdDelay</tt>.
+<P>
+<PRE>-ethdQueue=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the maximum number of messages that can be queued for
+transmission by ETHD. This is useful when using hosts running IP as
+routers; it is the only way to specify the maximum queue size for the
+router outports.
+<P>
+<PRE>-ethdTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+Indicates that the Ethernet driver protocol should save trace
+information (e.g., opens, sends, drops) and specifies the amounts of
+memory and disk space that may be used for this purpose.  The first
+integer argument specifies the size, in trace entries (about 8 bytes
+each), of the circular buffer used to hold trace information in
+memory.  If no colon and second argument is specified, this number
+also represents the maximum size of the trace file.  The second
+argument specifies the maximum number of memory buffers that the disk
+file may contain.  See the explanation of <tt>
+  shortTrace</tt> in
+Section <A HREF="node8.html#FCFS">3.4.1</A> for an example.
+<P>
+<PRE>-ethdTraceIn
+</PRE>
+<P>
+In conjunction with <tt>
+  -ethdTrace</tt>, traces the average number of
+bytes/second arriving on the interface associated with the <tt>
+  ethd</tt>
+driver.
+<P>
+<PRE>-ethdTraceOut
+</PRE>
+<P>
+In conjunction with <tt>
+  -ethdTrace</tt>, traces the average number of
+bytes/second sent on the interface associated with <tt>
+  ethd</tt>
+<P>
+<H3><A NAME=SECTION00045300000000000000> Big Window TCP (
+  btcp)</A></H3>
+<A NAME=btcpsim>&#160;</A>
+<P>
+An adaptation of BSD Lite's Big Window TCP.  Big Window TCP is an
+implementation of a TCP extension that allows send windows greater
+than 64KB in size.  See RFC 1323 for more information on Big Window
+TCP. The following arguments for <tt>
+  btcp</tt> may be specified on an
+<tt>
+  args</tt> or <tt>
+  pargs</tt> line.
+<P>
+<PRE>-tcpAcknow
+</PRE>
+<P>
+If this option is specified, the protocol acknowledges every segment.
+The default is to send an ACK for every 2nd segment, or upon
+expiration of the fast timeout.
+<P>
+<PRE>-tcpSlowstart=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the size of the window, in segments, at the beginning of
+slow start.  The default is 1.  This option is included for
+experimental purposes.
+<P>
+<PRE>-tcpTimer=&lt;integer&gt;
+</PRE>
+<P>
+Specifies a delay, in microseconds, before starting the TCP fast and
+slow timeouts.  Without some timer delay, all hosts in a simulation
+will experience timeouts simultaneously -- this could lead to strange
+simulation results.  The preferred alternative to manually specifying
+a different delay for each host is to use <tt>
+  -tcpTimerAuto</tt>.
+<P>
+<PRE>-tcpTimerAuto
+</PRE>
+<P>
+Instructs the simulator to stagger the start delay for the timers on
+each host.  If the duration of a timer is <b>t</b>, and there are <b>n</b>
+hosts, the hosts' timers are started at intervals of <i>t/n</i>
+milliseconds.  For example, the fast timeout fires at intervals of 200
+ms.  If there were four hosts, their fast timeouts would be started
+after delays of 0, 50, 100, and 150 ms.  Thus, every timer is given a
+unique start delay.
+<P>
+<PRE>-tcpTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+Trace events of importance to TCP, such as the transmission of a
+segment, the size of the send window, and the firing of a timeout.
+The function of the arguments is the same as with the <tt>
+<P>
+-ethdTrace</tt> option. (See Section <A HREF="node9.html#ethdsim">3.5.2</A>.)
+<P>
+<H3><A NAME=SECTION00045400000000000000> TCP Reno (
+  rtcp)</A></H3>
+<A NAME=rtcpsim>&#160;</A>
+<P>
+Historically, TCP Reno superceded TCP Tahoe.  Reno differs from Tahoe
+in that the it ACKs every other packet and uses the Fast Recovery
+mechanism. The arguments used with <tt>
+  rtcp</tt> are identical to those
+used with <tt>
+  btcp</tt> arguments.
+<P>
+<PRE>-tcpAcknow  
+-tcpSlowstart=&lt;integer&gt;
+-tcpTimer=&lt;integer&gt;
+-tcpTimerAuto
+-tcpTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+See Section <A HREF="node9.html#btcpsim">3.5.3</A> for information on these options.
+<P>
+<H3><A NAME=SECTION00045500000000000000> TCP Tahoe (
+  ttcp)</A></H3>
+<A NAME=ttcpsim>&#160;</A>
+<P>
+The arguments used with <tt>
+  ttcp</tt> are identical to those used with
+<tt>
+  btcp</tt>, with the exception that <tt>
+  -tcpAcknow</tt> has no meaning.
+This is because <tt>
+  ttcp</tt> sends an ACK for every packet it receives.
+<P>
+<PRE>-tcpSlowstart=&lt;integer&gt;
+-tcpTimer=&lt;integer&gt;
+-tcpTimerAuto
+-tcpTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+See Section <A HREF="node9.html#btcpsim">3.5.3</A> for information on these options.
+<P>
+<H3><A NAME=SECTION00045600000000000000> TCP Vegas (
+  vtcp)</A></H3>
+<A NAME=vtcpsim>&#160;</A>
+<P>
+TCP Vegas is a version of TCP, developed at the University of Arizona,
+that uses a congestion avoidance strategy to decrease losses and
+improve throughput over TCP Reno.  Arguments common to the other TCPs
+may be used on the <tt>
+  args</tt> and <tt>
+  pargs</tt> lines.
+<P>
+<PRE>-tcpAcknow
+-tcpSlowstart=&lt;integer&gt;
+-tcpTimer=&lt;integer&gt;
+-tcpTimerAuto
+-tcpTrace=&lt;integer&gt;[:&lt;integer&gt;]
+</PRE>
+<P>
+See Section <A HREF="node9.html#btcpsim">3.5.3</A> for information on these options. In
+addition, several arguments are specific to TCP Vegas.
+<P>
+<PRE>-tcpTop=&lt;integer&gt;
+</PRE>
+<P>
+The <IMG  ALIGN=BOTTOM ALT="" SRC="img9.gif"> parameter used by TCP Vegas to specify the minimum number
+of extra router buffers to use when not in slow start.  The default is
+1.
+<P>
+<PRE>-tcpBot=&lt;integer&gt;
+</PRE>
+<P>
+The <IMG  ALIGN=MIDDLE ALT="" SRC="img10.gif"> parameter used by TCP Vegas to specify the maximum number
+of extra router buffers to use when not in slow start.  The default is
+3.
+<P>
+<PRE>-tcpExp=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the maximum number of extra router buffers to use in slow
+start.  The default is 1.
+<P>
+<PRE>-tcpFlags=[e|E][s|S][c|C][p|P]
+</PRE>
+<P>
+This option is followed by a string of up to four letters, each of
+which enables (lower case) or disables (upper case) the corresopnding
+<tt>
+  vtcp</tt> option.
+<P>
+<UL><LI> <tt>
+  [e|E]</tt>: Enable/disable congestion avoidance during slow start.
+<P>
+<LI> <tt>
+  [s|S]</tt>: Enable/disable spike prevention (experimental).
+<P>
+<LI> <tt>
+  [c|C]</tt>: Enable/disable congestion avoidance.
+<P>
+<LI> <tt>
+  [p|P]</tt>: Enable/disable prediction during slow start.  
+Predicts the connection bandwidth, so that slow start ends sooner.
+<P>
+</UL>
+<P>
+Both congestion avoidance options are enabled by default, and the
+others are disabled.  Thus, specifying <tt>
+  p</tt> as an argument is the
+same as <tt>
+  eScp</tt>.
+<P>
+<H3><A NAME=SECTION00045700000000000000> Megabyte Stream Test (
+  megtest)</A></H3>
+<A NAME=megtest>&#160;</A>
+<P>
+<tt>
+  megtest</tt> is an application-level protocol, that is, it sits at
+the top of the protocol stack and determines the actions taken by a
+host during a simulation.  A <tt>
+  megtest</tt> client opens a TCP
+connection to a <tt>
+  megtest</tt> server and streams data (default is one
+megabyte) to the server.  The <tt>
+  megtest</tt> protocol allows us to
+measure and compare the throughput of the various TCP protocols.
+The following arguments for <tt>
+  megtest</tt> may be specified on an
+<tt>
+  args</tt> or <tt>
+  pargs</tt> line.
+<P>
+<PRE>-buf=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the size, in kilobytes, of the TCP send and receive buffers.
+<P>
+<PRE>-db=&lt;filename&gt;
+</PRE>
+<P>
+Specifies the filename in which to print general information about the
+run.  If this option is not specified, this information is not saved.
+<P>
+<PRE>-dbId=&lt;integer&gt;
+</PRE>
+<P>
+After the test, prints the line <tt>
+  id: &lt;integer&gt;</tt> in the file
+specified by the <tt>
+  -db</tt> option.
+<P>
+<PRE>-dbStr=&lt;string&gt;
+</PRE>
+<P>
+Specifies a string to print in the file specified by the <tt>
+  -db</tt>
+option after the run has ended.  This option is used to print
+descriptive information about the run, so that multiple runs can be
+output to the same file and later identified.  For example, if one of
+the important characteristics of a simulation is that all routers use
+30 buffers, then the argument, <tt>
+  -dbStr=rbufs:30</tt> would print the
+line <tt>
+  rbufs:30</tt> in the output file immediately following the
+trace information printed by the run. You can have up to 10 different
+<tt>
+  -dbStr</tt> per host.
+<P>
+<PRE>-delay=&lt;integer&gt;[unit]
+</PRE>
+<P>
+The delay in (simulated) time units before the test starts.  The
+optional <tt>
+  unit</tt> can be one of <tt>
+  us</tt> (microseconds), <tt>
+  ms</tt>
+(milliseconds), or <tt>
+  s</tt> (seconds). The default unit is
+milliseconds.  When running <tt>
+  megtest</tt> in the presence of
+background traffic, a delay of a few seconds should be specified in
+order to give the background connections a chance to stabilize.
+<P>
+<PRE>-killTraffic
+</PRE>
+<P>
+If given as an argument to a single host, after the <tt>
+  megtest</tt> on
+<i>this</i> host is done, the traffic is killed and the simulation
+stops.  This option is usually used on the command line after <tt>
+<P>
+-all</tt>, where it signifies that after <i>all</i> <tt>
+  megtest</tt>
+protocols have completed their streaming, all traffic processes are
+killed and the simulation stops.
+<P>
+<PRE>-len=&lt;integer&gt;
+</PRE>
+<P>
+Sets the amount of data, in kilobytes, to be transferred by the test.
+The default is 1024, that is, 1MB.
+<P>
+<PRE>-megTime=&lt;integer&gt;[unit]
+</PRE>
+<P>
+Stop the <tt>
+  megtest</tt> after it has been allowed to run for the
+specified number of time units, even if the transfer has not
+completed.  The optional <tt>
+  unit</tt> can be <tt>
+  us</tt> (microseconds),
+<tt>
+  ms</tt> (milliseconds), or <tt>
+  s</tt> (seconds). The default unit is
+seconds.
+<P>
+<PRE>-reset=&lt;integer&gt;
+</PRE>
+<P>
+Resets TCP trace information after the specified number of seconds.
+Often, data about transfers is only of interest after the traffic has
+had a chance to stabilize, which usually takes a few (simulated)
+seconds.
+<P>
+<PRE>-serverPort=&lt;integer&gt;
+</PRE>
+<P>
+Used if a single host is running multiple <tt>
+  megtest</tt> servers,
+where each server instance must be assigned a port to listen on.  A
+<tt>
+  megtest</tt> client specifies which server on the host it wants to
+talk to, by specifying the appropriate port in the client's <tt>
+<P>
+-serverPort</tt> option.
+<P>
+<PRE>-showTime
+</PRE>
+<P>
+If this option is given, every so often the <tt>
+  megtest</tt> process
+prints the elapsed time.
+<P>
+<PRE>-thresh=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the initial threshold variable for TCP's slow start, in 1KB
+units.  The default is one half of the buffer size specified by the
+<tt>
+  -buf</tt> option.
+<P>
+<H3><A NAME=SECTION00045800000000000000> Background Internet Traffic (
+  traffic)</A></H3>
+<A NAME=traffic>&#160;</A>
+<P>
+Like <tt>
+  megtest</tt>, <tt>
+  traffic</tt> is an application-level protocol.
+The <tt>
+  traffic</tt> protocol simulates typical Internet traffic based
+on <i>tcplib</i>---a library that models Internet traffic sources that
+is based on empirical data collected at different Internet gateways.
+<P>
+<tt>
+  traffic</tt> starts conversations with interarrival times given by an
+exponential distribution. Each conversation can be of type TELNET,
+FTP, NNTP or SMTP, and each expects a set of parameters. For example,
+FTP conversations are parameterized by the number of items to
+transmit, control segment sizes, and the individual item sizes. All of
+these parameters are obtained from <i>tcplib</i> and are based on
+probability distributions obtained from real traffic traces. Finally,
+each of these conversations runs on top of its own TCP connection.
+<P>
+The startup distribution of <tt>
+  traffic</tt> conversations is determined
+solely by the initial seeds given to the <tt>
+  traffic</tt> protocol, and
+not by the lower protocols.  Therefore, two <tt>
+  traffic</tt> simulations
+started with the same seeds will start the same <i>tcplib</i>
+conversations at the same times.  This is important for reproducing
+experiments, or for guaranteeing that observed behavior difference
+between protocols is not due to different traffic patterns.
+<P>
+By default, <tt>
+  traffic</tt> hosts are servers and not clients.  In
+other words, unless otherwise specified, a <tt>
+  traffic</tt> host will
+respond to requests to open connections but will not initiate
+connections.  Use the <tt>
+  -hosts</tt> or <tt>
+  -rhosts</tt> options to
+create <tt>
+  traffic</tt> clients.  A <tt>
+  traffic</tt> host can be both a
+client and a server.
+<P>
+The following arguments for the <tt>
+  traffic</tt> protocol may be
+specified on an <tt>
+  args</tt> or <tt>
+  pargs</tt> line.
+<P>
+<PRE>-cit=&lt;interval&gt;
+</PRE>
+<P>
+Specifies the average connection interarrival time (CIT) to be used at
+equilibrium.  This time is used by the <tt>
+  traffic</tt> protocol to
+decide when to open new connections; the <tt>
+  traffic</tt> protocol
+should space new connections by this interval, on average.  Note that
+a lower CIT means that connections are opened more frequently, leading
+to a greater overall number of open connections.  See the <tt>
+<P>
+-begcit</tt>, <tt>
+  -begdur</tt>, and <tt>
+  -begint</tt> options for opening
+connections at simulator startup.  See Figure <A HREF="node9.html#cit">5</A> for a diagram
+that illustrates the relationship among these parameters.
+<P>
+<P><A NAME=575>&#160;</A><A NAME=cit>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img11.gif">
+<BR><STRONG>Figure 5:</STRONG> Interaction of CIT Parameters<BR>
+<P>
+<P>
+<PRE>-begcit=&lt;integer&gt;
+</PRE>
+<P>
+Since there are no open connections at the beginning of a simulation,
+it is often desirable to open a lot of connections at once; setting
+this variable to a number lower than that used with the <tt>
+  -cit</tt>
+option will allow connections to be opened more quickly.  This number
+is used as the connection interarrival time until the interval
+specified with <tt>
+  -begint</tt> has elapsed.
+<P>
+<PRE>-begdur=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the number of seconds to elapse after starting a simulation
+before the number specified by <tt>
+  -cit</tt> is used as the connection
+interarrival time.  Between the end of the time specified by <tt>
+<P>
+-begint</tt> and <tt>
+  -begdur</tt>, the CIT grows linearly toward the level
+specified by the <tt>
+  -cit</tt> option.
+<P>
+<PRE>-begint=&lt;integer&gt;
+</PRE>
+<P>
+Specifies the number of seconds that the CIT specified by <tt>
+<P>
+-begcit</tt> should be used, before the CIT is allowed to grow linearly
+towards that specified with the <tt>
+  -cit</tt> option.
+<P>
+<PRE>-begkeep=&lt;integer&gt;
+</PRE>
+<P>
+Rather than creating a new thread for each new <tt>
+  traffic</tt>
+connection and destroying them after the connection closes, the <tt>
+<P>
+traffic</tt> protocol caches the threads for later use.  The number of
+threads in the cache will be equal to the maximum number of
+connections that have been open simultaneously.  Since a large number
+of connections may be opened at the beginning of the simulation by the
+parameters described above, the cache may contain more threads than
+will be needed by the rest of the simulation.  This option allows
+excess threads to be freed from the cache.  It specifies that the
+simulator should only keep the specified number of threads in cache;
+if later it needs more, it will reallocate them.  This is an
+optimization feature---it may improve the running time of a
+simulation, but will not affect its results in any way.  The default
+value is 100.
+<P>
+<PRE>-db=
+-dbStr=
+</PRE>
+<P>
+These options are the same as specified in Section <A HREF="node9.html#megtest">3.5.7</A>.
+<P>
+
+<P>
+
+<P>
+<PRE>-ftpBufSize=&lt;integer&gt;
+</PRE>
+<P>
+Sets the send buffer size, in kilobytes, for FTP connections generated
+by the <tt>
+  traffic</tt> protocol.  The default is 20, that is, 20KB.
+<P>
+<PRE>-hold=[f][n][s][t]
+</PRE>
+<P>
+Tells the <tt>
+  traffic</tt> host never to start a particular kind of
+connection.  The arguments correspond to the first letters of the
+types of <i>tcplib</i> connections: <tt>
+  f</tt> is FTP, <tt>
+  n</tt> is NNTP,
+<tt>
+  s</tt> is SMTP, and <tt>
+  t</tt> is TELNET.  Thus <tt>
+  -hold=ft</tt>
+specifies that the <tt>
+  traffic</tt> host should never begin an FTP or a
+TELNET connection.
+<P>
+<PRE>-hosts=&lt;integer&gt; &lt;IP addr 1&gt; &lt;IP addr 2&gt; ...
+</PRE>
+<P>
+Specifies that this host will be a <tt>
+  traffic</tt> client, and lists
+the servers with which the client will randomly establish connections.
+The first argument is the number of servers, and the remaining
+arguments specify the IP addresses of the <tt>
+  traffic</tt> servers.
+<P>
+
+<P>
+
+<P>
+<PRE>-otherBufSize=&lt;integer&gt;
+</PRE>
+<P>
+Sets the send buffer size, in kilobytes, for non-FTP transfers.  The
+default is 10, that is 10KB.
+<P>
+<PRE>-reset=&lt;integer&gt;
+</PRE>
+<P>
+Resets the information accumulated about <tt>
+  traffic</tt> transfers
+after the specified number of seconds.  Often, data about transfers is
+only of interest after the traffic has had a chance to stabilize,
+which usually takes a few (simulated) seconds.
+<P>
+<PRE>-rhosts=&lt;integer&gt;
+</PRE>
+<P>
+Provides an alternative to the <tt>
+  -hosts</tt> option when the user does
+not want to specify the IP addresses of the <tt>
+  traffic</tt> servers.
+Like <tt>
+  -hosts</tt>, this option specifies that the host is a client.
+At startup, the simulator randomly picks the specified number of hosts
+out of the pool of <tt>
+  traffic</tt> hosts, and the client will establish
+connections to only this subset of hosts.  Note that the selection
+occurs from all <tt>
+  traffic</tt> hosts, even if they are not servers.
+Therefore, it is recommended that all hosts are designated as servers
+if this option is used.
+<P>
+<PRE>-s
+</PRE>
+<P>
+Specifies that the host is a server.  This is the default.  A host can
+be both a client and a server.
+<P>
+<PRE>-s0
+</PRE>
+<P>
+Specifies that the host is not a server.
+<P>
+<PRE>-seed=&lt;integer&gt;
+</PRE>
+<P>
+Specifies a seed to be used by that host to begin the random number
+function that determines the distribution of <tt>
+  traffic</tt>
+connections.  Usually, this option is not used. Instead, a global seed
+is specified on the command line, and this seed is automatically
+modified by the host name to produce one that is unique for each
+simulated host.  See the <tt>
+  -seed</tt> command-line option.
+<P>
+
+<P>
+
+<P>
+<PRE>-showTraffic
+</PRE>
+<P>
+When the simulation ends, prints some summary information about the
+traffic for that simulation; this is the default if there are less
+than 10 traffic hosts. Otherwise, this option must be specified for
+each host from which the summary is desired.
+<P>
+
+<P>
+
+<P>
+<PRE>-trafficTime=&lt;integer&gt;[unit]
+</PRE>
+<P>
+Stops the <tt>
+  traffic</tt> test after it has been allowed to run for the
+specified number of time units.  The optional <tt>
+  unit</tt> can be <tt>
+<P>
+us</tt> (microseconds), <tt>
+  ms</tt> (milliseconds), or <tt>
+  s</tt> (seconds).
+The default unit is seconds.
+<P>
+<PRE>-trafficTrace=&lt;integer&gt;[:&lt;integer]
+</PRE>
+<P>
+Saves trace information generated by the <tt>
+  traffic</tt> protocols.
+The meanings of the integer arguments are the same as those of the
+<tt>
+  -ethdTrace</tt> option. (See Section <A HREF="node9.html#ethdsim">3.5.2</A>.)
+<P>
+<BR> <HR><A NAME=tex2html165 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html163 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html159 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html167 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html166 HREF="node10.html"> Another Example 
+  xsim.data </A>
+<B>Up:</B> <A NAME=tex2html164 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html160 HREF="node8.html"> The 
+  router Entry</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

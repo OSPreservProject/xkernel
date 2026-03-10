@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> evCancel</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" evCancel">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2080 HREF="node108.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2078 HREF="node104.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2072 HREF="node106.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2082 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2083 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2081 HREF="node108.html"> evIsCancelled</A>
+<B>Up:</B> <A NAME=tex2html2079 HREF="node104.html"> Event Operations</A>
+<B> Previous:</B> <A NAME=tex2html2073 HREF="node106.html"> evDetach</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00062300000000000000> evCancel</A></H3>
+<A NAME=evCancel>&#160;</A>
+<A NAME=982>&#160;</A>
+<P>
+Cancels <tt>
+  event</tt> and returns <tt>
+  EVENT_FINISHED</tt> if the event
+has already happened, <tt>
+  EVENT_RUNNING</tt> if the event is currently
+running, and <tt>
+  EVENT_CANCELLED</tt> if the event has not run and can
+be guaranteed to not run.  In the case where <tt>
+  evCancel</tt> returns
+<tt>
+  EVENT_RUNNING</tt>, the caller must be careful to not delete
+resources required by the event.
+<P>
+<P>
+<tt>
+  EvCancelReturn evCancel(Event event)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

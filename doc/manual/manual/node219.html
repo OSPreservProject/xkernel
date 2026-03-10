@@ -1,0 +1,299 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Irix</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Irix">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3525 HREF="node220.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3523 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3517 HREF="node218.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3527 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3528 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3526 HREF="node220.html"> Scout (Alpha standalone)</A>
+<B>Up:</B> <A NAME=tex2html3524 HREF="node217.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html3518 HREF="node218.html"> All Unix Platforms</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000182000000000000000> Irix</A></H2>
+<A NAME=irix>&#160;</A>
+<P>
+IRIXETHIRIXETH (Raw Ethernet Driver Protocol (irix platform))
+<A NAME=3445>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+IRIXETH is an user-space <i> x</i>-kernel
+  ethernet driver that sends and receives
+messages using IRIX raw sockets.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+IRIXETH places and receives packets directly on the wire using the SGI
+raw socket interface.  Using raw sockets is a priviledged operation,
+so the user must be root or the running xkernel must be owned by
+root and have the suid bit set.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+IRIXETH is in the ASYNC realm, supporting the ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+IRIXETH supports the ethernet driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> MAC_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMETH driver.  IRIXETH has no need of this and simply consumes the
+control operation.
+<DL ><DT> Input:
+<DD> <tt> XObj /* ARP protocol object */ </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> MAC_DUMP_STATS:</tt>
+<DD>
+If IRIXETH or PACKET_STATS have been defined when the module is
+compiled (the default), this causes the driver to print out relevant
+statistics such as packets sent and received, broadcasts sent, errors, etc.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+IRIXETH supports the ethernet driver interface described in the ETH appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+IRIXETH requires no lower protocol.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+IRIXETH recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> irixeth mmmm nnnn</tt>:
+This instantiation of irixeth should use IRIX raw socket send port
+mmmm and receive port nnnn.  There must be such a line for each 
+instantiation of IRIXETH in the <i> x</i>-kernel
+ .
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ Jim Doyle
+<P>
+
+<P>
+IRIXFDDIIRIXFDDI (Raw FDDI Driver Protocol (irix platform))
+<A NAME=3491>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+IRIXFDDI is an user-space <i> x</i>-kernel
+  fddi driver that sends and receives
+messages using IRIX raw sockets.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+IRIXFDDI places and receives packets directly on the wire using the SGI
+raw socket interface.  Using raw sockets is a priviledged operation,
+so the user must be root or the running xkernel must be owned by
+root and have the suid bit set.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+IRIXFDDI is in the ASYNC realm, supporting the fddi driver interface
+described in the FDDI appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+IRIXFDDI supports the fddi driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> MAC_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMFDDI driver.  IRIXFDDI has no need of this and simply consumes the
+control operation.
+<DL ><DT> Input:
+<DD> <tt> XObj /* ARP protocol object */ </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> MAC_DUMP_STATS:</tt>
+<DD>
+If IRIXFDDI_STATS or PACKET_STATS have been defined when the module is
+compiled (the default), this causes the driver to print out relevant
+statistics such as packets sent and received, broadcasts sent, errors, etc.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+IRIXFDDI supports the fddi driver interface described in the FDDI appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+IRIXFDDI requires no lower protocol.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+IRIXFDDI recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> irixfddi mmmm nnnn</tt>:
+This instantiation of irixfddi should use IRIX raw socket send port
+mmmm and receive port nnnn.  There must be such a line for each 
+instantiation of IRIXFDDI in the <i> x</i>-kernel
+ .
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ David Yates and Erich Nahum
+<P>
+
+<P>
+SIMFDDISIMFDDI (Simulated FDDI Driver Protocol (irix platform))
+<A NAME=3537>&#160;</A>
+<P>
+<H5><b> SPECIFICATION</H5></b><BR>
+<P>
+SIMFDDI simulates an <i> x</i>-kernel
+  fddi driver by sending and receiving
+messages using Unix UDP sockets.
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+Each instantiation of SIMFDDI is associated with a specific Unix UDP
+port and simulates an FDDI driver for a single interface.  SIMFDDI
+transmits outgoing messages by sending to other UDP ports and presents
+UDP messages received on its port as incoming FDDI packets.  Note
+that since messages sent from one IRIX <i> x</i>-kernel
+  to another are
+encapsulated within Unix UDP packets, it is only possible to communicate
+with another peer running the <i> x</i>-kernel
+  with this same driver.
+Communication with arbitrary peers is not possible with this driver.
+<P>
+The mapping between Unix UDP ports and SIMFDDI fddi addresses is
+very simple.  The six bytes of SIMFDDI fddi address are formed by
+the concatenation of the four byte IP host number for the Unix host on
+which the simulator is running and the two byte UDP port used
+by the SIMFDDI instantiation.  Note that this is the <em> real</em> IP host
+number, not the <em> simulated</em> IP host number.  See the CONFIGURATION
+section below.
+<P>
+Note that an <i> x</i>-kernel
+  may be configured with multiple instantiations of
+SIMFDDI, each with its own UDP port, to simulate a multihomed host.
+<P>
+SIMFDDI can awkwardly simulate fddi broadcast messages.  When an
+outgoing broadcast message is sent to SIMFDDI, SIMFDDI asks its
+corresponding  ARP protocol  for a dump of all hosts in its table.
+SIMFDDI then sends the message to each of these hosts in a
+point-to-point fashion.  Note that for a reasonable simulation of
+fddi broadcast, all
+<i> x</i>-kernel
+ s in communication should have the same ARP table (see the ARP
+appendix.)
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+SIMFDDI is in the ASYNC realm, supporting the fddi driver interface
+described in the FDDI appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+SIMFDDI supports the fddi driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt> MAC_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMFDDI driver.  This is used to simulate fddi broadcasts as
+described above.  If no ARP protocol registers with a SIMFDDI
+instantiation, broadcasts on that instantiation will not be
+possible. 
+<DL ><DT> Input:
+<DD> <tt> XObj /* ARP protocol object */ </tt>
+<DT> Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt> MAC_DUMP_STATS:</tt>
+<DD>
+If SIMFDDI_STATS or PACKET_STATS have been defined when the module is
+compiled (the default), this causes the driver to print out relevant
+statistics such as packets sent and received, broadcasts sent, errors, etc.
+<DL ><DT> Input:
+<DD> none
+<DT> Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+SIMFDDI supports the fddi driver interface
+described in the FDDI appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+SIMFDDI requires no lower protocol.  It can be configured in either the
+driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+SIMFDDI recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt> simfddi nnnn</tt>:
+This instantiation of simfddi should use UDP port nnnn.  There must be
+such a line for each instantiation of SIMFDDI in the <i> x</i>-kernel
+ .
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ David Yates and Erich Nahum
+<P>
+
+<BR> <HR><A NAME=tex2html3525 HREF="node220.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3523 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3517 HREF="node218.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3527 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3528 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3526 HREF="node220.html"> Scout (Alpha standalone)</A>
+<B>Up:</B> <A NAME=tex2html3524 HREF="node217.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html3518 HREF="node218.html"> All Unix Platforms</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

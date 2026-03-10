@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocol Specifications</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocol Specifications">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1427 HREF="node73.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1425 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1419 HREF="node71.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1429 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1430 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1428 HREF="node73.html"> ARP</A>
+<B>Up:</B> <A NAME=tex2html1426 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html1420 HREF="node71.html">References</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000170000000000000000> Protocol Specifications</A></H1>
+<A NAME=prot_specs>&#160;</A>
+<P>
+This appendix describes each of the protocols currently available in
+Version 3.3 of the x-kernel
+ .  (Additional protocols are available in
+Version 3.2.)  The description for each protocol provides the
+following information.
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+Name of the protocol.  This name, given in all lower-case letters, can
+be given as an argument to xGetProtlByName to get a capability
+for (pointer to) the protocol.  Note that there are multiple
+implementations of various protocols; i.e., a given name might map to
+multiple implementations.  The implementation bound to a name in a
+given kernel is set in graph.comp.
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+Reference to a document that gives the specification for the protocol.
+In cases where no formal specification exists, this section gives a
+high-level description of the protocol.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+A brief description of what the protocol does.  Outlines any unusual
+features and bugs, including any features of the protocol
+specification not implemented.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+Indicates whether the protocol is in the ASYNC realm (supporting push,
+demux and pop), the RPC realm (supporting call, calldemux and
+callpop), the CONTROL realm (existing only to allow control
+operations), or the ANCHOR realm (interfacing with the host system).
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+A discussion of the number of participants the protocol expects to see
+and what it expects to see on the participants' stacks.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+Non-standard control operations supported by the protocol.  For each
+control operation, the type of the input and output argument is given
+(i.e., the type used to interpret the buffer argument).  In the case
+of control operations that take multiple arguments, a set of types is
+given.  Non-primitive types are generally defined in the protocol's
+.h file.
+<P>
+<H5><b>EXTERNAL INTERFACE</H5></b><BR>
+<P>
+A description of interfaces not encapsulated within x-kernel
+  operations
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+A description of configuration options for the protocol, including
+descriptions of of what this protocol expects of the protocols below
+it.  If the protocol can only be configured above a certain protocol,
+the appropriate graph.comp line is given explicitly.
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Who to complain to if the protocol fails to work as advertised.
+
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html1431 HREF="node73.html#SECTION000171000000000000000"> ARP</A>
+<LI> <A NAME=tex2html1432 HREF="node74.html#SECTION000172000000000000000"> ASP</A>
+<LI> <A NAME=tex2html1433 HREF="node75.html#SECTION000173000000000000000"> BID</A>
+<LI> <A NAME=tex2html1434 HREF="node76.html#SECTION000174000000000000000"> BIDCTL</A>
+<LI> <A NAME=tex2html1435 HREF="node77.html#SECTION000175000000000000000"> BLAST</A>
+<LI> <A NAME=tex2html1436 HREF="node78.html#SECTION000176000000000000000"> CHAN</A>
+<LI> <A NAME=tex2html1437 HREF="node79.html#SECTION000177000000000000000"> ETH</A>
+<LI> <A NAME=tex2html1438 HREF="node80.html#SECTION000178000000000000000"> FDDI</A>
+<LI> <A NAME=tex2html1439 HREF="node81.html#SECTION000179000000000000000"> ICMP</A>
+<LI> <A NAME=tex2html1440 HREF="node82.html#SECTION0001710000000000000000"> IP</A>
+<LI> <A NAME=tex2html1441 HREF="node83.html#SECTION0001711000000000000000"> MSP</A>
+<LI> <A NAME=tex2html1442 HREF="node84.html#SECTION0001712000000000000000"> SELECT</A>
+<LI> <A NAME=tex2html1443 HREF="node85.html#SECTION0001713000000000000000"> SWP</A>
+<LI> <A NAME=tex2html1444 HREF="node86.html#SECTION0001714000000000000000"> TCP</A>
+<LI> <A NAME=tex2html1445 HREF="node87.html#SECTION0001715000000000000000"> TEST</A>
+<LI> <A NAME=tex2html1446 HREF="node88.html#SECTION0001716000000000000000"> UDP</A>
+<LI> <A NAME=tex2html1447 HREF="node89.html#SECTION0001717000000000000000"> VCHAN</A>
+<LI> <A NAME=tex2html1448 HREF="node90.html#SECTION0001718000000000000000"> VDELAY</A>
+<LI> <A NAME=tex2html1449 HREF="node91.html#SECTION0001719000000000000000"> VNET</A>
+<LI> <A NAME=tex2html1450 HREF="node92.html#SECTION0001720000000000000000"> VDROP</A>
+<LI> <A NAME=tex2html1451 HREF="node93.html#SECTION0001721000000000000000"> VSIZE</A>
+</UL>
+<BR> <HR><A NAME=tex2html1427 HREF="node73.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1425 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1419 HREF="node71.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1429 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1430 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1428 HREF="node73.html"> ARP</A>
+<B>Up:</B> <A NAME=tex2html1426 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html1420 HREF="node71.html">References</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

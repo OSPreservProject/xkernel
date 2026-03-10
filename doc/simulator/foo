@@ -1,0 +1,71 @@
+Invoking the "ptcp" tool:
+ptcp [arguments] <plot types> trace-filename
+----
+
+plot types:		win	Plot different windows (congestion, etc.)
+			rate	Plot the sending rate.
+			vegas	Plot Vegas information
+			rtt	Plot RTT.
+			drtt	Plot RTT differences.
+			seq	Plot sequence numbers.
+
+Args:	-t		Starts graphs at time 0 (when the simulator started).
+			The default is to start graphing at the time the 
+			connection is opened.
+	-pn		Create page information so postscript browsers, like
+			ghostview, can jump to any page.
+	-db=<file-name> To append file with data about the transfer. The
+			entries are in ascii. For further information refer
+			to the database documentation (to be written later).
+	-sid=<sid>	Used to specify the session (connection) id when
+			there were more than one connection.
+	-xtime=<time>	Time in ms covered by each graph. If the transfer
+			lasts longer than this time, more than one graph
+			will be created.
+	-xtics=<time>	Show tic marks in the time axis every <time> ms.
+	-xbeg=<time>	Beginning time, in ms, of first plot.
+	-xend=<time>	Ending time, in ms, of last plot. Xbeg and xend 
+			specify the time range to plot.
+	-journal	Create plots suitable for publication. The plots
+			show less features.
+	-noEvents	Don't show events such as packets with old acks,
+			packets with RST, SYN, FIN, timeout KEEP events,
+			etc.
+	-journal=<#>	Similar to -journal, except that it will create an
+			encapsulated postscript file of the right size to
+			hold <#> plots.
+	-header		Insert header information at the beginning of the
+			file. One can run ptcp multiple times and have
+			each run's plot appended to the same file (see the
+			-a flag). The first time ptcp is ran it should have
+			the -header flag, the last time it is ran it should
+			have the -tail flag).
+	-tail		Include necessary commands at the end of the
+			postscript file.
+	-allplot	This flags is equivalent to the -header and -tail
+			flags. 
+	-a		Append this plot to the default output file
+			(trace.ps) or to the file specified with the -o
+			argument.
+	-o <filename>	Use filename as the output file containing the
+			postscript commands to do the plots.
+	-scale		Scale the output by .8 in the y direction (don't
+			remember what for).
+	-n <comment>	Add the comment at the top of the 1st page.
+	-big		Create big plots suitable for slides. The time
+			axis in each plot will only show 1/2 the time
+			specified with -xtime.
+	-maxRate=<rate>	Set the y axis to maxRate when plotting the 
+			sending rate.
+	-rateTic=<#>	Plot tic marks at multiples of <#> when plotting 
+			sending rate.
+	-arn=<#>	How many entries to use when doing running average
+			of sending rate.
+	-rh <filename>	Saves a histogram of the RTT in the file. To be
+			documented later.
+	-maxWin=<#>	Similar to -maxRate, but refers to window plot.
+	-winTic=<#>	Similar to -rateTic, but refers to window plot.
+	-auto1		To be documented.
+	-auto2		To be documented.
+
+Note: If using only 1 sid, then alyways use -sid=232

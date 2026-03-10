@@ -1,0 +1,455 @@
+#
+# $RCSfile: Makefile.local,v $
+#
+# x-kernel v3.3
+#
+# Copyright (c) 1996,1993,1991,1990  Arizona Board of Regents
+#
+# $Log: Makefile.local,v $
+# Revision 1.8  1997/04/29 22:48:44  rrp
+# deleted OSF/1 special include file search path.
+#
+# Revision 1.7  1996/06/06 22:26:41  slm
+# Deleted export of HOWTOCOMPILE for the second time.
+#
+# Revision 1.6  1996/06/03  18:36:31  slm
+# Updated version & copyright.
+#
+# Revision 1.5  1996/05/31  22:43:29  rrp
+# modified linux include paths so as to pick up the pthread headers.
+#
+# Revision 1.4  1996/01/26  22:44:57  slm
+# Asthetic changes.
+#
+# Revision 1.3  1995/10/26  19:14:48  slm
+# Fix for mkdir on linux.
+#
+# Revision 1.2  1995/10/13  22:22:24  slm
+# Create .o files in OBJS directories, Makedep files in
+# DEPS directories, and ComposeFiles in COMS directories.
+#
+# Revision 1.1  1995/07/28  21:38:46  slm
+# Initial revision
+#
+# Revision 1.35.1.2.1.6  1995/05/20  16:36:43  bradym
+# Added INCLUDE path for osf1
+#
+# Revision 1.35.1.2.1.4  1995/03/20  22:39:35  davidm
+# - all mkdir's now done with "umask 2"
+# - added support for CFILTER and SFILTER in DEFAULTRULE_c and DEFAULTRULE_s
+# - BUILD_ASFLAGS now exported
+# - localdotodirs now an empty rule
+#
+# Revision 1.35.1.2.1.3  1994/12/02  17:44:14  hkaram
+# Added export flags for stand alone.
+#
+# Revision 1.35.1.2.1.2  1994/11/22  20:47:54  hkaram
+#  Changed XINCLUDES, ADDED XK_TYPE_INCLUDES, ASFLAGS.
+#  Added different commands for DEFAULTRULE_c and DEFAULTRULE_s
+#
+# Revision 1.35.1.2.1.1  1994/10/20  19:13:21  hkaram
+# New branch
+#
+# Revision 1.35.1.2  1994/10/14  22:04:49  menze
+# Added localinstall target for utilities
+# Export DEST_BIN_DIR and ABSOLUTE_XRT
+# Generate dependencies for generated source files
+#
+# Revision 1.35.1.1  1994/10/10  19:31:10  menze
+# Added rules for .usc and .usit files
+#
+# Revision 1.35  1994/10/10  18:15:53  menze
+#   [ 1994/07/18          menze ]
+#   SIMPLE_PGMS can have libraries
+#
+#   [ 1994/05/31          menze ]
+#   Added support for general source-filename extensions
+#
+# Revision 1.34  1994/05/31  19:50:25  menze
+#   [ 1994/04/13          menze ]
+#   Target for standalone programs (PGM) changed to give better
+#   error message.
+#
+# Revision 1.33  1994/02/05  00:09:25  menze
+#   [ 1994/01/28          menze ]
+#   XINCLUDES is recursively expanded
+#
+# Revision 1.32  1994/01/27  22:01:52  menze
+#   [ 1994/01/04          menze ]
+#   Added support for independently compiled programs
+#
+#   Added platform-machine-specific include flag
+#
+#   We export the XK_UTILS make variable
+#
+#   [ 1993/12/16          menze ]
+#   localSRCLIST and localHDRLIST targets use new Makedep naming scheme.
+#
+#   [ 1993/12/15          menze ]
+#   SUBPLATFORM include directory is only used when SUBPLATFORM is
+#   defined.
+#
+# Revision 1.31  1993/12/02  01:48:55  menze
+# Modified the 'localdepend' target to work properly when a build area
+# has two files of the same name in different directories.
+#
+# ------------------------------------------------------------
+# targets for directories where objects are actually compiled (as opposed
+# to higher "organizational" directories like xkernel/protocols)
+
+# If $(HOW) is not defined, don't include anything.
+
+ifeq ($(HOW),)
+
+This paragraph is not valid make syntax and should cause the make to abort
+if the variable $(HOW) is not defined.  There must be a more elegant way of
+doing this.
+
+else
+
+%.o : %.c
+
+% :: SCCS/s.%
+
+% :: s.%
+
+% :: RCS/%,v
+
+% :: %,v
+
+.PRECIOUS: %_ts
+
+.SUFFIXES:
+
+XINCLUDES :=                                 \
+	-I.                                  \
+	-I$(XRT)/$(XK_TYPE_DIR)/include      \
+	-I$(XRT)/include                     \
+	-I$(XRT)/$(XK_TYPE_DIR)/include/prot \
+	-I$(XRT)/include/prot                \
+	-I$(XRT)/etc                         \
+
+# SUBPLATFORM can be used to indicate a specific subflavor of system in which
+# one is building the x-kernel (e.g., Utah's port of Mach3 vs. CMU Mach3 vs.
+# whatever).  Subflavor-specific include files can thus be supported.
+
+ifneq ($(SUBPLATFORM),)
+XINCLUDES := $(XINCLUDES) -I$(XRT)/platforms/$(XPLATFORM)/include/$(SUBPLATFORM)
+endif
+
+ifeq ($(XPLATFORM), scout)
+XINCLUDES := $(XINCLUDES)                                                      \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/sys/include/$(MACHINE)  \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/sys/include/$(XPLATFORM)\
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/sys/include/stdlib
+endif
+
+# Because Linux already has a POSIX threads library and other packages
+# always look for the system header files before xkernel library
+# headers.
+
+ifeq ($(XPLATFORM),linux)
+XINCLUDES := $(XINCLUDES) \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/include/$(MACHINE) \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/include 	          \
+	-I$(XRT)/$(XK_TYPE_DIR)/pi/include			          \
+	-I$(XRT)/pi/include	                                          \
+        -I/usr/include                                  \
+	-I$(XRT)/lib/include
+else
+XINCLUDES := $(XINCLUDES) \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/include/$(MACHINE) \
+	-I$(XRT)/$(XK_TYPE_DIR)/platforms/$(XPLATFORM)/include 	          \
+	-I$(XRT)/$(XK_TYPE_DIR)/pi/include			          \
+	-I$(XRT)/pi/include	                                          \
+	-I$(XRT)/lib/include
+endif
+
+# Keep this recursively expanded ... we want to be able to override
+# XINCLUDES in some directories.
+
+INCLUDES = $(TMP_INCLUDES) $(XINCLUDES) $(SYS_INCLUDES) $(XK_TYPE_INCLUDES)
+
+ifneq ($(REMOVE_WARNINGS),)
+WARNINGS := $(filter-out $(REMOVE_WARNINGS), $(WARNINGS))
+endif
+
+CPPFLAGS = $(BUILD_CPPFLAGS) $(TMP_CPPFLAGS) $(INCLUDES)
+CFLAGS = $(BUILD_CFLAGS) $(CPPFLAGS) $(TMP_CFLAGS) $(WARNINGS) $(CC_SPECIFIC_FLAGS)
+ASFLAGS = $(BUILD_ASFLAGS) $(CPPFLAGS) $(TMP_ASFLAGS)
+
+# Default rule
+# make object directory if it doesn't exist
+
+# Default Rule for .c files
+
+ifeq ($(CFILTER),)
+    DEFAULTRULE_c =                                       \
+	@objdir=$(shell echo $(dir $@) | sed 's+/$$++') ; \
+	OBJSdir=$(shell echo $(dir $(shell echo $(dir $@) | sed 's+/$$++')) | sed 's+/$$++') ;                                            \
+	if [ ! -d $$objdir ] ; then                       \
+	    if [ ! -d $$OBJSdir ] ; then                  \
+	        umask 2 ; mkdir $$OBJSdir ;               \
+	    fi ;                                          \
+	    umask 2 ; mkdir $$objdir ;                    \
+	fi ;                                              \
+	echo $(CC) -c $(CFLAGS) -o $@ $< ;                \
+	$(CC) -c $(CFLAGS) -o $@ $<
+else
+    DEFAULTRULE_c =                                             \
+	@objdir=$(shell echo $(dir $@) | sed 's+/$$++') ;       \
+	OBJSdir=$(shell echo $(dir $(shell echo $(dir $@) | sed 's+/$$++')) | sed 's+/$$++') ;                                                  \
+	if [ ! -d $$objdir ] ; then                             \
+	    if [ ! -d $$OBJSdir ] ; then                        \
+	        umask 2 ; mkdir $$OBJSdir ;                     \
+	    fi ;                                                \
+	    umask 2 ; mkdir $$objdir ;                          \
+	fi ;                                                    \
+	target=$(notdir $(basename $@)) ;                       \
+	cflags="$(CFLAGS)" ;                                    \
+	case $$target in                                        \
+	    $(patsubst %, % |, $(FILTER_FILES)).nothing.)       \
+	        cflags="`echo \" $(CFLAGS) \" | $(CFILTER)`" ;; \
+	esac ;                                                  \
+	cmd="$(CC) -c $$cflags -o $@ $<" ;                      \
+	echo $$cmd ;                                            \
+	eval $$cmd
+endif
+
+# Default Rule for .s files
+ifeq ($(ASFILTER),)
+    DEFAULTRULE_s =                                       \
+	@objdir=$(shell echo $(dir $@) | sed 's+/$$++') ; \
+	OBJSdir=$(shell echo $(dir $(shell echo $(dir $@) | sed 's+/$$++')) | sed 's+/$$++') ;                                            \
+	if [ ! -d $$objdir ] ; then                       \
+	    if [ ! -d $$OBJSdir ] ; then                  \
+	        umask 2 ; mkdir $$OBJSdir ;               \
+	    fi ;                                          \
+	    umask 2 ; mkdir $$objdir ;                    \
+	fi ;                                              \
+	echo $(AS) $(ASFLAGS) -o $@ $< ;                  \
+	$(AS) $(ASFLAGS) -o $@ $<
+else
+    DEFAULTRULE_s =                                                \
+	@objdir=$(shell echo $(dir $@) | sed 's+/$$++') ;          \
+	OBJSdir=$(shell echo $(dir $(shell echo $(dir $@) | sed 's+/$$++')) | sed 's+/$$++') ;                                                     \
+	if [ ! -d $$objdir ] ; then                                \
+	    if [ ! -d $$OBJSdir ] ; then                           \
+	        umask 2 ; mkdir $$OBJSdir ;                        \
+	    fi ;                                                   \
+	    umask 2 ; mkdir $$objdir ;                             \
+	fi ;                                                       \
+	target=$(notdir $(basename $@)) ;                          \
+	asflags="$(ASFLAGS)" ;                                     \
+	case $$target in                                           \
+	    $(patsubst %, % |, $(FILTER_FILES)).nothing.)          \
+	        asflags="`echo \" $(ASFLAGS) \" | $(ASFILTER)`" ;; \
+	esac ;                                                     \
+	cmd="$(AS) $$asflags -o $@ $<" ;                           \
+	echo $$cmd ;                                               \
+	eval $$cmd
+endif
+
+OBJS/$(HOW)/%.o: %.c
+	$(DEFAULTRULE_c)
+
+OBJS/$(HOW)/%.o: %.s
+	$(DEFAULTRULE_s)
+
+OBJS/$(HOW)/%.usc: %.usit
+	$(USIT) $(USIT_FLAGS) -o $@ $<
+
+OBJS/$(HOW)/%.c OBJS/$(HOW)/%.h: OBJS/$(HOW)/%.usc
+	$(USC) -i $(basename $<).h -o $@ $<
+
+OBJS/$(HOW)/%.o: OBJS/$(HOW)/%.c
+	$(CC) -c $(CFLAGS) -o $@ $<
+
+.PRECIOUS: OBJS/$(HOW)/%.usc OBJS/$(HOW)/%.c
+
+ifeq ($(PGM),)
+
+# Default rule
+# make object directory if it doesn't exist
+
+DEFAULTRULE_SIMPLE_PGM =                                     \
+	@objdir=$(shell echo $(dir $@) | sed 's+/$$++') ;    \
+	OBJSdir=$(shell echo $(dir $(shell echo $(dir $@) | sed 's+/$$++')) | sed 's+/$$++') ;                                               \
+	if [ ! -d $$objdir ] ; then                          \
+	    if [ ! -d $$OBJSdir ] ; then                     \
+	        umask 2 ; mkdir $$OBJSdir ;                  \
+	    fi ;                                             \
+	    umask 2 ; mkdir $$objdir ;                       \
+	fi ;                                                 \
+	echo $(CC) $(CFLAGS) -o $@ $< $($(notdir $@)_LIBS) ; \
+	$(CC) $(CFLAGS) -o $@ $< $($(notdir $@)_LIBS)
+
+OBJS/$(HOW)/%: %.c
+	$(DEFAULTRULE_SIMPLE_PGM)
+
+else
+
+OBJS/$(HOW)/$(PGM): $(OBJ) $(EXT_OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+endif
+
+# Exporting programs to the appropriate binary area
+
+PGM_INSTALL_TARGETS = $(addprefix $(DEST_BIN_DIR)/, $(SIMPLE_PGMS) $(PGM) $(PGMS))
+
+ifneq ($(PGM_INSTALL_TARGETS),)
+
+localinstall:
+	@if [ ! -d $(DEST_BIN_DIR) ] ; then   \
+	    umask 2 ; mkdir $(DEST_BIN_DIR) ; \
+	fi
+	@$(MAKE) $(PGM_INSTALL_TARGETS)
+
+$(PGM_INSTALL_TARGETS): $(DEST_BIN_DIR)/% : OBJS/$(HOW)/%
+	cmp OBJS/$(HOW)/$* $@ > /dev/null 2>&1 || echo installing $* ; cp OBJS/$(HOW)/$* $@
+
+endif
+
+.PRECIOUS: OBJS/$(HOW)/%.o
+
+$(LIB)(%.o): OBJS/$(HOW)/%.o
+	echo $< >> $(OBJECTFILE)
+
+# Get GNUmake to export certain variables.
+
+export XPLATFORM MACHINE XK_TYPE XK_TYPE_DIR XK_BIN_TYPE HOWTOCOMPILE HOW
+export XK_BYPASS_RCS WARNINGS CC_SPECIFIC_FLAGS MAKEFILE MAKE_INCLUDE
+export BUILD_CPPFLAGS BUILD_CFLAGS BUILD_ASFLAGS SYS_INCLUDES
+export AR CC MAKE MIG RANLIB REALCC SED USC USIT USIT_FLAGS
+export XK_NO_LIBRARIES XK_UTILS XK_VIEW DEST_BIN_DIR ABSOLUTE_XRT
+export BOOTLDFLAGS TEXTBASE MKBOOT
+ifndef XK_BYPASS_RCS
+export RCS_VERSION RCS_CO_FLAGS RCS_CI_FLAGS RCS_DIFF_FLAGS
+endif
+
+localclean:
+	rm -f OBJS/$(HOW)/* core
+
+# Note -- we only generate dependencies for .c files.  Other actions
+# can be added here for other extensions.
+
+localdepend: $(SRC) $(GENSRC)
+	@if [ ! -d DEPS ] ; then   \
+	    umask 2 ; mkdir DEPS ; \
+	fi
+ifeq ($(filter %.c, $(SRC) $(GENSRC)),)
+	@umask 2 ; touch DEPS/Makedep.$(HOW)
+else
+	@rm -f DEPS/Makedep.$(HOW)
+ifneq ($(filter %.c, $(SRC)),)
+	@-for name in $(filter %.c, $(SRC)) ; do                   \
+	    xxx=`basename $$name .c` ;                             \
+	    yyy=`dirname $$name` ;                                 \
+	    $(CC) -M $(CFLAGS) $$name |                            \
+	        sed "s+^$$xxx.o *:+$$yyy/OBJS/\$$(HOW)/$$xxx.o :+" \
+	            >> DEPS/Makedep.$(HOW) ;                       \
+	done
+endif
+ifneq ($(filter %.c, $(GENSRC)),)
+	@-for name in $(filter %.c, $(GENSRC)) ; do  \
+	    xxx=`basename $$name .c` ;               \
+	    yyy=`dirname $$name` ;                   \
+	    $(CC) -M $(CFLAGS) $$name |              \
+	        sed "s+^$$xxx.o *:+$$yyy/$$xxx.o :+" \
+	            >> DEPS/Makedep.$(HOW) ;         \
+	done
+endif
+endif
+
+DEPS/Makedep.$(XPLATFORM):
+	@if [ ! -d DEPS ] ; then   \
+	    umask 2 ; mkdir DEPS ; \
+	fi
+	@umask 2 ; touch $@
+
+DEPS/Makedep.$(HOW):
+	@if [ ! -d DEPS ] ; then   \
+	    umask 2 ; mkdir DEPS ; \
+	fi
+	@umask 2 ; touch $@
+
+localobjFiles:
+	@rm -f $(OBJECTFILE)
+ifeq ($(FILES),)
+	@true
+else
+	@for name in $(basename $(FILES)) ; do                \
+	    echo 'OBJS/$$(HOW)/'$$name'.o' >> $(OBJECTFILE) ; \
+	done
+	@true
+endif
+
+localobjFilesAndLibs: localobjFiles
+ifeq ($(LIBS),)
+	@true
+else
+	@for name in $(LIBS) ; do                  \
+	    echo $$name/LIBRARY >> $(OBJECTFILE) ; \
+	done
+	@true
+endif
+
+localSRCLIST:
+	@if [ -r DEPS/Makedep.$(HOW) ] ; then                            \
+	    awk ' {                                                      \
+	        for (i=1; i<=NF; i++) {                                  \
+	            suf=substr($$i, length($$i) - 1) ;                   \
+	            if ((suf == ".c") || (suf == ".S") || (suf == ".s")) \
+	                print $$i                                        \
+	        }                                                        \
+	    } '                                                          \
+	    DEPS/Makedep.*$(XPLATFORM)-$(MACHINE) > $(OBJECTFILE) ;      \
+	else                                                             \
+	    true ;                                                       \
+	fi
+
+localHDRLIST:
+	@if [ -r DEPS/Makedep.$(HOW) ] ; then                       \
+	    awk ' {                                                 \
+	        for (i=1; i<=NF; i++) {                             \
+	            if (substr($$i, length($$i) - 1) == ".h")       \
+	                print $$i                                   \
+	        }                                                   \
+	    } '                                                     \
+	    DEPS/Makedep.*$(XPLATFORM)-$(MACHINE) > $(OBJECTFILE) ; \
+	else                                                        \
+	    true ;                                                  \
+	fi
+
+localdotodirs:	# no longer needed, but keep target around for now...
+
+ifndef XK_BYPASS_RCS
+
+% : RCS_ts/%_ts
+ifeq ($(MAKE_DEBUG),)
+	@echo -n
+else
+	@echo RCS_ts dummy rule for stem $*
+endif
+
+# target pattern: DIR/RCS_diff/file
+
+%_ts :: ../RCS/%,v
+	@stem=$(subst RCS_ts/, , $*) ;                              \
+	echo RCS rule for stem $$stem ;                             \
+	if rcsdiff $(RCS_DIFF_FLAGS) $$stem > /dev/null 2>&1 ; then \
+	    true ;                                                  \
+	else                                                        \
+	    if [ ! -s $$stem ] || fperm $$stem 222 ; then           \
+	        co $(RCS_CO_FLAGS) $$stem ;                         \
+	    else                                                    \
+	        true ;                                              \
+	    fi ;                                                    \
+	fi
+	@umask 2 ; touch $@
+	@true
+
+endif	# ! XK_BYPASS_RCS
+
+endif

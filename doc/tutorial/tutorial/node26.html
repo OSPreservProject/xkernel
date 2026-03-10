@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Close</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Close">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html387 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html385 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html381 HREF="node25.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html389 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html388 HREF="node27.html"> Reference Counting Sessions</A>
+<B>Up:</B> <A NAME=tex2html386 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html382 HREF="node25.html"> Control Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00087000000000000000> Close</A></H2>
+<P>
+Finally,  aspClose is called indirectly through  xClose
+when a high-level protocol wants to close a session it had opened
+earlier.  This routine removes the entry in the active map
+corresponding to this session, closes the lower level session, and
+destroys the session object. As you can see, the session object
+includes a field in which the binding in the active map for this
+session was recorded ( binding). Also, the routine 
+xMyProtl returns the protocol object that corresponds to this
+session (e.g., the protocol object that represents ASP).
+<P>
+<PRE>static XkReturn
+aspClose(Sessn s)
+{
+    ProtlState *pstate = (ProtlState *)xMyProtl(s)-&gt;state;
+
+    /* remove this session from the active map */
+    mapRemoveBinding(pstate-&gt;activemap, s-&gt;binding);
+
+    /* close the lower level session on which it depends */
+    xClose(xGetSessnDown(s, 0));
+
+    /* de-allocate the session object itself */
+    xDestroySessn(s);
+
+    return XK_SUCCESS;
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

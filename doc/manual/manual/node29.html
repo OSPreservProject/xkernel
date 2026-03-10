@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Type Definitions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Type Definitions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html896 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html894 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html888 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html898 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html899 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html897 HREF="node30.html"> Map Operations</A>
+<B>Up:</B> <A NAME=tex2html895 HREF="node28.html"> Map Library</A>
+<B> Previous:</B> <A NAME=tex2html889 HREF="node28.html"> Map Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00071000000000000000> Type Definitions</A></H2>
+<A NAME=map_type_defs>&#160;</A>
+<P>
+The map library defines two data structures: MapElement and
+Map.  A Binding is a pointer to a MapElement.  A
+map element is a table of bindings, where each binding is given by the
+pair &lt;external key, internal id&gt;.  An external key is a variable
+length byte string, which typically is constructed from various fields
+in a message header.  An internal id is a fixed-sized identifier
+(e.g., a 32 or 64-bit memory address) which is a pointer to a protocol
+or session object.
+<P>
+<P>
+<A NAME=1000></A>
+<PRE><TT> 
+		typedef struct mapelement {
+<P>
+				struct mapelement 		*next;
+<P>
+				void              		*externalkey;
+<P>
+				void              		*internalid;
+<P>
+		} MapElement, *Binding;
+<P>
+		typedef struct {
+<P>
+				int               		nEntries;
+<P>
+				int               		keySize;
+<P>
+				MapElement        		*cache;
+<P>
+				MapElement        		*freelist;
+<P>
+				MapElement        		**table;
+<P>
+				XkReturn          		(*resolve)();
+<P>
+				Binding           		(*bind)();
+<P>
+				XkReturn          		(*unbind)();
+<P>
+				XkReturn          		(*remove)();
+<P>
+		} *Map;
+<P>
+</TT></PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

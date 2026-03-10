@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Type Definitions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Type Definitions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html724 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html722 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html716 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html726 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html727 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html725 HREF="node16.html"> Constructor/Destructor Operations</A>
+<B>Up:</B> <A NAME=tex2html723 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html717 HREF="node14.html"> Message Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00041000000000000000> Type Definitions</A></H2>
+<A NAME=msg_type_defs>&#160;</A>
+<P>
+Messages, which are the x-kernel
+ 's abstract data type for network
+packets, are defined by the Msg structure. Loosely speaking,
+this structure consists of a tree of buffers that collectively hold
+the bytes contained in the message. The leftmost buffer in this tree
+is called the <i>header stack</i> because it holds the headers that are
+pushed onto the front of a packet.  This data structure is fairly
+complex, however, and so we do not describe it in this document. The
+interested reader is referred to a companion report
+[<A HREF="node71.html#Message">4</A>]. In addition, there is a MsgWalk structure
+that is used by msgWalkNext to traverse the buffers that make
+up a message (see Section <A HREF="node17.html#msgWalkNext">3.3.12</A>). This structure is also
+defined in [<A HREF="node71.html#Message">4</A>]. The fields of neither structure should not
+be directly accessed by the protocol developer.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

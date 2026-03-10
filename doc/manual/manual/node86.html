@@ -1,0 +1,244 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> TCP</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" TCP">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1616 HREF="node87.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1614 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1608 HREF="node85.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1618 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1619 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1617 HREF="node87.html"> TEST</A>
+<B>Up:</B> <A NAME=tex2html1615 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1609 HREF="node85.html"> SWP</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001714000000000000000> TCP</A></H2>
+<P>
+<A NAME=2575></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+TCP (Transmission Control Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+<i>Transmission Control Protocol</i>. Request for Comments
+793, USC Information Sciences Institute, Marina Del Rey, Calif., Sept. 1981
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+TCP is a reliable stream transport protocol. It maintains
+a connection between the server and the client, and provides reliable
+stream delivery to the process. This implementation is an encapsulation
+of the Unix 4.3 BSD implementation.
+<P>
+This implementation of TCP supports input and output buffering.
+Output buffers are contained within TCP.  If the amount of data sent
+and unacknowledged by the peer reaches the output buffer size, TCP
+will block subsequent <em>xPush</em>'s (or will return
+XMSG_ERR_WOULDBLOCK in the case of non-blocking I/O.)
+<P>
+TCP provides support for users to work with finite input buffers.  TCP
+will limit the amount of input data sent to its upper protocol via
+<em>xDemux</em> to the size of the input buffer.  When data have been
+consumed from the user's input buffer, free buffer space must be
+signalled to TCP via a TCP_SETRCVBUFSPACE call (see below.)  If a
+user does not wish to use input buffering, a control message
+signalling an empty buffer should be sent in response to each <em>
+xDemux.</em>
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+TCP is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+TCP removes a pointer to a long (the TCP port number) from the
+participant stack.  TCP ports must be less than 0x10000.  
+If the local participant is missing, or if the
+local protocol number is ANY_PROT, TCP will select an unused local
+port.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>TCP_PUSH:</tt>
+<DD>
+Force a TCP message to be sent.  (session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_GETSTATEINFO:</tt>
+<DD>
+Returns state of the connection.  (session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> <tt>int</tt>
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_DUMPSTATEINFO:</tt>
+<DD>
+Prints out statistics gathered by TCP.  (protocol only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_GETFREEPORTNUM:</tt>
+<DD>
+Returns an unused TCP port number.  This port number will not be given
+out to subsequent TCP_GETFREEPORTNUM calls until it is released with
+TCP_RELEASEPORTNUM.  This allows an opener to separate reservation of
+free ports from the actual open operation, if desired.
+(protocol only) 
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> long
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_RELEASEPORTNUM:</tt>
+<DD>
+Releases a TCP portnumber previously acquired with TCP_GETFREEPORTNUM.
+(protocol only)
+<DL ><DT>Input:
+<DD> long
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_SETRCVBUFSPACE:</tt>
+<DD>
+Tells TCP how many bytes in the receive queue are free.
+(session only)
+<DL ><DT>Input:
+<DD> u_short
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_SETRCVBUFSIZE:</tt>
+<DD>
+Tells TCP the size of the TCP user's receive queue.
+(session only)
+<DL ><DT>Input:
+<DD> u_short
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_GETSNDBUFSPACE:</tt>
+<DD>
+Asks TCP for the number of free bytes its send queue.
+(session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> u_short
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_SETSNDBUFSIZE:</tt>
+<DD>
+Tells TCP to change its send queue to the indicated size
+(session only)
+<DL ><DT>Input:
+<DD> u_short
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_SETOOBINLINE:</tt>
+<DD>
+Tells TCP whether users wants urgent data to be delivered inline
+(non-zero == yes.)  (session only)
+<P>
+<DL ><DT>Input:
+<DD> int
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_GETOOBDATA:</tt>
+<DD>
+reads the urgent data (exactly one byte), returning 1 on a successful
+read or returning 0
+if data was either read already or was not received yet
+(the OOB notification may precede the actual reception
+of the OOB data)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> char
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_OOBPUSH:</tt>
+<DD>
+send a msg in urgent mode
+<DL ><DT>Input:
+<DD> Msg *
+<DT>Output:
+<DD> char
+<P>
+ </DL>
+<P>
+<DT><tt>TCP_OOBMODE:</tt>
+<DD>
+TCP uses this to tell the user of TCP that it has
+urgent data present, i.e., TCP does an xControl() call on
+its parent --- THIS IS AN UPCALL!
+The first void pointer (args[0]) is of type XObj and is
+a pointer to the TCP session that invoked this operation.
+The second pointer (args[1]) is of type u_int and is the
+value of the urgent data mark. 
+The oobmark indicates that the &quot;oobmark-th&quot; byte in the
+receive queue is the oobdata (or will be the oobdata.)
+<P>
+Note: all protocols using TCP without having OOB data delivered
+in-band must be prepared to accept this upcall.
+<P>
+<DL ><DT>Input:
+<DD> void *args[2]
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+<tt>name=tcp protocols=ip;</tt>
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Norm Hutchinson, Herman Rao, and David Mosberger-Tang
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1616 HREF="node87.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1614 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1608 HREF="node85.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1618 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1619 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1617 HREF="node87.html"> TEST</A>
+<B>Up:</B> <A NAME=tex2html1615 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1609 HREF="node85.html"> SWP</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

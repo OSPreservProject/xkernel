@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> External Threads</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" External Threads">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2482 HREF="node139.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2480 HREF="node135.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2474 HREF="node137.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2484 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2485 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2483 HREF="node139.html"> Thread Turnaround</A>
+<B>Up:</B> <A NAME=tex2html2481 HREF="node135.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2475 HREF="node137.html"> Blocking</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00084300000000000000> External Threads</A></H3>
+<A NAME=ext_threads>&#160;</A>
+<A NAME=extthreads>&#160;</A>
+<P>
+Where the <i> x</i>-kernel
+  is embedded in another operating system, there may be
+asynchronous threads representing device drivers or user requests that
+want to enter the <i> x</i>-kernel
+ .  These threads must, in general, acquire the
+<i> x</i>-kernel
+  master lock (i.e., enter the <i> x</i>-kernel
+  monitor) with <tt>
+<P>
+xk_master_lock</tt> before performing any <i> x</i>-kernel
+  operations, including
+other thread synchronization operations.  (This isn't necessary for
+normal <i> x</i>-kernel
+  threads because threads started by <tt>
+  evSchedule</tt>
+acquire the master lock automatically when they start running.)
+Unless a call is explicitly documented otherwise, threads may not make
+<i> x</i>-kernel
+  system or library calls without holding the master lock.
+<P>
+A thread acquires and releases the master <i> x</i>-kernel
+  lock with the
+following operations.
+<P>
+<P>
+<tt>
+  void xk_master_lock(void)</tt>
+<P>
+<P>
+<tt>
+  void xk_master_unlock(void)</tt>
+<P>
+<P>
+Note that normal protocols should not use these operations.  The only
+place that they are meaningful is in anchor protocols, such as device
+drivers, and application-level interfaces, that have to transition
+between the <i> x</i>-kernel
+  and the host OS.  Also note that this interface is
+not part of the official <i> x</i>-kernel
+  interface; it is internal to the
+current implementation of the <i> x</i>-kernel
+ .
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> VDROP</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" VDROP">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1688 HREF="node93.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1686 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1680 HREF="node91.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1690 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1691 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1689 HREF="node93.html"> VSIZE</A>
+<B>Up:</B> <A NAME=tex2html1687 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1681 HREF="node91.html"> VNET</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001720000000000000000> VDROP</A></H2>
+<P>
+<A NAME=2932></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+VDROP (Virtual Drop Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+Throws away occasional incoming packets.  Used to exercise the
+recovery mechanisms of other protocols.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+VDROP sessions throw away incoming packets at regular intervals.  By
+default, this interval is set in a somewhat random fashion at session
+creation time, though it can be set explicitly on a per-protocol basis
+via a ROM option (see CONFIGURATION below) or on a per-session basis
+via a control operation.
+<P>
+VDROP has no effect on outgoing packets.
+<P>
+VDROP should probably
+allow sessions to have more interesting distributions of drop
+intervals than ``once every N packets.''
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+VDROP is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+VDROP passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>VDROP_SETINTERVAL:</tt>
+<DD>
+Sets the drop interval for this session.  An interval of 1 drops every
+packet, an interval of 2 drops every other packet, etc.  An interval
+of zero indicates that VDROP is disabled for that session.  (session only)
+<DL ><DT>Input:
+<DD> <tt>int interval</tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>VDROP_GETINTERVAL:</tt>
+<DD>
+Returns the current drop interval for this session.
+(session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> <tt>int interval</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+VDROP recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt>vdrop/xxx interval N</tt>: Instantiation <em>xxx</em> of VDROP
+will use N as the drop interval for all of its sessions.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

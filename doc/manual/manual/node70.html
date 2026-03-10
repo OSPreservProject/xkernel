@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Releasing a Protocol</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Releasing a Protocol">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1403 HREF="node71.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1401 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1395 HREF="node69.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1405 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1406 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1404 HREF="node71.html">References</A>
+<B>Up:</B> <A NAME=tex2html1402 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html1396 HREF="node69.html"> Troubleshooting</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000150000000000000000> Releasing a Protocol</A></H1>
+<A NAME=releasing>&#160;</A>
+<P>
+Once you have debugged and tuned a new protocol, you can make it
+available for others to use by creating a new directory in 
+/usr/xkernel/protocols, copying your source files into that
+directory, creating a makefile in that directory, and modifying the
+makefile in /usr/xkernel/protocols.  If your protocol is a
+device driver, instead put the source files in 
+/usr/xkernel/user_level/platforms/PLATFORM/drivers, where 
+PLATFORM is one of sunos, solaris, osf1, 
+irix, or linux. You should put any public .h
+files in /usr/xkernel/inclue/prot. Finally, you need to update
+the prottbl files in /usr/xkernel/etc to include
+protocol numbers for your new protocol, and 
+/usr/xkernel/include/upi.h to include a base control op number
+for your protocol.
+<P>
+If you want to make your new protocol available to other sites, then
+make a tar file of your protocol available and drop a note to 
+xkernel-help@cs.arizona.edu.  We will include your protocol in the
+next release.  You should also create a ``man page'' for you protocol
+similar to those found in the Appendix.  The source files for these
+man pages are in /usr/xkernel/doc/manual/protocols.
+<P>
+
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

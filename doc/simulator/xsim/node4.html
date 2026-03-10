@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> File 
+  xsim.data Specification</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" File 
+  xsim.data Specification">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html107 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html105 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html99 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html109 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html108 HREF="node5.html"> The 
+  set Entry</A>
+<B>Up:</B> <A NAME=tex2html106 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html100 HREF="node3.html"> Example Internet Configuration</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00040000000000000000> File 
+  xsim.data Specification</A></H1>
+<A NAME=spec>&#160;</A>
+<P>
+The <tt>
+  xsim.data</tt> file specifies most aspects of a simulation,
+including the structure of the simulated internetwork and the tests to
+be run.  This section fully describes all of the components of this
+file.
+<P>
+The <tt>
+  xsim.data</tt> file consists of a set of <i>entries</i>, each of
+which describes an internet component (e.g., a network, router, or
+host), or defines a macro variable.  Entries that describe components
+are multi-line, as follows.
+<P>
+<UL><LI> The first line identifies and names the component.
+<P>
+<LI> The second line contains configuration information central to
+the type of component being defined. For networks, connectivity is
+specified; for routers, the routing table is specified; and for hosts,
+the protocol graph is given.
+<P>
+<LI> The remaining line(s) list component-specific parameters.  Many
+of these parameters control the kinds of tracing done by the
+component.
+<P>
+</UL>
+<P>
+The format of each type of entry is documented in the following
+subsections.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html110 HREF="node5.html#SECTION00041000000000000000"> The 
+  set Entry</A>
+<LI> <A NAME=tex2html111 HREF="node6.html#SECTION00042000000000000000"> The 
+  convert Entry</A>
+<LI> <A NAME=tex2html112 HREF="node7.html#SECTION00043000000000000000"> The 
+  net Entry</A>
+<LI> <A NAME=tex2html113 HREF="node8.html#SECTION00044000000000000000"> The 
+  router Entry</A>
+<LI> <A NAME=tex2html114 HREF="node9.html#SECTION00045000000000000000"> The 
+  host Entry</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

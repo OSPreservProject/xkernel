@@ -1,0 +1,14 @@
+ip/h1n0 gateway 192.0.0.100
+ip/h2n0 gateway 192.0.0.100
+
+ip/h1n1 gateway 192.0.1.100
+ip/h2n1 gateway 192.0.1.100
+
+ip/h1n2 gateway 192.0.2.100
+ip/h2n2 gateway 192.0.2.100
+
+ip/h1n3 gateway 192.0.3.100
+ip/h1n4 gateway 192.0.4.100
+ip/h1n5 gateway 192.0.5.100
+ip/h1n6 gateway 192.0.6.100
+

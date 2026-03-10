@@ -1,0 +1,243 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Ptcp</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Ptcp">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html265 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html263 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html257 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html267 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html266 HREF="node19.html"> Extrace</A>
+<B>Up:</B> <A NAME=tex2html264 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html258 HREF="node17.html"> Output</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00080000000000000000> Ptcp</A></H1>
+<A NAME=Ptcp>&#160;</A>
+<P>
+<i>Ptcp</i> is a graphical analysis tool used to analyze trace output
+from <i>x</i>-Sim
+  simulations. The ptcp can be used as follows.
+<P>
+Invoking the &quot;ptcp&quot; tool:
+<PRE>ptcp [arguments] &lt;plot types&gt; trace-filename
+</PRE>
+<P>
+plot types:
+<PRE>win
+</PRE>
+Plot different windows (congestion, etc.)
+<PRE>rate
+</PRE>
+Plot the sending rate.
+<PRE>vegas
+</PRE>
+Plot Vegas information
+<PRE>rtt
+</PRE>
+Plot RTT.
+<PRE>drtt
+</PRE>
+Plot RTT differences.
+<PRE>seq
+</PRE>
+Plot sequence numbers.
+<P>
+Args:
+<PRE>-t
+</PRE>
+Starts graphs at time 0 (when the simulator started). The default is
+to start graphing at the time the connection is opened.
+<PRE>-pn
+</PRE>
+Create page information so postscript browsers, like ghostview,
+can jump to any page.
+<PRE>-db=&lt;file-name&gt;
+</PRE>
+To append file with data about the transfer. The entries are in ascii.
+For further information refer to the database documentation
+(to be written later).
+<PRE>-sid=&lt;sid&gt;
+</PRE>
+Used to specify the session (connection) id when there were more than
+one connection.
+<PRE>-xtime=&lt;time&gt;
+</PRE>
+Time in ms covered by each graph. If the transfer lasts longer than
+this time, more than one graph will be created.
+<PRE>-xtics=&lt;time&gt;
+</PRE>
+Show tic marks in the time axis every &lt;time&gt; ms.
+<PRE>-xbeg=&lt;time&gt;
+</PRE>
+Beginning time, in ms, of first plot.
+<PRE>-xend=&lt;time&gt;
+</PRE>
+Ending time, in ms, of last plot. Xbeg and xend specify the time range
+to plot.
+<P>
+<PRE>-journal
+</PRE>
+Create plots suitable for publication. The plots show less features.
+<PRE>-noEvents
+</PRE>
+Don't show events such as packets with old acks, packets with
+RST, SYN, FIN, timeout KEEP events, etc.
+<PRE>-journal=&lt;#&gt;
+</PRE>
+Similar to -journal, except that it will create an encapsulated
+postscript file of the right size to hold # plots.
+<PRE>-header
+</PRE>
+Insert header information at the beginning of the
+file. One can run ptcp multiple times and have
+each run's plot appended to the same file (see the
+-a flag). The first time ptcp is ran it should have
+the -header flag, the last time it is ran it should
+have the -tail flag).
+<PRE>-tail
+</PRE>
+Include necessary commands at the end of the
+postscript file.
+<PRE>-allplot
+</PRE>
+This flags is equivalent to the -header and -tail flags.
+<P>
+<PRE>-a
+</PRE>
+Append this plot to the default output file
+(trace.ps) or to the file specified with the -o
+argument.
+<PRE>-o &lt;filename&gt;
+</PRE>
+Use filename as the output file containing the
+postscript commands to do the plots.
+<PRE>-scale
+</PRE>
+<P>
+Scale the output by .8 in the y direction
+<PRE>-n &lt;comment&gt;
+</PRE>
+<P>
+Add the comment at the top of the 1st page.
+<PRE>-big
+</PRE>
+Create big plots suitable for slides. The time
+axis in each plot will only show 1/2 the time
+specified with -xtime.
+<PRE>-maxRate=&lt;rate&gt;
+</PRE>
+Set the y axis to maxRate when plotting the 
+sending rate.
+<PRE>-rateTic=&lt;#&gt;
+</PRE>
+Plot tic marks at multiples of # when plotting 
+sending rate.
+<PRE>-arn=&lt;#&gt;
+</PRE>
+How many entries to use when doing running average
+of sending rate.
+<P>
+<PRE>-maxWin=&lt;#&gt;
+</PRE>
+Similar to -maxRate, but refers to window plot.
+<PRE>-winTic=&lt;#&gt;
+</PRE>
+Similar to -rateTic, but refers to window plot.
+<P>
+Note: If using only 1 sid, then always use -sid=232
+<P>
+<P><A NAME=867>&#160;</A><A NAME=graphdescx>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img13.gif">
+<BR><STRONG>Figure 7:</STRONG> TCP Windows Graph.<BR>
+<P>
+<P>
+To assist the reader develop a better understanding of the graphs produced
+by ptcp  and to gain a better insight of TCP's
+behavior, we describe in detail one of these graphs. 
+Figure <A HREF="node18.html#graphdescx">7</A> is a trace of Reno when there is other 
+traffic through the a router.
+The numbers in parenthesis refer to the type of line in the graph.
+<P>
+In general, output is allowed while the UNACK-COUNT (4) (number of bytes
+sent but not acknowledged) is less than the congestion window (3)
+and less than the send window (2). The purpose of the congestion
+window is to prevent substained congestion. The send window is used 
+for flow control; it prevents data
+from being sent when there is no buffer space availabe at the
+receiver.
+<P>
+The threshold window (1) is set to the maximum value (64KB) at the
+beginning of the connection.  Soon after the connection is started,
+both sides exchange information on the size of their respective 
+receive buffers,
+and the send window (2) is set to the minimum of the sender's send
+buffer size and the receiver's advertized window size.
+<P>
+The congestion window (3) increases exponentially while it is less
+than the threshold window (1). At 0.75 seconds, losses start to occur
+(indicated by the tall vertical lines). More precisely, the vertical
+lines represent segments that are later retransmited (usually because
+they were lost). At around 1 second, a loss is detected after
+receiving 3 duplicate ACKs and Reno's Fast Retransmit and Fast
+Recovery mechanisms go into action.  The purpose of these mechanisms
+is to detect losses before a retransmit timeout occurs, and to keep
+the pipe full (we can think of a connection's path as a water pipe,
+and our goal is to keep it full of water) while recovering 
+from these losses.
+<P>
+The congestion window (3) is set to the maximal allowed segment size
+(for this connection) and the UNACK-COUNT is set to zero momentarily,
+allowing the lost segment to be retransmitted.  The threshold
+window (1) is set to half the value that the congestion window had
+before the losses (it is assumed that this is a safe level, that
+losses won't occur at this window size).
+<P>
+The congestion window (3) is also set to this value after
+retransmitting the lost segment, but it increases with each duplicate
+ACK (segments whose acknowledgement number is the same as previous
+segments and carry no data or new window information).  Since the
+receiver sends a duplicate ACK when it receives a segment that it
+cannot acknowledge (because it has not received all previous data),
+the reception of a duplicate ACK implies that a packet has left
+the pipe.
+<P>
+This implies that the congestion window (3) will reach the 
+UNACK-COUNT (4) when half the data in transit has been received at the other
+end.  From this point on, the reception of any duplicate ACKs will
+allow a segment to be sent. This way the pipe can be kept full at half
+the previous value (since losses occurred at the previous value, it is
+assumed that the available bandwidth is now only half its previous
+value). Earlier versions of TCP would begin the slow-start mechanism
+when losses were detected. This implied that the pipe would almost
+empty and then fill up again. Reno's mechanism allows it to stay
+filled.
+<P>
+At around 1.2 seconds, a non-duplicate ACK is received, and the
+congestion window (3) is set to the value of the threshold window (1).
+The congestion window was temporarily inflated when duplicate ACKs
+were received as a mechanism for keeping the pipe full. When a
+non-duplicate ACK is received, the congestion window is reset to half
+the value it had when losses occurred.
+<P>
+Since the congestion window (3) is below the UNACK-COUNT (4), no more
+data can be sent. At 2 seconds, a retransmit timeout occurs (see black
+circle on top), and data starts to flow again.  The congestion
+window (3) increases exponentially while it is below the threshold
+window (1).  A little before 2.5 seconds, a segment is sent that will
+later be retransmitted.  Skipping to 3 seconds, we notice the
+congestion window (3) increasing linearly because it is above the
+threshold window (1).
+<P>
+<BR> <HR><A NAME=tex2html265 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html263 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html257 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html267 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html266 HREF="node19.html"> Extrace</A>
+<B>Up:</B> <A NAME=tex2html264 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html258 HREF="node17.html"> Output</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

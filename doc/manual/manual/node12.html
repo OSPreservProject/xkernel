@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html686 HREF="node13.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html684 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html678 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html688 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html689 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html687 HREF="node13.html"> Default Operations</A>
+<B>Up:</B> <A NAME=tex2html685 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html679 HREF="node11.html"> Utility Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00035000000000000000> Usage Rules</A></H2>
+<A NAME=upi_usage>&#160;</A>
+<P>
+This section has some protocol design rules that protocol writers
+should follow in order to develop ``well-behaved'' protocols that
+interact properly with other protocols with which they might be
+composed.
+<P>
+<H3><A NAME=SECTION00035100000000000000> Initializing a Protocol</A></H3>
+<A NAME=protl_init>&#160;</A>
+<P>
+At system boot time, the x-kernel
+  calls xCreateProtl for each
+protocol configured into the kernel (see Section <A HREF="node58.html#config">12</A>).  
+xCreateProtl, in turn, calls the protocol's init routine (where 
+for a protocol named `yap', this initialization routine must be named 
+yap_init).  The work generally done by this routine is illustrated
+by an example protocol in the x-kernel
+  Tutorial [<A HREF="node71.html#Tutorial">8</A>].
+<P>
+<H3><A NAME=SECTION00035200000000000000> hlp and hlpType</A></H3>
+<A NAME=hlpdesc>&#160;</A>
+<A NAME=508></A>
+<A NAME=509></A>
+<P>
+The operations xOpen, xOpenEnable, and 
+xOpenDisable take two high-level protocols, hlp and 
+hlpType.  hlp is the protocol to which the new lower session
+should route incoming messages.  The lower protocol uses 
+hlpType to determine which messages the new session should handle.
+For example, when eth_open is called with IP as the 
+hlpType, ETH knows that the new session will deal with packets that
+have the IP ethernet type.  The lower protocol typically determines
+the number that corresponds to hlpType by using it in a call to
+relProtNum (see Sections <A HREF="node22.html#relProtNum">4.3</A> and
+<A HREF="node61.html#protocol_tables">12.3</A>).  The lower protocol passes hlp and
+hlpType down to xCreateSessn.
+<P>
+Most protocols use their self pointer as both hlp and
+hlpType when making these calls. Virtual protocols (see below)
+are the exception.
+<P>
+<H3><A NAME=SECTION00035300000000000000> Protocol Realms</A></H3>
+<A NAME=protocol_realms>&#160;</A>
+<P>
+Although the x-kernel
+  defines a single interface for all protocols, not
+all protocols are created equal.  Protocols can be classified into
+different categories, which we call realms.  Chances are, any protocol
+you write falls into one of the following realms.  In some cases, the
+realm into which a protocol falls defines both a restricted subset of
+the interface that the protocol implements, and the set of protocols
+with which it may be composed.
+<P>
+<H4><A NAME=SECTION00035310000000000000> Asynchronous Protocols</A></H4>
+ 
+<P>
+<P>
+<P>
+Most protocols (e.g., protocols like IP, TCP, and UDP) fall in this
+category.  The x-kernel
+  supports asynchronous protocols through the use
+of xPush, xPop and xDemux operations.
+Asynchronous protocols are typically symmetric in the sense that the
+protocols' sessions process both incoming and outgoing messages.
+While it seems possible for asynchronous protocols to have asymmetric
+sessions (a given session can handle only incoming or outgoing
+messages, but not both), we have thus far been able to make all our
+asynchronous protocols symmetric, and we strongly encourage such
+designs.  Knowing that any low-level protocols you may use are
+symmetric enhances your ability to compose protocols and makes
+implementing a given protocol much easier.
+<P>
+<H4><A NAME=SECTION00035320000000000000> Synchronous Protocols</A></H4>
+ 
+<P>
+<P>
+<P>
+These are RPC protocols.  They are typically asymmetric in the sense
+that client-side sessions and the server-side sessions are quite
+different.  The x-kernel
+  explicitly supports synchronous/asymmetric
+sessions through the use of xCall, xCallPop and 
+xCallDemux.  Since synchronous protocols are asymmetric, 
+xCall is used on the client side and xCallPop and 
+xCallDeumx are used on the server side.
+<P>
+Note that some protocols lie on the boundary between the synchronous
+and asynchronous realms.  For example, a protocol that implements RPC
+(as opposed to one that uses it) probably looks asynchronous from the
+bottom (i.e., lower level protocols call its xPop routine), but
+synchronous from above (i.e., higher level protocols call its 
+xCall routine).
+<P>
+<H4><A NAME=SECTION00035330000000000000> Control Protocols</A></H4>
+ 
+<P>
+<P>
+<P>
+These protocols support neither a xPush/xPop nor a 
+xCall/xCallPop interface.  Typically, only control operations 
+may be performed on these protocols.  ARP and ICMP fall into this category.
+<P>
+<H3><A NAME=SECTION00035400000000000000> Anchor Protocols</A></H3>
+<A NAME=anchor_protls>&#160;</A>
+<P>
+Anchor protocols sit either at the top or the bottom of a protocol
+stack and provide an interface between the x-kernel
+  and the system in
+which the x-kernel
+  is embedded.  Top-level anchor protocols look like an
+x-kernel
+  protocol from the bottom, but provide an Application Programmer
+Interface to the x-kernel
+ .  Bottom-level anchor protocols (e.g., device
+drivers) look like a protocol from the top, but typically interface
+with the lower levels of the surrounding system or with network
+hardware.
+<P>
+Writing anchor protocols involves careful synchronization of external
+threads with x-kernel
+  threads and objects (see
+Section <A HREF="node36.html#extthreads">7.4.3</A>).
+<P>
+<H3><A NAME=SECTION00035500000000000000> Virtual Protocols</A></H3>
+<A NAME=virtual_protls>&#160;</A>
+<P>
+Virtual protocols occupy places in the protocol (and sometimes the
+session) graphs, but they neither produce nor interpret network
+headers.  They typically make decisions about how messages should be
+routed through the session graph based on participants in xOpen
+or on properties of messages, such as size.
+<P>
+The xOpen, xOpenEnable, and xOpenDisable routines
+of virtual protocols differ from those of conventional protocols.  A
+virtual protocol's implementation of xOpen, for example, will
+usually make an xOpen call to its lower protocols using the
+hlpType that was passed into the virtual protocol, but using
+its self pointer as hlp.  This allows arbitrary chains
+of virtual protocols to insert their sessions between the upper and
+lower conventional sessions while still passing ``type information''
+from the upper protocol to the lower protocol.
+<P>
+Note that virtual protocols can be either synchronous (support the
+xCall/xCallPop/xCallDemux interface) or
+asynchronous (support the xPush/xPop/xDemux
+interface).
+<P>
+<BR> <HR><A NAME=tex2html686 HREF="node13.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html684 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html678 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html688 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html689 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html687 HREF="node13.html"> Default Operations</A>
+<B>Up:</B> <A NAME=tex2html685 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html679 HREF="node11.html"> Utility Operations</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

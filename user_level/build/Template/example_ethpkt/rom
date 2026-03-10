@@ -1,0 +1,14 @@
+#
+# This is an example rom file for the ETHPKT packet filter 
+
+#   IP Address       Ethernet Address
+#   --------------   -----------------
+arp 150.135.68.216   00:00:F8:01:4C:94
+arp 150.135.68.217   00:00:F8:02:B8:43
+arp 150.135.68.200   00:00:F8:00:86:15
+arp 150.135.68.199   00:00:F8:00:88:53
+
+# ETHPKT filter options
+#
+ethpkt allow 0x3900
+ethpkt dump  50

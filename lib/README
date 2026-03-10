@@ -1,0 +1,11 @@
+
+This is the directory for external libraries used by the xkernel.
+
+Libraries should be placed in platform/machine-specific subdirectories
+(e.g., solaris-sparc, sun-sparc, osf1-alpha, linux-x86, etc.).
+
+Include files needed to use the libraries should be placed in the
+include directory.
+
+See the Makefile in this directory for suggestions on how to add
+additional libraries to the build process. 

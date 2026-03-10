@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Example Protocol</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Example Protocol">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html305 HREF="node20.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html303 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html297 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html307 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html306 HREF="node20.html"> Header Files</A>
+<B>Up:</B> <A NAME=tex2html304 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html298 HREF="node18.html"> Map Library</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00080000000000000000> Example Protocol</A></H1>
+<A NAME=secexample>&#160;</A>
+<P>
+This section presents an example protocol---A Simple Protocol
+(ASP)---that illustrates how the interfaces and support routines
+described in previous sections are used. ASP is a complete, working
+protocol that is typically configured on top of IP in an <b>x</b>-kernel
+protocol graph. Because of its simplicity, ASP does not implement any
+interesting algorithms; it only serves to illustrate the boilerplate
+code that is common to all protocols. The next section illustrates
+some of the more complicated things that protocols do.
+<P>
+ASP supports an unreliable message delivery service, where the two
+end-points of an ASP channel are identified by a pair of <i> ports</i>.
+In the <b>x</b>-kernel, a session object implements each end-point of an
+ASP channel, with each session uniquely identified by the following
+4-tuple:
+<P>
+<blockquote> <IMG  ALIGN=MIDDLE ALT="" SRC="img15.gif">  local IP host, remote IP host, local ASP port, remote ASP port <IMG  ALIGN=MIDDLE ALT="" SRC="img16.gif"></blockquote>
+<P>
+ In other words, ASP demultiplexes each incoming message to the
+appropriate session by using this 4-tuple as a demux key.  This is
+ASP's only significant function---to add a multiplexing/demultiplexing
+function to the protocols below it.
+<P>
+ASP does very little processing on each message---it only checks the
+length of the received messages, and truncates the message to the
+specified length, if necessary. ASP is an unreliable protocol,
+in the sense that it adds no reliability to the protocols below it; i.e.,
+it does not retransmit lost messages.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html308 HREF="node20.html#SECTION00081000000000000000"> Header Files</A>
+<LI> <A NAME=tex2html309 HREF="node21.html#SECTION00082000000000000000"> Initialization</A>
+<LI> <A NAME=tex2html310 HREF="node22.html#SECTION00083000000000000000"> Opening Connections</A>
+<LI> <A NAME=tex2html311 HREF="node23.html#SECTION00084000000000000000"> Demultiplexing Incoming Messages</A>
+<LI> <A NAME=tex2html312 HREF="node24.html#SECTION00085000000000000000"> Sending and Receiving Messages</A>
+<LI> <A NAME=tex2html313 HREF="node25.html#SECTION00086000000000000000"> Control Operations</A>
+<LI> <A NAME=tex2html314 HREF="node26.html#SECTION00087000000000000000"> Close</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

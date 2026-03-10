@@ -1,0 +1,27 @@
+/*
+ * event_i.h
+ *
+ * x-kernel v3.3
+ *
+ * Copyright (c) 1993,1991,1990,1996  Arizona Board of Regents
+ *
+ */
+
+/* 
+ * Event definitions for modules which work very closely with the
+ * event subsystem.  
+ */
+
+#ifndef event_i
+#define event_i
+
+#define E_DETACHED_F	(1 << 0)
+#define E_CANCELLED_F 	(1 << 1)
+
+#ifdef __STDC__
+
+void	evInit(unsigned);
+
+#endif
+
+#endif

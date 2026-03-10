@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The 
+  net Entry</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The 
+  net Entry">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html145 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html143 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html137 HREF="node6.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html147 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html146 HREF="node8.html"> The 
+  router Entry</A>
+<B>Up:</B> <A NAME=tex2html144 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html138 HREF="node6.html"> The 
+  convert Entry</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00043000000000000000> The 
+  net Entry</A></H2>
+<A NAME=simNetAppendix>&#160;</A>
+<P>
+The <tt>
+  net</tt> entries in the <tt>
+  xsim.data</tt> file specify the kinds
+of networks to include in the simulated internet, the parameters for
+these networks (e.g., bandwidth, latency), and the IP addresses for
+all networks, routers, and hosts involved in the simulation.  The
+connectivity for the entire internetwork is specified by the <tt>
+<P>
+net</tt> entries alone.
+<P>
+In the <tt>
+  xsim.data</tt> file, a particular <tt>
+  net</tt> entry must come
+<i>after</i> the entries of all hosts and routers that it connects.
+The syntax of a network entry is defined as follows:
+<P>
+<PRE>net &lt;type&gt; &lt;net address&gt;;
+  connections = &lt;name&gt; [instance] &lt;address&gt;, &lt;name&gt; [instance] &lt;address&gt;,... ;
+  args = &lt;arg&gt;, &lt;arg&gt;, ... ;
+</PRE>
+<P>
+The <tt>
+  net</tt> line specifies the type of network. Two types of
+networks are currently defined: Ethernet (<tt>
+  ETH</tt>) and
+point-to-point (<tt>
+  PP</tt>). The properties of each type are documented
+in subsequent sections.  The <tt>
+  &lt;net address&gt;</tt> field specifies the
+network IP address.  The host portion of this address can be 0,
+although the full address may be specified, as is done in the example
+given in the previous section.
+<P>
+The <tt>
+  connections</tt> line lists the IP addresses of the hosts and
+routers connected to this particular network; only the host part of
+the IP address should be specified.  The optional <tt>
+  instance</tt> is
+used only when specifying a host, and indicates the name of the driver
+instance that is connected at that IP address (e.g., <tt>
+  ethd/1</tt>).
+<P>
+There are several things to keep in mind when specifying IP addresses
+for networks, hosts, and routers.
+<P>
+<UL><LI> The simulator only saves the last two bytes of an IP address in
+a trace entry. This is done to conserve space.  Therefore, to get
+unambiguous trace results, each host and router should be uniquely
+identified by the last two bytes of its IP address.
+<P>
+<LI> The simulator calculates the full IP address for a host or
+router by performing a logical OR between the network IP address
+(specified in the <tt>
+  net</tt> line) and the host IP address (from the
+<tt>
+  connections</tt> line).
+<P>
+<LI> For a large internetwork, judicious choices of IP addresses
+can make the job of specifying routing tables in the <tt>
+  router</tt>
+entry easier.  See Section <A HREF="node8.html#router_entry">3.4</A> for information on how
+to pick IP addresses so that it is easier to use the routing
+``shortcuts'' provided by the simulator.
+<P>
+</UL>
+<P>
+The <tt>
+  args</tt> line includes parameters specific to the type of the
+network being defined, and are used to define aspects of the network
+such as its bandwidth, the network MTU, and the associated framing
+overhead.  Parameters for Ethernet are listed in Section <A HREF="node7.html#ETH">3.3.1</A>,
+paremeters for point-to-point links are given in Section <A HREF="node7.html#PP">3.3.2</A>.  A
+syntactic point to be aware of is that no spaces should be included
+anywhere between the argument and its value: <tt>
+  rate=10Mb</tt>.
+<P>
+<H3><A NAME=SECTION00043100000000000000> Ethernet (
+  ETH)</A></H3>
+<A NAME=ETH>&#160;</A>
+<P>
+The Ethernet network type simulates a multiple access network with
+optional collision detection.  Note that this is really an abstract
+network type, capable of simulating networks with a variety of
+characteristics.  If no arguments are specified, the network's default
+configuration is that of a 10Mbps Ethernet, with the exception that
+collision detection is disabled.  However, the bandwidth, latency,
+packet overhead, and MTU can be changed to produce networks with
+behaviors different from that of the standard Ethernet.
+<P>
+The following arguments can be specified on the <tt>
+  args</tt> line of an
+Ethernet entry.
+<P>
+<PRE>collisions= on | off
+</PRE>
+<P>
+Enables/disables Ethernet collisions.  When this option is off, two or
+more hosts are allowed to successfully transmit on the Ethernet
+simultaneously.  When on, if two hosts send simultaneously, a
+collision is detected and the hosts perform the Ethernet exponential
+backoff algorithm.  The default is <tt>
+  off</tt>.
+<P>
+<PRE>delay=&lt;integer&gt;[unit]
+</PRE>
+<P>
+Sets the latency, that is, the time it takes for a packet to propagate
+from one end of the network to the other.  The optional unit can be
+<tt>
+  us</tt> (microseconds), <tt>
+  ms</tt> (milliseconds), or <tt>
+  s</tt>
+(seconds).  The default value is 0, and the default unit is
+microseconds.
+<P>
+<PRE>maxPacket=&lt;integer&gt;
+</PRE>
+<P>
+Specifies, in bytes, the maximum packet size for the network.  Packets
+larger than this maximum should be fragmented by a higher-level
+protocol; if they are not, they will be dropped.  The default <tt>
+<P>
+maxPacket</tt> for <tt>
+  ETH</tt> is 1518, comprising 1500 bytes of payload,
+14 bytes of Ethernet header, and a 4-byte CRC.
+<P>
+<PRE>minPacket=&lt;integer&gt;
+</PRE>
+<P>
+Specifies, in bytes, the minimum packet size for that network.
+Packets smaller than the minimum will be padded.  The default <tt>
+<P>
+minPacket</tt> for <tt>
+  ETH</tt> networks is 64 bytes, 14 of which are for
+the Ethernet header, and 4 for the CRC.
+<P>
+<PRE>pktHeader=&lt;integer&gt;
+</PRE>
+<P>
+For use with <tt>
+  minPacket</tt> and <tt>
+  maxPacket</tt>. The simulator adds
+the value of <tt>
+  pktHeader</tt> to the length of the message pushed to
+SIM to determine the packet's length. In <tt>
+  ETH</tt>, since the header
+is attached by the <tt>
+  ethd</tt> protocol, the network's <tt>
+<P>
+pktHeader</tt> defaults to 0.  In other words, the size of a <i>packet</i>
+is given by the size of the <i>message</i> pushed to SIM, plus <tt>
+<P>
+pktHeader</tt>.  If <i>packet</i> <b>&lt;</b> <tt>
+  minPacket</tt>, it is padded; if
+<i>packet</i> <b>&gt;</b> <tt>
+  maxPacket</tt>, it is dropped.  When using <tt>
+<P>
+ETH</tt> networks to model other types of networks, one may want to use
+negative values for <tt>
+  pktHeader</tt> when the modeled network's header
+is less than 14 bytes.
+<P>
+<PRE>pktOverhead=&lt;integer&gt;
+</PRE>
+<P>
+Conceptually, this option adds the specified number of bytes to each
+packet as it is transmitted on the network.  The intended use is to
+model the overhead consumed by framing information.  The added <tt>
+<P>
+pktOverhead</tt> does not count as part of the packet length from the
+standpoint of <tt>
+  minPacket</tt> or <tt>
+  maxPacket</tt>.  The default is 8,
+as Intel's Lance uses 8 bytes for framing.
+<P>
+<PRE>rate=&lt;real&gt;[unit] | T1 | T3
+</PRE>
+<P>
+Sets the bandwidth, in units per second, for the network.  The rate
+can be a positive real number followed immediately by an optional
+unit.  The unit is one of: <tt>
+  MB</tt>, <tt>
+  Mb</tt>, <tt>
+  KB</tt>, <tt>
+  Kb</tt>,
+<tt>
+  B</tt>, or <tt>
+  b</tt>. A <tt>
+  B</tt> in all units represents bytes and
+<tt>
+  b</tt> denotes bits.  For instance, <tt>
+  4.5Mb</tt> specifies a
+bandwidth of 4.5 mega<i>bits</i> per second.  If no unit is specified,
+the default is bytes.  <tt>
+  T1</tt> and <tt>
+  T3</tt> can also be specified
+as rates.  <tt>
+  T1</tt> corresponds to approximately 1.5Mbps, and <tt>
+<P>
+T3</tt> is about 45Mbps. For Ethernet, the default bandwidth is 10Mbps.
+<P>
+<H3><A NAME=SECTION00043200000000000000> Point-to-point Links (PP)</A></H3>
+<A NAME=PP>&#160;</A>
+<P>
+The point-to-point network type can be used to connect two routers or
+hosts.  It differs from the Ethernet in that it should be thought of
+as two links, one in each direction.  Packets flowing in one direction
+cannot affect flows in the other direction.
+<P>
+The following arguments can be used to modify the behavior of a
+simulated point-to-point link.  They have the same meanings as those
+specified above for the Ethernet.
+<P>
+<PRE>delay=&lt;integer&gt;[unit]                  # default is 0
+minPacket=&lt;integer&gt;                    # default is 0
+maxPacket=&lt;integer&gt;                    # default is 1500
+pktHeader=&lt;integer&gt;                    # default is 0
+pktOverhead=&lt;integer&gt;                  # default is 0
+rate=&lt;real&gt;[unit] | T1 | T3            # MUST be specified
+</PRE>
+<P>
+<BR> <HR><A NAME=tex2html145 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html143 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html137 HREF="node6.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html147 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html146 HREF="node8.html"> The 
+  router Entry</A>
+<B>Up:</B> <A NAME=tex2html144 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html138 HREF="node6.html"> The 
+  convert Entry</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Fragmentation</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Fragmentation">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html495 HREF="node36.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html493 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html487 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html497 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html496 HREF="node36.html"> Reassembly</A>
+<B>Up:</B> <A NAME=tex2html494 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html488 HREF="node34.html"> More Example Protocols</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000101000000000000000> Fragmentation</A></H2>
+<P>
+BLAST is an <i> x</i>-kernel
+  protocol that fragments large messages into
+MTU-sized packets at the sender, and reassembles the fragments back
+into the complete message at the receiver. The following shows the
+implementation of  blastPush, which contains the  for loop
+that generates and transmits all the fragments in a message.  Notice
+that it is not necessary to calculate how long the last fragment is
+because the  msgBreak operation automatically makes each
+fragment the minimum of the specified size ( FRAGMENT_SIZE) and
+how ever many bytes are left in the message.
+<P>
+<PRE>static XkReturn
+blastPush(Sessn s, Msg *msg)
+{
+    BlastState *state = s-&gt;state;
+    BlastHdr   *hdr;
+    int        num_frags, i;
+    Msg        *fragment;
+    char       *buf;
+
+    /* get header template and set MID, incrementing last value used */
+    hdr = state-&gt;hdr_template;
+    if (state-&gt;mid == MAX_SEQ_NUM)
+        state-&gt;mid = 0;
+    hdr-&gt;MID = ++state-&gt;mid;
+
+    /* determine number of fragments */
+    if (msgLength(msg) &lt;= FRAGMENT_SIZE)
+        num_frags = 1;
+    else
+        num_frags = (msgLength(msg) + FRAGMENT_SIZE - 1)/FRAGMENT_SIZE;
+    hdr-&gt;NumFrags = num_frags;
+
+    /* create and transmit individual fragments */
+    for (i = 1; i &lt;= num_frags; i++) {
+        /* carve a fragment off of original msg */
+        msgConstructEmpty(fragment);
+        msgBreak(msg, fragment, FRAGMENT_SIZE);
+
+        /* fill in dynamic parts of header */
+        hdr-&gt;len = msgLength(fragment);
+        set_fragment_mask(hdr-&gt;mask, i);
+
+        /* add header and send fragment */
+        buf = msgPush(fragment, HDR_LEN);
+        blast_hdr_store(hdr, buf, HDR_LEN, fragment);
+        xPush(xGetDown(s, 0), fragment);
+
+        /* save copy of fragment for future retransmit */
+        save_for_retransmit(state-&gt;frag_list, fragment, i);
+    }
+    /* schedule DONE timer */
+    state-&gt;event = evSchedule(giveup, 0, DONE);
+}
+</PRE>
+<P>
+This routine also uses the event library to schedule a timeout.
+We show a more complete example of how timeouts are implemented
+in a later example.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

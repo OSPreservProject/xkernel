@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> VNET</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" VNET">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1676 HREF="node92.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1674 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1668 HREF="node90.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1678 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1679 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1677 HREF="node92.html"> VDROP</A>
+<B>Up:</B> <A NAME=tex2html1675 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1669 HREF="node90.html"> VDELAY</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001719000000000000000> VNET</A></H2>
+<P>
+<A NAME=2848></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+VNET (Virtual Network Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+VNET is a virtual protocol which manages multiple physical network
+protocols.  When opened with an IP address, VNET determines if the
+host can be reached directly on one of its physical networks.  If it
+can, a session on that network is opened.  If it can not be directly
+reached, an ERR_XOBJ is returned.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+VNET sits above pairs of network protocols (one per interface) and ARP
+protocols.  When opened with a remote IP address, VNET compares the
+net number with that of its lower protocols to determine if the host
+can be reached directly on a local network, opening the appropriate
+interface protocol (if possible.)
+<P>
+If opened with an IP broadcast address, VNET will determine which
+networks are matched by the broadcast address and will open a lower
+session on each of those networks.  A push on a VNET broadcast session will
+result in a push on all of these lower network sessions.
+<P>
+Use of the IP broadcast address 255.255.255.255 will result in a
+VNET session which broadcasts on all of the local networks.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+VNET is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+VNET removes a pointer to an IPhost from the top of the stack of the
+remote participant.  Only the remote participant is processed.  New
+participants are created for opening the lower network protocols.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>VNET_GETADDRCLASS:</tt>
+<DD>
+<P>
+Determines the address class of the given IP host.  The address class
+is one of the following:
+<P>
+<DL ><DT><tt>LOCAL_ADDR_C:</tt>
+<DD>
+        An address for the local host.
+<P>
+<DT><tt>REMOTE_HOST_ADDR_C:</tt>
+<DD>
+        Remote host directly reachable on a local net.
+<P>
+<DT><tt>REMOTE_NET_ADDR_C:</tt>
+<DD>
+        Remote host on a remote network.
+<P>
+<DT><tt>BCAST_LOCAL_ADDR_C:</tt>
+<DD>
+        255.255.255.255 -- broadcast address for all local nets.
+<P>
+<DT><tt>BCAST_NET_ADDR_C:</tt>
+<DD>
+        Broadcast address for a single network or a single subnet (if
+        subnets are being used.)
+<P>
+<DT><tt>BCAST_SUBNET_ADDR_C:</tt>
+<DD>
+        Broadcast for a network (more than a single subnet) when
+        subnets are being used.
+<P>
+ </DL>
+<P>
+<DL ><DT>Input:
+<DD>  VnetClassBuf == <tt>{ int class; IPhost host; } </tt>
+<DT>Output:
+<DD> VnetClassBuf
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_GETNUMINTERFACES:</tt>
+<DD>
+<P>
+Indicate the number of interfaces used by the VNET protocol (protocol only.)
+<P>
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> <tt>int</tt>
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_HOSTONLOCALNET:</tt>
+<DD>
+
+<P>
+Indicates (through the xControl return value) whether the given host
+is on one of VNET's interfaces.  When performed on a session, only
+those interfaces active on that session will be considered (a typical
+VNET session only uses one interface, though a broadcast session may
+have more than one.)  When performed on a protocol, all interfaces are
+considered.
+<P>
+Returns sizeof(IPhost) if it is
+on a local network, 0 if it is not.
+
+<P>
+<DL ><DT>Input:
+<DD> <tt>IPhost</tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_GETINTERFACEID:</tt>
+<DD>
+Returns an opaque identifier indicating the interface used by this
+session.  This identifier may be used in subsequent
+<tt>VNET_DISABLEINTERFACE</tt> and <tt>VNET_ENABLEINTERFACE</tt> calls.
+This operation will fail (and return 0) if performed on a broadcast session
+with more than one interface.  Broadcast sessions never process
+incoming packets, however, so this operation will always succeed when
+performed on a session delivering incoming packets.  (Session only.)
+<P>
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD>  <tt>VOID * </tt>
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_DISABLEINTERFACE:</tt>
+<DD>
+The session will no longer send messages out over the interface
+corresponding to the given interface identifier.  (Session only.)
+<P>
+<DL ><DT>Input:
+<DD>  <tt>VOID * </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_ENABLEINTERFACE:</tt>
+<DD>
+Undoes the effect of a previous <tt>VNET_DISABLEINTERFACE</tt>
+(Session only.)
+<P>
+<DL ><DT>Input:
+<DD>  <tt>VOID * </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>VNET_ISMYADDR:</tt>
+<DD>
+<P>
+Indicates (through the xControl return value) whether the given host
+is an address which might be used to reach this host on VNET's local
+networks (i.e., if the address is one of this host's IP addresses or
+is a broadcast address.)
+Returns sizeof(IPhost) if it is local (or broadcast), 0 if it is not.
+<P>
+<DL ><DT>Input:
+<DD> <tt>IPhost</tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+VNET expects its lower protocols to be configured in network/ARP
+pairs:
+<P>
+<tt>name=vnet protocols=eth/1,arp/1,eth/2,arp/2;</tt>
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+
+<P>
+<BR> <HR><A NAME=tex2html1676 HREF="node92.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1674 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1668 HREF="node90.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1678 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1679 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1677 HREF="node92.html"> VDROP</A>
+<B>Up:</B> <A NAME=tex2html1675 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1669 HREF="node90.html"> VDELAY</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

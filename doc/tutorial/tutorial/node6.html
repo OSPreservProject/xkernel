@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Operations on Session Objects</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Operations on Session Objects">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html162 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html160 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html154 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html164 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html163 HREF="node7.html"> Asynchronous versus Synchronous </A>
+<B>Up:</B> <A NAME=tex2html161 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html155 HREF="node5.html"> Operations on Protocol </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00033000000000000000> Operations on Session Objects</A></H2>
+<A NAME=secsessn>&#160;</A>
+<P>
+As already explained, a session can be thought of as a handle on a
+channel that is implemented by some protocol. One can also view it as
+an object that exports a pair of operations: one for sending messages,
+and one for receiving messages:
+<P>
+<blockquote>  XkHandle xPush(Sessn lls, Msg *message)<BR> 
+<BR> 
+ XkReturn xPop(Sessn hls, Sessn lls, Msg *message, void *hdr)
+</blockquote>
+<P>
+ The implementation of  xPush and  xPop is where 
+the real work of a protocol is carried out---it's where headers are
+added to and stripped from messages, and then interpreted. In short,
+these two routines implement the algorithm that defines the protocol.
+<P>
+The operation of  xPush is fairly straightforward. It is invoked
+by a high-level session to pass a  message down to some
+low-level session ( lls) that it had opened at some earlier
+time.  lls then goes off and does what is needed with the
+message---perhaps using  xPush to pass it down to a still lower
+level session. This is illustrated in Figure <A HREF="node6.html#bsdpush">3</A>. In this
+figure we see three sessions, each of which implements one protocol in
+a stack, passing a message down the stack using  xPush.
+<P>
+Passing messages back up the stack using  xPop is more
+complicated. The main problem is that a session does not know what
+session is above it---all it knows is the protocol that is above it.
+So, a low-level session  lls invokes the  xDemux routine
+of the protocol above it. That protocol, since it did the work of
+opening the high level session  hls to which this message needs
+to go, is able to pass the message to  hls using its  xPop
+routine. How does a protocol's  xDemux routine know which of its
+potentially many sessions to pass the message up to? It uses the <i>
+demultiplexing key</i> found in its header.
+<P>
+In addition to the  hls that is being called and the 
+message being passed to it,  xPop takes two other arguments.
+First,  lls identifies the low-level session that handed up this
+message via  xDemux. Second, since  xDemux has to inspect
+the message header to select the session on which to call 
+xPop---i.e., it has already gone to the effort of extracting the
+protocol's header---it passes the header ( hdr) as the final
+argument to  xPop. This chain of events is illustrated in
+Figure <A HREF="node6.html#bsdpop">4</A>.
+<P>
+To see how this works in practice, imagine we want to send a message
+using the TCP and IP protocols. An application program opens a channel
+by performing  xOpen on TCP; TCP returns a session object to the
+application. TCP opens an IP channel by performing  xOpen on IP; IP
+returns a session object to TCP. When the application wants to send a
+message, it invokes the  xPush operation of the TCP session; this
+session in turn invokes the  xPush operation of the IP session, which
+ultimately causes the message to be sent.
+<P>
+Now suppose an incoming message is delivered to the IP session. This
+session has no idea about the TCP session above it, so it does the
+only thing it knows how to do---it passes the message up to the TCP
+<em> protocol</em> using  xDemux. The TCP protocol knows about all
+the TCP sessions, and so passes the message up to the appropriate TCP
+session using  xPop. TCP's  xDemux uses the demux key it
+found in the TCP header to select among all the TCP sessions.
+<P>
+The final operation that we need to be able to perform is one to close
+a session, which in effect closes the channel to the other machine.
+<P>
+<blockquote>  XkReturn xClose(Sessn session)
+</blockquote>
+<P>
+<P><A NAME=285>&#160;</A><A NAME=bsdpush>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img3.gif">
+<BR><STRONG>Figure 3:</STRONG> Using  xPush to pass a message down a stack.<BR>
+<P>
+<P>
+<P><A NAME=287>&#160;</A><A NAME=bsdpop>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img4.gif">
+<BR><STRONG>Figure 4:</STRONG> Using  xDemux and  xPop to pass a message up a stack.<BR>
+<P>
+<P>
+In addition to sessions and protocols, this discussion has introduced
+two other <b>x</b>-kernel object classes: messages and participants. Both
+classes represent exactly what you think they do---the messages that
+protocols send to each other (corresponding to type definition 
+Msg), and the addresses of participants that are communicating over
+some channel (corresponding to type definition  Part). Message
+and participant objects are discussed in more detail in later sections.
+<P>
+<BR> <HR><A NAME=tex2html162 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html160 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html154 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html164 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html163 HREF="node7.html"> Asynchronous versus Synchronous </A>
+<B>Up:</B> <A NAME=tex2html161 HREF="node3.html"> Protocols and Sessions</A>
+<B> Previous:</B> <A NAME=tex2html155 HREF="node5.html"> Operations on Protocol </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

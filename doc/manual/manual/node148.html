@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Data-Trace Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Data-Trace Library">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2605 HREF="node149.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2603 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2597 HREF="node147.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2607 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2608 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2606 HREF="node149.html"> Type Definitions</A>
+<B>Up:</B> <A NAME=tex2html2604 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html2598 HREF="node147.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000100000000000000000> Data-Trace Library</A></H1>
+<A NAME=datatrace>&#160;</A>
+<P>
+In addition to the trace facilities that print information to standard
+output, as described in the previous section, the <i> x</i>-kernel
+  also provides
+a facility for saving detailed trace information about protocol
+execution to disk. This data can later be processed by various
+protocol-specific analysis tools. We anticipate most protocols using
+the trace facility described in the previous section, rather than
+the facility given in this section.
+<P>
+This data tracing facility supports operations for creating and
+managing circular trace buffers, writing trace entries to a buffer,
+saving traces to a file, and appending ``postamble'' information to
+trace files..
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html2609 HREF="node149.html#SECTION000101000000000000000"> Type Definitions</A>
+<LI> <A NAME=tex2html2610 HREF="node150.html#SECTION000102000000000000000"> Operations</A>
+<UL> 
+<LI> <A NAME=tex2html2611 HREF="node151.html#SECTION000102100000000000000"> dtCreateTraceObj</A>
+<LI> <A NAME=tex2html2612 HREF="node152.html#SECTION000102200000000000000"> dtTrace</A>
+<LI> <A NAME=tex2html2613 HREF="node153.html#SECTION000102300000000000000"> dtTraceBuf</A>
+<LI> <A NAME=tex2html2614 HREF="node154.html#SECTION000102400000000000000"> dtFlushTraceObj</A>
+<LI> <A NAME=tex2html2615 HREF="node155.html#SECTION000102500000000000000"> dtRegisterCloseFunc</A>
+<LI> <A NAME=tex2html2616 HREF="node156.html#SECTION000102600000000000000"> dtClose</A>
+<LI> <A NAME=tex2html2617 HREF="node157.html#SECTION000102700000000000000"> dtCloseAll</A>
+<LI> <A NAME=tex2html2618 HREF="node158.html#SECTION000102800000000000000"> dtAppendPostAmble</A>
+<LI> <A NAME=tex2html2619 HREF="node159.html#SECTION000102900000000000000"> dtInsertPostAmble</A>
+<LI> <A NAME=tex2html2620 HREF="node160.html#SECTION0001021000000000000000"> dtPostAmbleLocation</A>
+<LI> <A NAME=tex2html2621 HREF="node161.html#SECTION0001021100000000000000"> dtGetTraceObj</A>
+<LI> <A NAME=tex2html2622 HREF="node162.html#SECTION0001021200000000000000"> dtGetTopTraceObj</A>
+<LI> <A NAME=tex2html2623 HREF="node163.html#SECTION0001021300000000000000"> dtLoadXObjRomOpts</A>
+</UL> 
+<LI> <A NAME=tex2html2624 HREF="node164.html#SECTION000103000000000000000"> Usage Rules</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

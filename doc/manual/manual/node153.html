@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> dtTraceBuf</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" dtTraceBuf">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2694 HREF="node154.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2692 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2686 HREF="node152.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2696 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2697 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2695 HREF="node154.html"> dtFlushTraceObj</A>
+<B>Up:</B> <A NAME=tex2html2693 HREF="node150.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2687 HREF="node152.html"> dtTrace</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000102300000000000000> dtTraceBuf</A></H3>
+<A NAME=dtTraceBuf>&#160;</A>
+<A NAME=1383>&#160;</A>
+<P>
+The <tt>
+  dtTraceBuf</tt> macro can be used instead of <tt>
+  dtTrace</tt><b>n</b>.
+It copies a single buffer, pointed to by <tt>
+  buf</tt> and of length
+<tt>
+  len</tt>, to the trace buffer, and advances the buffer pointer.
+When the trace buffer becomes full, it is flushed to disk and the
+buffer pointer is reset to the start of the trace buffer.
+<P>
+<P>
+<tt>
+  dtTraceBuf(dt *dtobj, char *buf, int len)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

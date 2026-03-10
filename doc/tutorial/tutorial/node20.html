@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Header Files</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Header Files">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html323 HREF="node21.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html321 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html315 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html325 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html324 HREF="node21.html"> Initialization</A>
+<B>Up:</B> <A NAME=tex2html322 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html316 HREF="node19.html"> Example Protocol</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00081000000000000000> Header Files</A></H2>
+<P>
+By convention, the header information required by ASP is organized
+into two files:  asp.h and  asp_internal.h.  File 
+asp.h contains only definitions required by other protocols;
+protocols that depend on ASP must include  asp.h in order to use
+these definitions. In the case of ASP,  asp.h defines the ASP
+port to be an unsigned short (16-bit value).
+<P>
+<PRE>/* 
+ * asp.h
+ */
+
+typedef u_short ASPport;
+</PRE>
+<P>
+File  asp_internal.h contains ASP-specific definitions that
+other protocols do not need to know about. For example, it defines the
+format of the ASP header ( ASPhdr), protocol-specific state
+information ( ProtlState), and session-specific state information
+( SessnState).
+<P>
+<PRE>/* 
+ * asp_internal.h 
+ */
+#include &quot;xkernel.h&quot;
+#include &quot;ip.h&quot;
+#include &quot;asp.h&quot;
+
+/* ASP message header definition */
+
+typedef struct header {
+    ASPport sport;  /* source port      */
+    ASPport dport;  /* destination port */
+    u_short ulen;   /* ASP length       */
+} ASPhdr;
+
+#define HLEN (sizeof(ASPhdr))
+
+/* protocol and session states */
+
+typedef struct pstate {
+    Map activemap;
+    Map passivemap;
+} ProtlState;
+
+typedef struct sstate {
+    ASPhdr hdr;
+} SessnState;
+
+/* active and passive maps */
+
+typedef struct {
+    Sessn   lls;
+    ASPport localport;
+    ASPport remoteport;
+} ActiveId;
+
+typedef ASPport PassiveId;
+
+#define ACTIVE_MAP_SIZE  101
+#define PASSIVE_MAP_SIZE 23
+
+/* UPI function declarations */
+
+void            asp_init(Protl);
+static Sessn    aspOpen(Protl, Protl, Protl, Part *);
+static XkReturn aspOpenEnable(Protl, Protl, Protl, Part *);
+static XkReturn aspDemux(Protl, Sessn, Msg *);
+static XkHandle aspPush(Sessn, Msg *);
+static XkReturn aspPop(Sessn, Sessn, Msg *, void *);
+static Sessn    aspCreateSessn(Protl, Protl, Protl, ActiveId *);
+static XkReturn aspClose(Sessn);
+static int      aspControlProtl(Protl, int, char *, int) ;
+static int      aspControlSessn(Sessn, int, char *, int) ;
+static Part     *aspGetParticipants(Sessn);
+
+/* internal function declarations */
+
+static void     getproc_protl(Protl);
+static void     getproc_sessn(Sessn);
+static long     aspHdrLoad(ASPhdr *, char *, long);
+static void     aspHdrStore(ASPhdr *, char *, long);
+
+/* trace variable used in conjunction with xTrace stmts */
+int traceaspp;
+</PRE>
+<P>
+One of the main definitions contained in  asp_internal.h
+concerns the demultiplexing function. In particular, the state
+associated with the ASP protocol object includes two maps: 
+activemap and  passivemap. The former map is used by ASP's
+demux routine to map incoming messages to an existing session. It uses
+ ActiveId as the demultiplexing key. Although conceptually the
+active map key is given by the 4-tuple described above, in practice,
+we take advantage of the fact that the underlying IP session already
+corresponds to a local/remote host pair, and we use this session
+object in lieu of these two IP addresses.
+<P>
+The second map--- passivemap---is used to record high-level
+protocols that have done a passive open on ASP. In this case, the
+corresponding key that is used to search this map, called the
+ PassiveId, is given by the ASP port on which the local
+protocol has done an  xOpenEnable.
+<P>
+The session state contains a header template which is copied to the
+front of outgoing messages. The ASP message header consists of local
+and remote port numbers, and a field indicating the length of the data
+message plus ASP header.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Fragmenting and Reassembling Messages</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Fragmenting and Reassembling Messages">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html219 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html217 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html211 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html221 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html220 HREF="node12.html"> Traversing Messages</A>
+<B>Up:</B> <A NAME=tex2html218 HREF="node9.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html212 HREF="node10.html"> Adding and Stripping </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00042000000000000000> Fragmenting and Reassembling Messages</A></H2>
+<P>
+Fragmenting and reassembling messages is a common activity in network
+protocols.  The <b>x</b>-kernel supports the following two operations for
+manipulating message fragments:
+<P>
+<blockquote>  void msgBreak(Msg *original_message, Msg *fragment_message, int length)<BR> 
+<BR> 
+ void msgJoin(Msg *new_message, Msg *fragment1, Msg *fragment2)
+</blockquote>
+<P>
+ The first operation creates a pair of messages
+by breaking  length bytes off the front of the 
+original_message and placing them in  fragment_message.
+After the operation returns,  original_message contains the
+sequence of bytes that remain after  length bytes are removed.
+The second operation attaches  fragment1 to the front of 
+fragment2, producing  new_message.  The arguments to 
+msgJoin need not refer to distinct messages. One common use of 
+msgJoin is to attach a fragment to the end of a larger message, in
+which case the first two arguments are the same (the larger message)
+and the third argument is the fragment.  These two operations are
+illustrated in Figures <A HREF="node11.html#break">9</A> and <A HREF="node11.html#join">10</A>.
+<P>
+<P><A NAME=344>&#160;</A><A NAME=break>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img9.gif">
+<BR><STRONG>Figure 9:</STRONG> Effects of msgBreak operation.<BR>
+<P>
+<P>
+<P><A NAME=349>&#160;</A><A NAME=join>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img10.gif">
+<BR><STRONG>Figure 10:</STRONG> Effects of msgJoin operation.<BR>
+<P><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

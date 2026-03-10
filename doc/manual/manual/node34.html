@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Synchronization Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Synchronization Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html958 HREF="node35.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html956 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html950 HREF="node33.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html960 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html961 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html959 HREF="node35.html"> Delay</A>
+<B>Up:</B> <A NAME=tex2html957 HREF="node32.html"> Thread Library</A>
+<B> Previous:</B> <A NAME=tex2html951 HREF="node33.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00082000000000000000> Synchronization Operations</A></H2>
+<A NAME=sync_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION00082100000000000000> semInit</A></H3>
+<A NAME=semInit>&#160;</A>
+<A NAME=1128></A>
+<P>
+Initializes semaphore sem with a count of count.
+Semaphores in the kernel are normally allocated statically (i.e.,
+Semaphore x;) and must be initialized (semInit(&amp;x, 1);)
+before they are used.
+<P>
+<P>
+void semInit(Semaphore *sem, int count)
+<P>
+<H3><A NAME=SECTION00082200000000000000> semWait</A></H3>
+<A NAME=semWait>&#160;</A>
+<A NAME=1136></A>
+<P>
+Increments the use count for the semaphore.  The current thread will
+either acquire the semaphore sem or give up control until a
+semSignal is done by another thread and the scheduler runs.
+<P>
+<P>
+void semWait(Semaphore *sem)
+<P>
+<H3><A NAME=SECTION00082300000000000000> semSignal</A></H3>
+<A NAME=semSignal>&#160;</A>
+<A NAME=1142></A>
+<P>
+The current thread decrements the use count for semaphore sem.
+The current thread continues executing.  Note that if multiple threads
+are blocked on the semaphore, there is no policy about which thread
+will be awakened by the semSignal.
+<P>
+<P>
+void semSignal(Semaphore *sem)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Type Definitions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Type Definitions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2633 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2631 HREF="node148.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2625 HREF="node148.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2635 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2636 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2634 HREF="node150.html"> Operations</A>
+<B>Up:</B> <A NAME=tex2html2632 HREF="node148.html"> Data-Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html2626 HREF="node148.html"> Data-Trace Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000101000000000000000> Type Definitions</A></H2>
+<A NAME=datatrace_type_defs>&#160;</A>
+<P>
+The data tracing facility defines three data structures: <tt>
+  dt</tt> is
+the main object associated with a trace (it manages the trace buffers
+and output file); <tt>
+  dthdr</tt> keeps track of the numbers and sizes of
+trace buffers written to the output file; and <tt>
+  dtpost</tt> manages the
+postamble list (postamble buffers are written to the trace file after
+the trace has completed).
+<P>
+<tt>
+<P>
+<PRE><TT> 
+		typedef struct dt_object_struct {
+<P>
+				char                      		*buffer;
+<P>
+				char                      		*current;
+<P>
+				char                      		*last;
+<P>
+				char                      		*traceName;
+<P>
+				int                       		fileSize;
+<P>
+				dthdr                     		fileHdr;
+<P>
+				dtpost                    		*post;
+<P>
+				int                       		numPost;
+<P>
+				dtCloseFunc               		closeFunc;
+<P>
+				void                      		*closeArg;
+<P>
+				struct dt_object_struct 		*next;
+<P>
+		} dt;
+<P>
+		typedef struct dt_filehdr_struct {
+<P>
+				int 		version;
+<P>
+				int 		bufferSize;
+<P>
+				int 		numberBuffers;
+<P>
+				int 		lastBufferIdx;
+<P>
+				int 		lastBufferSize;
+<P>
+		} dthdr;
+<P>
+		typedef struct dt_postamble_struct {
+<P>
+				char                         		*buffer;
+<P>
+				int                          		size;
+<P>
+				struct dt_postamble_struct 		*next;
+<P>
+		} dtpost;
+<P>
+</TT></PRE>
+</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

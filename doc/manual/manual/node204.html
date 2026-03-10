@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Standalone on Alpha</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Standalone on Alpha">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3339 HREF="node205.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3337 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3331 HREF="node203.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3341 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3342 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3340 HREF="node205.html"> Simulator</A>
+<B>Up:</B> <A NAME=tex2html3338 HREF="node201.html"> Examples</A>
+<B> Previous:</B> <A NAME=tex2html3332 HREF="node203.html"> User Level with </A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000136300000000000000> Standalone on Alpha</A></H3>
+<A NAME=sa_alpha>&#160;</A>
+<P>
+Directory <tt>
+  /usr/xkernel/stand_alone/build/Template/scout</tt>
+contains example files for constructing a standalone <i> x</i>-kernel
+  for the DEC
+Alpha.  All of the files in this directory are necessary to build a
+standalone <i> x</i>-kernel
+ , and must be copied to the build directory.
+<P>
+One major difference between the standalone <i> x</i>-kernel
+  and the others
+concerns the protocol table file.  During the standalone <i> x</i>-kernel
+  build
+phase, the protocol table file is converted to a C file, compiled, and
+linked into the kernel.  One ramification is that a change in the
+protocol table file requires the standalone <i> x</i>-kernel
+  to be rebuilt.  The
+<tt>
+  prottbl</tt> entry in <tt>
+  graph.comp</tt> is just a placeholder to
+remind you of this fact, and has no other meaning.
+<P>
+The Alpha ethernet driver is named LANCE, and is configured at the
+bottom of the protocol stack in <tt>
+  graph.comp</tt>.  In the ROM file,
+the <tt>
+  arp</tt> entries match IP to ethernet addresses for some of the
+University of Arizona's hosts, and the <tt>
+  dns</tt> entries match host
+names to IP addresses.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

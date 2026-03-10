@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html758 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html756 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html752 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html760 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html761 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html759 HREF="node19.html"> Participant Library</A>
+<B>Up:</B> <A NAME=tex2html757 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html753 HREF="node17.html"> Manipulation Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00044000000000000000> Usage Rules</A></H2>
+<A NAME=msg_usage>&#160;</A>
+<P>
+The x-kernel
+  coding conventions dictate that messages should be destroyed
+by the same entity that originally constructed them.  Thus, the
+ethernet driver is responsible for destroying messages after
+successfully delivering them upward, and the top-level protocols that
+interface to user functions should destroy messages that have been
+successfully delivered to their destination.
+<P>
+<A NAME=826></A>
+When a protocol passes a message to an adjacent protocol (via 
+xPush, xDemux, etc.) its view of the message becomes invalid.
+The contents of the message after such an operation depend on which
+lower headers were pushed onto it.  Should a protocol want to keep a
+reference to the message (e.g., so it can later retransmit it) it must
+explicitly save a copy using either the msgAssign or the 
+msgConstructCopy operation before passing the message on to another
+protocol.
+<P>
+Note that although a protocol which constructs a message invalidates
+its view of the message by performing a UPI operation involving that
+message, it is still responsible for destroying the message.
+<P>
+The stack ownership is a hidden variable in the message library
+implementation that affects whether or not storage is automatically
+allocated on msgPush operations.  The stack ownership is
+affected by several message library operations, particularly 
+msgAssign, msgJoin, msgPeek, and msgConstructCopy. The user
+is referred to the source code for the details of the ownership rules.
+<P>
+Message attributes passed between protocols should consist of
+exportable data, i.e., not pointers.  Adherence to this convention
+will ensure that the protocol can be in used in a multi-address space
+environment.
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

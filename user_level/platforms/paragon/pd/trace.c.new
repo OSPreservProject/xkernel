@@ -1,0 +1,101 @@
+/*
+ * trace.c
+ *
+ * x-kernel v3.3
+ *
+ * Copyright (c) 1993,1991,1990,1996  Arizona Board of Regents
+ *
+ * $Revision: 1.1 $
+ * $Date: 1996/11/22 15:48:40 $
+ */
+
+#include "platform.h"
+#include "xk_debug.h"
+#include "compose.h"
+#include "xk_semaphore.h"
+#include "idmap.h"
+
+int always_true(void);
+
+int always_true(void)
+{
+    return 1;
+}
+
+int (*trace_guard)(void) = always_true;
+
+#ifdef UNTRACEABLE_THREADS
+
+Map untraceable_threads;
+
+void
+make_thread_untraceable( void* thread )
+{
+    /*
+	xTraceLock();
+	fprintf(stderr,"thread 0x%x made untraceable\n",thread);
+	xTraceUnlock();
+    */
+    mapBind( untraceable_threads, thread, NULL );
+}
+
+void
+make_thread_traceable( void* thread )
+{
+    /*
+	xTraceLock();
+	fprintf(stderr,"thread 0x%x made traceable\n",thread);
+	xTraceUnlock();
+    */
+    mapRemoveKey( untraceable_threads, thread );
+}
+
+int
+thread_is_traceable( void* thread )
+{
+    int result;
+    result = ( mapResolve( untraceable_threads, thread, NULL ) == XK_FAILURE );
+    /*
+	xTraceLock();
+	fprintf(stderr,"thread 0x%x is %straceable\n",thread, (result)?"":"un");
+	xTraceUnlock();
+    */
+    return result;
+}
+
+#endif /* UNTRACEABLE_THREADS */
+
+#ifdef XK_TRACE_LOCKING
+static pthread_mutex_t trace_mutex;
+#endif
+
+void
+xTraceLock(void)
+{
+#ifdef XK_TRACE_LOCKING
+    pthread_mutex_lock(&trace_mutex);
+#endif
+}
+
+void
+xTraceUnlock(void)
+{
+#ifdef XK_TRACE_LOCKING
+    pthread_mutex_unlock(&trace_mutex);
+#endif
+}
+
+ 
+
+void
+xTraceInit(void)
+{
+#ifdef XK_TRACE_LOCKING
+    pthread_mutex_init(&trace_mutex,pthread_mutexattr_default);
+#endif
+#ifdef UNTRACEABLE_THREADS
+    untraceable_threads = mapCreate(113,sizeof(void*));
+#endif
+    initTraceLevels();
+}
+

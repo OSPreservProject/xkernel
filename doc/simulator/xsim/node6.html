@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The 
+  convert Entry</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The 
+  convert Entry">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html134 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html132 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html126 HREF="node5.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html136 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html135 HREF="node7.html"> The 
+  net Entry</A>
+<B>Up:</B> <A NAME=tex2html133 HREF="node4.html"> File 
+  xsim.data Specification</A>
+<B> Previous:</B> <A NAME=tex2html127 HREF="node5.html"> The 
+  set Entry</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00042000000000000000> The 
+  convert Entry</A></H2>
+<P>
+This command is useful when using a program to automate the process of
+creating large internetworks.  All hosts can be given the same
+arguments, and then the <tt>
+  convert</tt> command can be used to save
+traces for only a few hosts.  The format of the <tt>
+  convert</tt> entry
+is.
+<P>
+<PRE>convert &lt;var-name&gt; in &lt;obj-name&gt; to &lt;var-name&gt;;
+</PRE>
+<P>
+An example illustrates its use.
+<P>
+<PRE>    convert tcpTrace2 in h1n20 to tcpTrace1;
+</PRE>
+<P>
+This example specifies that the value of <tt>
+  tcpTrace1</tt> should be
+used in place of the value of <tt>
+  tcpTrace2</tt>, wherever the variable
+<tt>
+  tcpTrace2</tt> is encountered in the specified object.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

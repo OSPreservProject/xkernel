@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Time</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Time">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1122 HREF="node48.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1120 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1114 HREF="node46.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1124 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1125 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1123 HREF="node48.html"> Panic Conditions</A>
+<B>Up:</B> <A NAME=tex2html1121 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1115 HREF="node46.html"> Storage</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000112000000000000000> Time</A></H2>
+<A NAME=time>&#160;</A>
+<P>
+The x-kernel
+  uses a time structure that is the same as that of Unix.
+<P>
+<PRE><TT> 
+		typedef struct {
+<P>
+				long 		sec;
+<P>
+				long 		usec;
+<P>
+		} XTime;
+<P>
+</TT></PRE>
+<P>
+<A NAME=1405></A>
+<P>
+<H3><A NAME=SECTION000112100000000000000> xGetTime</A></H3>
+<A NAME=xGetTime>&#160;</A>
+<A NAME=1408></A>
+<P>
+Sets time to the current time of day.
+<P>
+<P>
+void xGetTime(XTime *time)
+<P>
+<H3><A NAME=SECTION000112200000000000000> xAddTime</A></H3>
+<A NAME=xAddTime>&#160;</A>
+<A NAME=1413></A>
+<P>
+Sets result to the sum of time_1 and time_2.
+Assumes time_1 and time_2 are in standard time format
+(i.e., does not check for integer overflow of the usec value).
+<P>
+<P>
+void xAddTime(XTime *result, XTime time_1, XTime time_2)
+<P>
+<H3><A NAME=SECTION000112300000000000000> xSubTime</A></H3>
+<A NAME=xSubTime>&#160;</A>
+<A NAME=1422></A>
+<P>
+Sets result to the difference of time_1 and 
+time_2.  The resulting value may be negative.
+<P>
+<P>
+void xSubTime(XTime *result, XTime time_1, XTime time_2)
+<P>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

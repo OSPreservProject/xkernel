@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Other Things to Try</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Other Things to Try">
+<meta name="keywords" value="begin">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html37 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html35 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html29 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>         <BR>
+<B> Next:</B> <A NAME=tex2html38 HREF="node4.html">References</A>
+<B>Up:</B> <A NAME=tex2html36 HREF="begin.html">Getting Started with the </A>
+<B> Previous:</B> <A NAME=tex2html30 HREF="node2.html"> Troubleshooting</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00030000000000000000> Other Things to Try</A></H1>
+<P>
+Now that you are able to build a vanilla system, you can start
+experimenting with different optional configurations. The following
+gives a list of things you might try. Consult the Programmer's Manual
+for more information on each item.
+<P>
+<UL><LI> Edit <tt>graph.comp</tt> in your build directory by adding the
+string
+<blockquote> <tt>trace=TR_MAJOR_EVENTS</tt>
+</blockquote>
+to the end of each of the following four lines
+<blockquote> <tt>name=eth protocols=simeth;</tt><BR>
+<tt>name=arp protocols=eth;</tt><BR>
+<tt>name=ip protocols=vnet;</tt><BR>
+<tt>name=tcp protocols=ip;</tt>
+</blockquote>
+For example, the first line would become
+<blockquote> <tt>name=eth protocols=simeth trace=TR_MAJOR_EVENTS;</tt>
+</blockquote>
+Similarly with the other lines. Once this edit is done, repeat steps 9
+and 10 from above. This change will increase the amount of tracing
+information that is output when the <i>x</i>-kernel  runs. This output will now
+include events from TCP, IP, ARP, and the Ethernet driver (ETH). To
+see an even greater level of trace detail, change <tt>
+TR_MAJOR_EVENTS</tt> to <tt>TR_FUNCTIONAL_TRACE</tt> in each of the
+above lines, and repeat steps 8 and 9 again.
+<P>
+<LI> Edit the <tt>Makefile</tt> in your build directory by commenting
+out the line
+<blockquote> <tt>HOWTOCOMPILE = DEBUG</tt>
+</blockquote>
+and un-commenting the line
+<blockquote> <tt>#HOWTOCOMPILE = OPTIMIZE</tt>
+</blockquote>
+Then repeat steps 9 and 10 from above. (You will also need to repeat
+step 8 if this is the first time the <i>x</i>-kernel  has been built in
+<tt>OPTIMIZE</tt> mode on this platform.) This will build an optimized version
+of the <i>x</i>-kernel  that does not include the trace statements that generated
+much of the output you saw before. Typically, you want to run the
+<i>x</i>-kernel  in OPTIMIZED mode when you care about the performance
+measurements it generates.
+<P>
+<LI> Edit <tt>graph.comp</tt> to include a different set of protocols.
+For example, instead of configuring TCP into your kernel, you could
+configure in UDP. This is done by replacing the lines
+<blockquote> <tt>name=tcp protocols=ip;</tt><BR>
+<tt>name=tcptest protocols=tcp;</tt>
+</blockquote>
+with the lines
+<blockquote> <tt>name=udp protocols=ip;</tt><BR>
+<tt>name=udptest protocols=udp;</tt>
+</blockquote>
+Then repeat steps 9 and 10 from above. You can also play with OPTIMIZE
+versus DEBUG mode, as well as the trace level while in DEBUG mode.
+<P>
+<P>Note that <tt>/usr/xkernel/user_level/build/Template</tt>
+contains various <tt>example_*</tt> subdirectories, each of which
+contains configuration files for various protocol stacks you can
+try. For example, try running an RPC protocol stack, or the MSP or SWP
+protocols.
+<P>
+<LI> Repeat the entire process---steps 2 through 10---for some other
+Unix platform, for example, Linux on x86s rather than Solaris on
+Sparc.
+<P>
+<LI> Implement a new protocol, and then configure an instance of
+the <i>x</i>-kernel  that tests this new protocol. The best way to get started on
+this process is to copy an existing protocol into your build
+directory, and then edit this protocol to implement the desired
+functionality.  We recommend protocol ASP as a template for doing this
+because it is so simple.  ASP is implemented by the three files in
+<tt>/usr/xkernel/protocols/asp/asp.c</tt>, 
+<tt>/usr/xkernel/protocols/asp/asp_internal.h</tt>, and 
+<tt>/usr/xkernel/include/prot/asp.h</tt>. (Copy all three of these files to
+your build directory, and change their names to reflect the name of
+your protocol.) You will also need a test protocol that sits on top of
+your new protocol; we recommend <tt>
+/usr/xkernel/protocols/test/asptest.c</tt> for this purpose. Finally, you
+will need to edit <tt>graph.comp</tt> to configure your new protocol
+into the <i>x</i>-kernel .
+<P>
+<P>
+Of course, the hard work is to write the <i>x</i>-kernel  code that implements
+the desired functionality. You will need to study the <i>x</i>-kernel 
+Programmer's Manual [<A HREF="node4.html#ProgMan_33">1</A>] and Tutorial [<A HREF="node4.html#Tutorial">2</A>] to
+help you with this task.  It will be especially helpful to study
+protocol ASP, which is described in detail in the Tutorial.  We
+recommend you start with something simple, like changing the header
+format.
+</UL><BR> <HR><A NAME=tex2html37 HREF="node4.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html35 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html29 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>         <BR>
+<B> Next:</B> <A NAME=tex2html38 HREF="node4.html">References</A>
+<B>Up:</B> <A NAME=tex2html36 HREF="begin.html">Getting Started with the </A>
+<B> Previous:</B> <A NAME=tex2html30 HREF="node2.html"> Troubleshooting</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Sat Jul  5 10:50:07 MST 1997</I>
+</ADDRESS>
+</BODY>

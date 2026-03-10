@@ -1,0 +1,194 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Graph Manipulation Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Graph Manipulation Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html662 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html660 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html654 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html664 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html665 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html663 HREF="node11.html"> Utility Operations</A>
+<B>Up:</B> <A NAME=tex2html661 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html655 HREF="node9.html"> Protocol and Session </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00033000000000000000> Graph Manipulation Operations</A></H2>
+<A NAME=graph_manip_ops>&#160;</A>
+<P>
+Unlike the previous set of operations, which protocols and sessions
+invoke on each other to open/close connections and to send/receive
+messages, the operations defined in this section actually manipulate
+the protocol and session graphs; i.e., create nodes and edges.  These
+operations are either called by the x-kernel
+  at start-up time to create
+and link together protocol objects, or by protocols at runtime to create
+and link together session objects.
+<P>
+<H3><A NAME=SECTION00033100000000000000> xCreateProtl</A></H3>
+<A NAME=xCreateProtl>&#160;</A>
+<A NAME=364></A>
+<P>
+Called during system start-up for each protocol in the graph.  The
+function func is called to initialize a protocol object.  This
+function must have a well-known name derived from the concatenation of
+the protocol name and the string ``_init'' (e.g., 
+udp_init).  This initialization function generally allocates and
+initializes the protocol state and fills in the interface function
+pointers.  Because function pointers are initialized to null functions
+before func is called, only those functions actually used by
+the protocol need be defined.
+<P>
+The use of xCreateProtl outside of initialization---for
+example, to dynamically load new protocols---is not supported at this
+time.
+<P>
+<PRE><TT> 
+Protl xCreateProtl(ProtlInitFunc func, char *name, char *instName, int *traceVar,
+<P>
+		int downc, Protl *downv)
+<P>
+</TT></PRE>
+<P>
+typedef void (*ProtlInitFunc)(Protl self)
+<P>
+<H3><A NAME=SECTION00033200000000000000> xCreateSessn</A></H3>
+<A NAME=xCreateSessn>&#160;</A>
+<A NAME=375></A>
+<P>
+Called by protocol llp to create a session that will handle
+data associated with a common source/destination pair.  Usually called
+in response to an xOpen call, or because data has arrived with
+participants that match a previous xOpenEnable call.  By
+convention, a protocol will only create one session at a time for a
+source/destination pair, even if there have been multiple 
+xOpenEnable's that would match incoming data.
+<P>
+The session is initialized using information found in protocols 
+hlp, hlpType and llp.  The new session's up pointer 
+is set to hlp (this is where upward-bound messages through this
+session will be delivered).  The count downc indicates how many
+lower level sessions this session will use.  An array of lower
+sessions themselves is passed as downv.  Sessions which use no
+lower sessions may pass zero for downc and NULL for 
+downv. The initialization function pointer func may be null;
+otherwise this function should fill in the interface function pointers
+in the Sessn structure.  These pointers are initialized to
+default (usually null) functions by the system initialization code.
+<P>
+<P>
+<PRE><TT> 
+Sessn xCreateSessn(SessnInitFunc func, Protl hlp, Protl hlpType, Protl llp,
+<P>
+		int downc, Sessn *downv)
+<P>
+</TT></PRE>
+<P>
+typedef void (*SessnInitFunc)(Sessn self)
+<P>
+<H3><A NAME=SECTION00033300000000000000> xDestroySessn</A></H3>
+<A NAME=xDestroySessn>&#160;</A>
+<A NAME=395></A>
+<P>
+Destroys session objects.  It is the inverse of xCreateSessn.
+Storage for session is freed, and if the state pointer of 
+session is non-null, it is also freed.
+<P>
+<P>
+XkReturn xDestroySessn(Sessn session)
+<P>
+<P>
+<H3><A NAME=SECTION00033400000000000000> xGetProtlByName</A></H3>
+<A NAME=xGetProtlByName>&#160;</A>
+<A NAME=402></A>
+<P>
+Returns a capability for (pointer to) a protocol object given its
+mnemonic name.  See the discussion of graph.comp in
+Section <A HREF="node58.html#config">12</A>.
+<P>
+<P>
+Protl xGetProtlByName(char *name)
+<P>
+<H3><A NAME=SECTION00033500000000000000> xSetSessnDown</A></H3>
+<A NAME=xSetSessnDown>&#160;</A>
+<A NAME=408></A>
+<P>
+Sets the indexth member of self's down vector to be
+session.  It increments the Sessn field numdown
+as a side effect.
+<P>
+<P>
+XkReturn xSetSessnDown(Sessn self, int index, Sessn session)
+<P>
+<H3><A NAME=SECTION00033600000000000000> xGetProtlDown</A></H3>
+<A NAME=xGetProtlDown>&#160;</A>
+<A NAME=417></A>
+<P>
+Returns the indexth member of self's down vector.
+Returns ERR_PROTL if the index is larger than the down vector.
+<P>
+<P>
+Protl xGetProtlDown(Protl self, int index)
+<P>
+<H3><A NAME=SECTION00033700000000000000> xGetSessnDown</A></H3>
+<A NAME=xGetSessnDown>&#160;</A>
+<A NAME=424></A>
+<P>
+Returns the indexth member of self's down vector.
+Returns ERR_SESSN if the index is larger than the down vector.
+<P>
+<P>
+Sessn xGetSessnDown(Sessn self, int index)
+<P>
+<H3><A NAME=SECTION00033800000000000000> xMyProtl</A></H3>
+<A NAME=xMyProtl>&#160;</A>
+<A NAME=431></A>
+<P>
+Returns the myprotl pointer of self.
+<P>
+<P>
+Protl xMyProtl(Sessn self)
+<P>
+<H3><A NAME=SECTION00033900000000000000> xSetUp</A></H3>
+<A NAME=xSetUp>&#160;</A>
+<A NAME=437></A>
+<P>
+Resets the up pointer of session to hlp.  The up
+pointer of a session is initialized in xCreateSessn, so 
+xSetUp is only used for extraordinary manipulation of the session
+graph.
+<P>
+<P>
+void xSetUp(Sessn session, Protl hlp)
+<P>
+<H3><A NAME=SECTION000331000000000000000> xGetUp</A></H3>
+<A NAME=xGetUp>&#160;</A>
+<A NAME=446></A>
+<P>
+Returns the up pointer of session.
+<P>
+<P>
+Protl xGetUp(Sessn session)
+<P>
+<H3><A NAME=SECTION000331100000000000000> xHlpType</A></H3>
+<A NAME=xHlpType>&#160;</A>
+<A NAME=451></A>
+<P>
+Returns the hlpType argument that was used to create 
+session.
+<P>
+<P>
+Protl xHlpType(Sessn session)
+<P>
+<BR> <HR><A NAME=tex2html662 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html660 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html654 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html664 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html665 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html663 HREF="node11.html"> Utility Operations</A>
+<B>Up:</B> <A NAME=tex2html661 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html655 HREF="node9.html"> Protocol and Session </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1068 HREF="node44.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1066 HREF="node41.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1060 HREF="node42.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1070 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1071 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1069 HREF="node44.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html1067 HREF="node41.html"> Data-Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html1061 HREF="node42.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000102000000000000000> Operations</A></H2>
+<A NAME=datatrace_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION000102100000000000000> dtCreateTraceObj</A></H3>
+<A NAME=dtCreateTraceObj>&#160;</A>
+<A NAME=1296></A>
+<P>
+Creates and initializes a trace object with name traceName.
+The traceName and instName fields are also used to
+create the name of the trace output file.  If instName is NULL,
+the output file is ``traceName.dt''; otherwise, it is 
+``traceName_instName.dt'' (substituting the appropriate values 
+for the variable names).
+<P>
+The logsize parameter specifies the size of the trace buffer in
+bytes, and fileSize states the maximum length of the trace file
+in terms of trace buffers (e.g., logsize = 10000 and 
+fileSize = 3 means a trace buffer of approximately 10KB and a maximum
+trace file size of 30KB).
+<P>
+<P>
+dt *dtCreateTraceObj(char *traceName, char *instName, int logsize, int fileSize)
+<P>
+Note that both the trace buffer and trace file are circular.  When the
+trace buffer is full, it will be flushed to disk; when the trace file
+is full, the next trace buffer written will overwrite the first one in
+the file.
+<P>
+A list of all trace objects created by any protocol is maintained by
+the datatrace tool.  The newly created trace object is put at the end
+of this list.
+<P>
+<H3><A NAME=SECTION000102200000000000000> dtTrace</A></H3>
+<A NAME=dtTrace>&#160;</A>
+<A NAME=1310></A>
+<P>
+The dtTrace<b>n</b> macros take <b>n</b> arguments in addition to a
+pointer to a dt object.  The effect of all of them is to save
+the trace variables given as arguments to the trace buffer, and
+advance the buffer pointer.  When the trace buffer becomes full, it is
+flushed to disk and the buffer pointer is reset to the start of the
+trace buffer.
+<P>
+<P>
+void dtTrace<b>n</b>(dt *dtobj, args,...)
+<P>
+<H3><A NAME=SECTION000102300000000000000> dtTraceBuf</A></H3>
+<A NAME=dtTraceBuf>&#160;</A>
+<A NAME=1316></A>
+<P>
+The dtTraceBuf macro can be used instead of dtTrace<b>n</b>.
+It copies a single buffer, pointed to by buf and of length
+len, to the trace buffer, and advances the buffer pointer.
+When the trace buffer becomes full, it is flushed to disk and the
+buffer pointer is reset to the start of the trace buffer.
+<P>
+<P>
+dtTraceBuf(dt *dtobj, char *buf, int len)
+<P>
+<H3><A NAME=SECTION000102400000000000000> dtFlushTraceObj</A></H3>
+<A NAME=dtFlushTraceObj>&#160;</A>
+<A NAME=1324></A>
+<P>
+Flushes the data in the buffers to the data file.  Also flushes the
+postamble data if flush_post is non-zero.
+<P>
+<P>
+void dtFlushTraceObj(dt *dtobj, int flush_post)
+<P>
+<H3><A NAME=SECTION000102500000000000000> dtRegisterCloseFunc</A></H3>
+<A NAME=dtRegisterCloseFunc>&#160;</A>
+<A NAME=1329></A>
+<P>
+Associate closefunc with trace object dtobj.  Function
+closefunc is invoked with argument closearg when 
+dtClose() is called.
+<P>
+<P>
+void dtRegisterCloseFunc(dt *dtobj, dtCloseFunc closefunc, void *closearg)
+<P>
+<H3><A NAME=SECTION000102600000000000000> dtClose</A></H3>
+<A NAME=dtClose>&#160;</A>
+<A NAME=1338></A>
+<P>
+This function first calls the function registered with dtobj by
+dtRegisterCloseFunc(), if there is one.  It then removes the
+trace object from the trace object list, flushes the trace buffer to
+disk, and frees all storage associated with the object.
+<P>
+<P>
+void dtClose(dt *dtobj)
+<P>
+<H3><A NAME=SECTION000102700000000000000> dtCloseAll</A></H3>
+<A NAME=dtCloseAll>&#160;</A>
+<A NAME=1344></A>
+<P>
+Invokes dtClose() on all trace objects.  This function should
+be called at the end of the program.
+<P>
+<P>
+void dtCloseAll()
+<P>
+<H3><A NAME=SECTION000102800000000000000> dtAppendPostAmble</A></H3>
+<A NAME=dtAppendPostAmble>&#160;</A>
+<A NAME=1349></A>
+<P>
+Adds a buffer to the trace object dtobj, which is flushed to
+the end of the file when dtClose() is called.  Assumes that the
+buffer has been preallocated.  The buffer is placed at the end of the
+postamble list.
+<P>
+<P>
+XkReturn dtAppendPostAmble(dt *dtobj, char *buffer, int size)
+<P>
+<H3><A NAME=SECTION000102900000000000000> dtInsertPostAmble</A></H3>
+<A NAME=dtInsertPostAmble>&#160;</A>
+<A NAME=1355></A>
+<P>
+Adds a buffer to the trace object dtobj, which is flushed to
+the end of the file when dtClose() is called.  Assumes that the
+buffer has been preallocated.  The buffer is placed at the beginning
+of the postamble list.
+<P>
+<P>
+XkReturn dtInsertPostAmble(dt *dtobj, char *buffer, int size)
+<P>
+<H3><A NAME=SECTION0001021000000000000000> dtPostAmbleLocation</A></H3>
+<A NAME=dtPostAmbleLocation>&#160;</A>
+<A NAME=1361></A>
+<P>
+Returns the offset from the beginning of the file to the beginning of
+the postamble information.
+<P>
+<P>
+long dtPostAmbleLocation(dthdr *FileHdr)
+<P>
+<H3><A NAME=SECTION0001021100000000000000> dtGetTraceObj</A></H3>
+<A NAME=dtGetTraceObj>&#160;</A>
+<A NAME=1365></A>
+<P>
+Returns the trace object that was created with name traceName.
+<P>
+<P>
+dt *dtGetTraceObj(char *traceName)
+<P>
+<H3><A NAME=SECTION0001021200000000000000> dtGetTopTraceObj</A></H3>
+<A NAME=dtGetTopTraceObj>&#160;</A>
+<A NAME=1370></A>
+<P>
+Returns the first trace objects in the list of trace objects.  
+<P>
+<P>
+dt *dtGetTopTraceObj()
+<P>
+<H3><A NAME=SECTION0001021300000000000000> dtLoadXObjRomOpts</A></H3>
+<A NAME=dtLoadXObjRomOpts>&#160;</A>
+<A NAME=1374></A>
+<P>
+This routine would typically be called in a protocol's initialization
+routine, if the protocol supports tracing.  See Section <A HREF="node44.html#dtUsage">9.3</A>
+for more information.
+<P>
+<P>
+void dtLoadXObjRomOpts(Protl prot)
+<P>
+<BR> <HR><A NAME=tex2html1068 HREF="node44.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1066 HREF="node41.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1060 HREF="node42.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1070 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1071 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1069 HREF="node44.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html1067 HREF="node41.html"> Data-Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html1061 HREF="node42.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

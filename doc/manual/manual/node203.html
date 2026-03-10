@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> User Level with NIT</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" User Level with NIT">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3327 HREF="node204.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3325 HREF="node201.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3319 HREF="node202.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3329 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3330 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3328 HREF="node204.html"> Standalone on Alpha</A>
+<B>Up:</B> <A NAME=tex2html3326 HREF="node201.html"> Examples</A>
+<B> Previous:</B> <A NAME=tex2html3320 HREF="node202.html"> User-Level with Simulated </A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000136200000000000000> User Level with NIT</A></H3>
+<A NAME=ul_nit>&#160;</A>
+<P>
+The NIT packet filter is a SunOS 4.x facility that provides a means of
+directly accessing the network from user space.  Typically, root
+privilege is required to use NIT.
+<P>
+Directory <tt>
+  /usr/xkernel/user_level/build/Template/example2</tt>
+contains example configuration files for building and running such a
+kernel.  The <tt>
+  graph.comp</tt> file specifies two protocol tables: the
+default <tt>
+  prottbl.nonstd</tt>, and the <tt>
+  prottbl.local</tt> file found
+in this directory.  File <tt>
+  prottbl.nonstd</tt> is included so that all
+protocols (most importantly, IP) are assigned nonstandard protocol
+numbers; this prevents messages designated for the <i> x</i>-kernel
+  from being
+acted upon by the machine's native protocol stack, and vice versa.
+<P>
+The <tt>
+  nit</tt> option in the ROM file is used to control NIT's packet
+filtering capabilities.  The option in the example ROM instructs NIT
+not to deliver any normal IP packets (identified by value x0800) to
+higher layers in the protocol stack, thus allowing the <i> x</i>-kernel
+  to
+process only relevant packets (i.e., with value x3900, the ``fake'' IP
+number assigned in <tt>
+  prottbl.nonstd</tt>).  Note that when NIT
+``drops'' a packet, only a copy is discarded, not the packet itself.
+If an IP packet arrives belonging to a Unix socket connection on the
+machine, it will be received normally by the OS kernel, despite the
+actions of NIT.
+<P>
+The other entries in the ROM file are used by the ARP protocol to
+resolve IP addresses to hardware addresses.  The <tt>
+  arp</tt> entries
+contain the IP and Ethernet addresses for the hosts on which the <i> x</i>-kernel
+ 
+will be run.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

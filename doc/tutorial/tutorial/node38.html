@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Purely Synchronous Protocol</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Purely Synchronous Protocol">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html528 HREF="node39.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html526 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html520 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html530 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html529 HREF="node39.html"> Virtual Protocols</A>
+<B>Up:</B> <A NAME=tex2html527 HREF="node34.html"> More Example Protocols</A>
+<B> Previous:</B> <A NAME=tex2html521 HREF="node37.html"> SynchronyTimeouts, and </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000104000000000000000> Purely Synchronous Protocol</A></H2>
+<A NAME=secselect>&#160;</A>
+<P>
+We next show a purely sychronous protocol, called SELECT, that is
+typically configured on top of CHAN. SELECT's job is to dispatch
+request messages to the appropriate procedure.  What this means is
+that on the client side, SELECT is given a procedure number that the
+client wants to invoke, puts this number it its header, and invokes a
+lower level request/reply protocol like CHAN. When this invocation
+returns, SELECT merely lets the return pass on through to the client;
+it has no real demultiplexing work to do.  On the server side, SELECT
+uses the procedure number it finds in its header to select the right
+local procedure to invoke. When this procedure returns, SELECT simply
+returns to the low-level protocol that just invoked it.
+<P>
+The <b>x</b>-kernel code for  selectCall and  selectCallPop is
+given below.  Notice that SELECT is like CHAN in that it is
+asymmetric---each session is either a client session or a server
+session.  Unlike CHAN, however, SELECT exports the synchronous
+interface to both higher-level protocols ( xCall) and
+lower-level protocols ( xCallDemux and  xCallPop).
+<P>
+<PRE>static XkReturn
+selectCall(Sessn self, Msg *msg, Msg *rmsg)
+{
+    SelectState *state = (SelectState *)self-&gt;state;
+    char        *buf;
+
+    buf = msgPush(msg, HLEN);
+    select_hdr_store(state-&gt;hdr, buf, HLEN);
+    return xCall(xGetDown(self, 0), msg, rmsg);
+}
+
+static XkReturn
+selectCallPop(Sessn s, Sessn lls, Msg *msg, Msg *rmsg, void *inHdr)
+{
+    return xCallDemux(xGetUp(s), s, msg, rmsg);
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> UDP</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" UDP">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1640 HREF="node89.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1638 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1632 HREF="node87.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1642 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1643 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1641 HREF="node89.html"> VCHAN</A>
+<B>Up:</B> <A NAME=tex2html1639 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1633 HREF="node87.html"> TEST</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001716000000000000000> UDP</A></H2>
+<P>
+<A NAME=2711></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+UDP (User Datagram Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+J. Postel. <i>User Datagram Protocol</i>. Request for Comments 
+768, USC Information Sciences Institute, Marina del Ray, Calif., Aug. 1980.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+UDP is a trivial protocol that dispatches messages that arrive 
+at the host to a process running on the host.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+UDP is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+UDP removes a pointer to a long (the UDP port number) from the
+participant stack.  UDP ports must be less than 0x10000.  
+If the local participant is missing, or if the
+local protocol number is ANY_PORT, UDP will select an unused local
+port.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>UDP_ENABLE_CHECKSUM:</tt>
+<DD>
+Cause the session to use checksums on its outgoing packets.  
+(session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>UDP_DISABLE_CHECKSUM:</tt>
+<DD>
+Cause the session to not use checksums on its outgoing packets.
+(session only) 
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>UDP_GETFREEPORTNUM:</tt>
+<DD>
+Returns an unused UDP port number.  This port number will not be given
+out to subsequent UDP_GETFREEPORTNUM calls until it is released with
+UDP_RELEASEPORTNUM.  This allows an opener to separate reservation of
+free ports from the actual open operation, if desired.
+(protocol only) 
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> long
+<P>
+ </DL>
+<P>
+<DT><tt>UDP_RELEASEPORTNUM:</tt>
+<DD>
+Releases a UDP portnumber previously acquired with UDP_GETFREEPORTNUM.
+(protocol only)
+<DL ><DT>Input:
+<DD> long
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+<tt>name=udp protocols=ip;</tt>
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Larry Peterson and Sean O'Malley
+
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

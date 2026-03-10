@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Delay</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Delay">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2431 HREF="node135.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2429 HREF="node128.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2423 HREF="node133.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2433 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2434 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2432 HREF="node135.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html2430 HREF="node128.html"> Thread Library</A>
+<B> Previous:</B> <A NAME=tex2html2424 HREF="node133.html"> semSignal</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00083000000000000000> Delay</A></H2>
+<A NAME=Delay>&#160;</A>
+<A NAME=1191>&#160;</A>
+<P>
+Delays the current thread for at least <tt>
+  msec</tt> milliseconds.  This
+is not a thread primitive, but a library routine built on top of <tt>
+<P>
+semWait</tt>/<tt>
+  semSignal</tt>.  Note that the argument is in milliseconds,
+while the time argument to <tt>
+  evSchedule</tt>
+(Section <A HREF="node105.html#evSchedule">5.2.1</A>) is in microseconds.
+<P>
+<P>
+<tt>
+  void Delay(int msec)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

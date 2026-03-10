@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ROM Files</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ROM Files">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3277 HREF="node200.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3275 HREF="node194.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3269 HREF="node198.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3279 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3280 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3278 HREF="node200.html"> Build Procedure</A>
+<B>Up:</B> <A NAME=tex2html3276 HREF="node194.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3270 HREF="node198.html"> ROM options</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000134000000000000000> ROM Files</A></H2>
+<A NAME=rom_files>&#160;</A>
+<P>
+ROM files allow specification of runtime options for protocols and
+various subsystems.  When a protocol instance or <i> x</i>-kernel
+  subsystem
+initializes, it typically scans a list of user-provided options in the
+ROM file to see if it should adjust its default parameters for that
+particular instantiation.  ROM options are used for a variety of
+purposes, such as providing initial values for databases, specifying
+numbers of network shepherd threads, and providing IP gateway
+information.
+<P>
+Each ROM file entry consists of a single line.  The first field in
+each line specifies the particular protocol or subsystem that should
+interpret that line.  The rest of the fields are specific to that
+particular protocol or subsystem.  Comments can be added following a
+<tt>
+  #</tt>.  For example, given the following ROM file:
+<P>
+<PRE>      #
+      # Example ROM file
+      #
+
+      simeth port 1234
+
+      arp 192.12.69.49 192.12.69.1 1234
+      arp 192.12.69.45 192.12.69.1 9876
+
+      prottbl /usr/xkernel/etc/prottbl.nonstd
+</PRE>
+<P>
+the SIMETH protocol will interpret the first line, the ARP protocol
+will interpret the second and third lines, and the protocol table
+subsystem will interpret the last line.
+<P>
+The exact method for indicating where the <i> x</i>-kernel
+  should find its ROM
+files is specific to the individual platforms and is documented for
+each platform in Section <A HREF="node201.html#config_examp">12.6</A>.
+<P>
+Protocols that provide ROM file configurable options will describe the
+format of these options in their man pages in Appendix <A HREF="node216.html#prot_specs">A</A>.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

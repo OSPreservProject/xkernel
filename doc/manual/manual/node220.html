@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Scout (Alpha standalone)</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Scout (Alpha standalone)">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3535 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3533 HREF="node217.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3529 HREF="node219.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3537 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3538 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3536 HREF="node221.html">Index</A>
+<B>Up:</B> <A NAME=tex2html3534 HREF="node217.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html3530 HREF="node219.html"> Irix</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000183000000000000000> Scout (Alpha standalone)</A></H2>
+<A NAME=scout>&#160;</A>
+<P>
+LANCELANCE (Scout in-kernel lance ethernet driver)
+<A NAME=3595>&#160;</A>
+<P>
+<H5><b> SYNOPSIS</H5></b><BR>
+<P>
+LANCE is a Scout in-kernel ethernet driver.  It is based on the LANCE
+driver for the Mach 3 kernel.
+<P>
+Each instantiation of LANCE is associated with a single ethernet
+device.
+<P>
+<H5><b> REALM</H5></b><BR>
+<P>
+LANCE is in the ASYNC realm, supporting the ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> PARTICIPANTS</H5></b><BR>
+<P>
+LANCE supports the ethernet driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b> EXTERNAL INTERFACE</H5></b><BR>
+<P>
+LANCE supports the ethernet driver interface
+described in the ETH appendix.
+<P>
+<H5><b> CONFIGURATION</H5></b><BR>
+<P>
+LANCE requires no lower protocol.  The instance name should correspond
+to the name of the device controlled by that particular instantiation.
+E.g.,
+<P>
+<P>
+<P>
+<tt> name=lance/ln0;</tt>
+<P>
+<P>
+<P>
+ for lance device ln0.
+<P>
+<H5><b> AUTHORS</H5></b><BR>
+<P>
+ David Mosberger-Tang, Richard Schroeppel, Hilarie Orman 
+(modifications to Mach kernel source distribution)
+<P>
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

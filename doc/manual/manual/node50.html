@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Checksum</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Checksum">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1158 HREF="node51.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1156 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1150 HREF="node49.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1160 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1161 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1159 HREF="node51.html"> Strings to Hosts</A>
+<B>Up:</B> <A NAME=tex2html1157 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1151 HREF="node49.html"> Byte Order: ntohs</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000115000000000000000> Checksum</A></H2>
+<A NAME=checksum>&#160;</A>
+<A NAME=1452></A>
+<P>
+<H3><A NAME=SECTION000115100000000000000> inCkSum</A></H3>
+<A NAME=inCkSum>&#160;</A>
+<A NAME=1455></A>
+<P>
+Calculates a 16-bit 1's complement checksum over buffer (of
+length length) and message, returning the bit complement
+of the sum.  length should be even and the buffer must be
+aligned on a 16-bit boundary.  length may be zero.
+<P>
+<P>
+u_short inCkSum(Msg *message, u_short *buffer, int length)
+<P>
+<H3><A NAME=SECTION000115200000000000000> ocsum</A></H3>
+<A NAME=ocsum>&#160;</A>
+<A NAME=1464></A>
+<P>
+Returns the 1's complement sum of the count 16-bit words
+pointed to by hdr, which must be aligned on a 16-bit boundary.
+<P>
+<P>
+u_short ocsum(u_short *hdr, int count)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

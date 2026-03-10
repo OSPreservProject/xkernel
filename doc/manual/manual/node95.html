@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ETHPKT</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ETHPKT">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1727 HREF="node96.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1725 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1719 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1729 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1730 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1728 HREF="node96.html"> IRIXETH</A>
+<B>Up:</B> <A NAME=tex2html1726 HREF="node94.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html1720 HREF="node94.html"> Device Drivers</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000181000000000000000> ETHPKT</A></H2>
+<P>
+<A NAME=3010></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+ETHPKT (Raw Ethernet Driver (Linux platform))
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+ETHPKT provides direct interaction with an ethernet device through a 
+Linux SOCK_PACKET socket.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+Each instantiation of ETHPKT is associated with a single ethernet
+device.  ETHPKT has the ability to re-map and block ethernet types to
+allow an x-kernel
+  to coexist with the normal TCP/IP stack.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+ETHPKT is in the ANCHOR realm, supporting the ethernet driver interface
+described in ETH.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+ETHPKT supports the ethernet driver interface rather than a standard
+xkernel UPI, and thus makes no use of participant stacks.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>GETMYHOST:</tt>
+<DD>
+<P>
+	Returns the six byte hardware address for the ethernet
+	device.
+<P>
+	<DL ><DT>Input:
+<DD>	none
+		<DT>Output:
+<DD>	ETHhost*
+<P>
+ </DL>
+<P>
+	<DT><tt>ETH_SETPROMISCUOUS:</tt>
+<DD>
+<P>
+	Enables promiscuous mode for the ethernet device.
+<P>
+	<DL ><DT>Input:
+<DD>  none
+		<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>EXTERNAL INTERFACE</H5></b><BR>
+<P>
+ETHPKT adheres to the external interface defined by ETH.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+ETHPKT requires no lower protocol.  The default network device is
+``eth0'', which corresponds to the primary ethernet adapter in the
+host machine.
+<P>
+<blockquote> <tt>name=ethpkt;</tt>
+</blockquote>
+<P>
+<P>
+<P>
+ETHPKT recognizes the following ROM options:
+<P>
+<P>
+<tt>ethpkt/xxx block type</tt>:
+<P>
+Instantiation <tt>xxx</tt> of ETHPKT will block all ethernet packets of
+the given <tt>type</tt> from being processed by the driver.  The 
+<tt>type</tt> should be specified in hex and should be in network byte 
+order. There is no limit to the number of <tt>block</tt> options.
+<P>
+<P>
+<tt>ethpkt/xxx device name</tt>:
+<P>
+Instantiation <tt>xxx</tt> of ETHPKT will use the given network device.
+This is the name used internally by the Linux kernel.  If no option is
+provided the default is ``eth0''.
+<P>
+<P>
+<tt>ethpkt/xxx remap realtype bogustype</tt>:
+<P>
+Instantiation <tt>xxx</tt> of ETHPKT will re-map all outgoing ethernet
+packets of type <tt>realtype</tt> to <tt>bogustype</tt>.  The reverse will
+be done to all incoming packets.  The <tt>realtype</tt> and 
+<tt>bogustype</tt> should be specified in hex and should be in network 
+byte order.  There is no limit to the number of <tt>remap</tt> options.
+Although subsequent operations on previously mapped ids have no
+effect.
+<P>
+After an incoming packet has had its ethernet type field re-mapped it
+is subject to being blocked from the <tt>block</tt> option.
+<P>
+This method of changing ethernet types allows different mappings for
+each instantiation of ETHPKT.  If this is not required, the x-kernel
+ 
+protocols tables could be changed to achieve the same result.
+<P>
+Example <tt>graph.comp</tt> and <tt>rom</tt> files for using ETHPKT can be
+found in <tt>/usr/xkernel/user_level/build/Template/example_ethpkt</tt>.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Mason Katz
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1727 HREF="node96.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1725 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1719 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1729 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1730 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1728 HREF="node96.html"> IRIXETH</A>
+<B>Up:</B> <A NAME=tex2html1726 HREF="node94.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html1720 HREF="node94.html"> Device Drivers</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

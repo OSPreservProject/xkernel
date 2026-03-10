@@ -1,0 +1,19 @@
+./lib/pthreads/Makefile
+	$(AR) ru $(LIBS) *.o
+	$(AR) ru $(LIBS) *.o
+./lib/pthreads/sunos-sparc/Makefile
+	$(AR) ru $(LIBS) *.o
+./lib/tcplib/Makefile
+	$(AR) rcv $@ $?
+	$(AR) rcv $@ $?
+./lib/tcplib/sunos-sparc/Makefile
+	$(AR) rcv $@ $?
+./lib/tcplib/osf1-alpha/Makefile
+	$(AR) rcv $@ $?
+./lib/tcplib/linux-alpha/Makefile
+	$(AR) rcv $@ $?
+./lib/tcplib/linux-x86/Makefile
+	$(AR) rcv $@ $?
+./makefiles/Makefile.lib
+	    $(AR) ruv $(LIB) `/bin/cat $(OBJECTFILE)` || echo '***Errors' ; \
+	    $(AR) rc $(LIB) ;                                               \

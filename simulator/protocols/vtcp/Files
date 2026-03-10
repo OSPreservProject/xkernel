@@ -1,0 +1,3 @@
+FILES = in_hacks tcp_hdr tcp_trace vtcp_output sb tcp_port tcp_usrreq \
+	vtcp_timer tcp_debug tcp_subr vtcp_input vtcp_x
+DIRS =

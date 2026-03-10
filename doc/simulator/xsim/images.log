@@ -1,0 +1,49 @@
+This is TeX, Version 3.1415 (C version 6.1) (format=lplain 95.2.8)  1 JUL 1997 18:44
+**images.tex
+(images.tex
+LaTeX Version 2.09 <25 March 1992>
+
+(/home/llp/tex/article.sty
+Document Style `article' <16 Mar 88>.
+(/home/llp/tex/art11.sty)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+) (/tmp_mnt/cs/x33/doc/simulator/html.sty) (/home/llp/tex/fcanon.sty) (/usr/loc
+al/texmf-Feb95/tex-unsupported/latex209/base/epsfig.sty
+Document style option `epsfig', v1.6 <15 May 92> (edited by SPQR)
+(/usr/local/texmf-Feb95/tex-unsupported/latex209/base/epsf.tex
+\epsffilein=\read1
+\epsfxsize=\dimen99
+\epsfysize=\dimen100
+\epsftsize=\dimen101
+\epsfrsize=\dimen102
+\epsftmp=\dimen103
+\pspoints=\dimen104
+)
+\p@intvaluex=\dimen105
+\p@intvaluey=\dimen106
+)
+\lthtmlwrite=\write3
+\sizebox=\box25
+(images.aux)
+latex2htmlSize :tex2html_wrap_inline1290: 4.71457pt::0.0pt.
+[1
+
+
+] (images.aux) ) 
+Here is how much of TeX's memory you used:
+ 451 strings out of 11812
+ 4449 string characters out of 80902
+ 32469 words of memory out of 262141
+ 2544 multiletter control sequences out of 9500
+ 18987 words of font info for 72 fonts, out of 100000 for 255
+ 14 hyphenation exceptions out of 607
+ 16i,4n,17p,190b,76s stack positions out of 300i,40n,60p,3000b,4000s
+
+Output written on images.dvi (1 page, 200 bytes).

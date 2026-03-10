@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Counting External References</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Counting External References">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html439 HREF="node31.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html437 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html431 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html441 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html440 HREF="node31.html"> Counting  xPops</A>
+<B>Up:</B> <A NAME=tex2html438 HREF="node29.html"> Reference counts</A>
+<B> Previous:</B> <A NAME=tex2html432 HREF="node29.html"> Reference counts</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00092100000000000000> Counting External References</A></H3>
+<A NAME=ext_refs>&#160;</A>
+<P>
+Several of the UPI functions are involved in maintaining the count of
+permanent external references.  They are listed here along with their
+semantics with respect to reference counts.
+<P>
+<blockquote> <P><IMG  ALIGN=BOTTOM ALT="" SRC="img17.gif"><P>
+<P>
+<blockquote> 
+The newly created session has an initial reference count of 0.
+</blockquote></blockquote>
+<P>
+<blockquote> <P><IMG  ALIGN=BOTTOM ALT="" SRC="img18.gif"><P>
+<P>
+<blockquote> 
+The session returned by invoking the lower protocol's open routine has
+its reference count incremented before it is returned to the caller of
+ xOpen, indicating that the caller now has a permanent reference
+to the session.
+</blockquote></blockquote>
+<P>
+<blockquote> <P><IMG  ALIGN=BOTTOM ALT="" SRC="img19.gif"><P>
+<P>
+<blockquote> 
+Decrements the reference count of the session, indicating that a
+permanent reference to the session has been released.  The lower
+protocol's close operation is called <i> only</i> if the session's new
+reference count is zero.
+</blockquote></blockquote>
+<P>
+<blockquote> <P><IMG  ALIGN=BOTTOM ALT="" SRC="img20.gif"><P>
+<P>
+<blockquote> 
+By default, increments the session's reference count, indicating that
+a new permanent reference to the session has been created.  If the
+session has its own duplicate function, that is called instead.
+</blockquote></blockquote><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Session-Only Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Session-Only Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3173 HREF="node192.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3171 HREF="node189.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3167 HREF="node190.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3175 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3176 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3174 HREF="node192.html"> Protocol-Specific Control Operations</A>
+<B>Up:</B> <A NAME=tex2html3172 HREF="node189.html"> Standard Control Operations</A>
+<B> Previous:</B> <A NAME=tex2html3168 HREF="node190.html"> Operations Common to </A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000121200000000000000> Session-Only Operations</A></H3>
+<A NAME=sessn_ops>&#160;</A>
+<P>
+These operations can be performed on sessions only.
+<P>
+<blockquote> <tt>
+  GETPEERHOST, GETPEERHOSTCOUNT</tt>
+<P>
+<blockquote> <tt>
+  GETPEERHOST</tt> returns the host addresses of all peers of a
+session.  It is an error to submit a buffer that is too small for all
+of the peer hosts, and -1 will be returned.  <tt>
+  GETPEERHOSTCOUNT</tt>
+asks for the number of hosts which will be returned by <tt>
+<P>
+GETPEERHOST</tt>.
+</blockquote>
+<P>
+<tt>
+  GETMYPROTO, GETPEERPROTO</tt>
+<P>
+<blockquote> Treats the buffer as a pointer to a long and sets it to the local or
+remote ``protocol number'' of the session.  For example, UDP returns
+the local UDP port from a <tt>
+  GETMYPROTO</tt> operation.
+</blockquote>
+<P>
+<tt>
+  FREERESOURCES</tt>
+<P>
+<blockquote> Treats the buffer as a pointer to an <tt>
+  XkHandle</tt>.  This value is
+interpreted as the result of a previous <tt>
+  xPush</tt> and frees the
+resources associated with that message.
+</blockquote>
+<P>
+<tt>
+  SETNONBLOCKINGIO</tt>
+<P>
+<blockquote> Treats the buffer as a pointer to an <tt>
+  int</tt> (non-zero == TRUE).
+This operation is interpreted by sessions which do output buffering.
+Such sessions may block threads executing an <tt>
+  xPush</tt> until
+sufficient buffer space is available to hold the outgoing message.  If
+<tt>
+  SETNONBLOCKINGIO</tt> with value TRUE is performed on such a
+session, a thread which would normally block in such a situation
+returns with an <tt>
+  XMSG_ERR_WOULDBLOCK</tt> message handle instead.
+</blockquote></blockquote><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

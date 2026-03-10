@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Constructor/Destructor Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Constructor/Destructor Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html736 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html734 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html728 HREF="node15.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html738 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html739 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html737 HREF="node17.html"> Manipulation Operations</A>
+<B>Up:</B> <A NAME=tex2html735 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html729 HREF="node15.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00042000000000000000> Constructor/Destructor Operations</A></H2>
+<A NAME=cons_des_ops>&#160;</A>
+<P>
+These operations are used to create and destroy messages.  Many of
+them are, for example, used by device drivers and system call code
+that has to incorporate a data buffer into an x-kernel
+  message.
+<P>
+Messages that are newly created ``own'' the header stack, and can
+write into that space efficiently using msgPush.  See
+Section <A HREF="node18.html#msg_usage">3.4</A> for more information about message stacks.
+<P>
+<H3><A NAME=SECTION00042100000000000000> msgConstructEmpty</A></H3>
+<A NAME=msgConstructEmpty>&#160;</A>
+<A NAME=660></A>
+<P>
+Initializes a message structure with a data length set to zero.  The
+user must provide a pointer to valid memory.
+<P>
+<P>
+void msgConstructEmpty(Msg *message)
+<P>
+<H3><A NAME=SECTION00042200000000000000> msgConstructBuffer</A></H3>
+<A NAME=msgConstructBuffer>&#160;</A>
+<A NAME=664></A>
+<P>
+Copies data from a user buffer (buffer) into an uninitialized
+message structure.  The message data area, of size length, is
+allocated and a copy is performed.  This constructor is used when the
+data buffer already exists.  Use msgConstructAllocate when you
+will not have the opportunity to fill the buffer until after it has
+been created.
+<P>
+<P>
+void msgConstructBuffer(Msg *message, void *buffer, int length)
+<P>
+<H3><A NAME=SECTION00042300000000000000> msgConstructAllocate</A></H3>
+<A NAME=msgConstructAllocate>&#160;</A>
+<A NAME=671></A>
+<P>
+Allocates a data area of size length and associates the area
+with the uninitialized message structure message.  A pointer to
+the data area is returned.  A device driver might use this
+constructor, handing the pointer to the device as a place to put down
+an incoming packet.
+<P>
+<P>
+char *msgConstructAllocate(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00042400000000000000> msgConstructCopy</A></H3>
+<A NAME=msgConstructCopy>&#160;</A>
+<A NAME=677></A>
+<P>
+The uninitialized message message will refer to the same data
+as original_msg.  No data is copied.  See also 
+msgAssign.
+<P>
+<P>
+void msgConstructCopy(Msg *message, Msg *original_msg)
+<P>
+<H3><A NAME=SECTION00042500000000000000> msgConstructInplace</A></H3>
+<A NAME=msgConstructInplace>&#160;</A>
+<A NAME=684></A>
+<P>
+An uninitialized message structure is constructed with a direct
+reference to the buffer specified.  A function appropriate for freeing
+the buffer when the message is destroyed must be provided.  The 
+msgConstructInplace function is recommended only for limited use,
+such as within device drivers.
+<P>
+<P>
+void msgConstructInplace(Msg *message, char *buffer, int length, MsgCIPFreeFunc freefunc)
+<P>
+typedef void *MsgCIPFreeFunc)(void *, int);
+<P>
+<H3><A NAME=SECTION00042600000000000000> msgDestroy</A></H3>
+<A NAME=msgDestroy>&#160;</A>
+<A NAME=690></A>
+<P>
+Logically frees message.  Data portions of the deallocated
+message are freed if there are no other outstanding references to
+them.
+<P>
+<P>
+void msgDestroy(Msg *message)
+<P>
+<H3><A NAME=SECTION00042700000000000000> msgRefresh</A></H3>
+<A NAME=msgRefresh>&#160;</A>
+<A NAME=695></A>
+<P>
+Allocates a data area of size length and associates the area
+with the initialized message structure message.  This is
+equivalent to (but can be faster than) doing a msgDestroy to
+message, followed by a msgConstructAllocate.  This
+function should be used only when message is valid.
+<P>
+<P>
+char *msgRefresh(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00042800000000000000> msgAssign</A></H3>
+<A NAME=msgAssign>&#160;</A>
+<A NAME=705></A>
+<P>
+The assignment of msg_2 to msg_1 means that 
+msg_1 will refer to the same data that msg_2 currently
+points to.  No data copying is involved.  This is equivalent to doing
+a msgDestroy to msg_1, followed by a 
+msgConstructCopy.  This function should be used only when both
+messages are valid; copying to an uninitialized structure should be
+done with msgConstructCopy.
+<P>
+<P>
+void msgAssign(Msg *msg_1, Msg *msg_2)
+<P>
+<P>
+<BR> <HR><A NAME=tex2html736 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html734 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html728 HREF="node15.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html738 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html739 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html737 HREF="node17.html"> Manipulation Operations</A>
+<B>Up:</B> <A NAME=tex2html735 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html729 HREF="node15.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

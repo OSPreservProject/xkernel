@@ -1,0 +1,394 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocol and Session Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocol and Session Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html650 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html648 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html642 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html652 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html653 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html651 HREF="node10.html"> Graph Manipulation Operations</A>
+<B>Up:</B> <A NAME=tex2html649 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html643 HREF="node8.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00032000000000000000> Protocol and Session Operations</A></H2>
+<A NAME=protlprotl_ops>&#160;</A>
+<P>
+This section defines the operations that protocols and sessions invoke
+on each other.  In general, each of these operations invokes a
+corresponding operation in the target protocol or session.  For
+example, an xOpen call will result in the invocation of a
+protocol-specific open routine, e.g., udp_open.  For each
+operation, we give the interface to both the generic x-kernel
+  operation
+and an example protocol-specific procedure that implements the generic
+operation.  Although nearly the same, the specification for the
+generic operation and the specification for the protocol-specific
+routine typically differ in that a self pointer is passed to
+the protocol-specific routine.
+<P>
+<H3><A NAME=SECTION00032100000000000000> xOpen</A></H3>
+<A NAME=xOpen>&#160;</A>
+<A NAME=161></A>
+<P>
+The xOpen function is used by high-level protocol hlp to
+actively open a session associated with low-level protocol llp
+on behalf of high-level protocol hlpType.  Typically, 
+hlp and hlpType refer to the same protocol (see
+Section <A HREF="node12.html#hlpdesc">2.5.2</A>).  The participants argument is a list of
+addresses for each participant in the communication.  For this, and
+all calls returning type Protl or Sessn, a return value
+of ERR_PROTL or ERR_SESSN, respectively, indicates
+failure. This must be checked by all callers before using the return
+value.
+<P>
+Note that the high-level protocol will use its self object as
+the first (and usually second) argument in xOpen, and the
+lower-level protocol object as the third argument.  The lower-level
+protocol's open routine will see its own self object as the
+first argument, and the high-level protocols as the second and third
+arguments.  This reversal of argument order preserves the convention
+that the current protocol's self object is the first argument of the
+protocol-specific function.
+<P>
+<P>
+<i>Generic</i>:
+Sessn xOpen(Protl hlp, Protl hlpType, Protl llp, Part *participants)
+<P>
+<P>
+<i>Specific</i>:
+Sessn udp_open(Protl self, Protl hlp, Protl hlpType, Part *participants)
+<P>
+<H3><A NAME=SECTION00032200000000000000> xOpenEnable</A></H3>
+<A NAME=xOpenEnable>&#160;</A>
+<A NAME=183></A>
+<P>
+Used by high-level protocol hlp to passively open a session
+associated with low-level protocol llp on behalf of high-level
+protocol hlpType.  As with xOpen, hlp and 
+hlpType usually refer to the same protocol.  A passive open indicates
+a willingness to accept connections initiated by remote participants.
+A session is not actually returned, but the low-level protocol, by
+convention, ``remembers'' this enabling, and later calls the
+high-level protocol's xOpenDone operation to complete the
+passive open.  The participants argument is an ordered list of
+addresses of each participant for which the communication has been
+enabled.  In most cases, it contains only a single element: the
+address of the local participant.  A return value of 
+XK_FAILURE indicates failure.
+<P>
+The lower-level protocol generally ``remembers'' an invocation of its
+xOpenEnable operation by binding an Enable object to the
+participant information using mapBind.
+<P>
+<P>
+<i>Generic</i>:
+XkReturn xOpenEnable(Protl hlp, Protl hlpType, Protl llp,
+Part *participants)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_openenable(Protl self, Protl hlp, Protl hlpType,
+Part *participants)
+<P>
+<H3><A NAME=SECTION00032300000000000000> xOpenDisable</A></H3>
+<A NAME=xOpenDisable>&#160;</A>
+<A NAME=202></A>
+<P>
+Used by high-level protocol hlp to undo the effects of an
+earlier invocation of xOpenEnable.  The hlp and 
+hlpType arguments and the contents of the participants
+argument must be the same as the ones given to xOpenEnable.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xOpenDisable(Protl hlp, Protl hlpType, Protl llp,
+Part *participants)
+<P>
+<P>
+<i>Specific</i>: 
+XkReturn udp_opendisable(Protl self, Protl hlp, Protl hlpType,
+Part *participants)
+<P>
+<H3><A NAME=SECTION00032400000000000000> xOpenDisableAll</A></H3>
+<A NAME=xOpenDisableAll>&#160;</A>
+<A NAME=215></A>
+<P>
+Used by high-level protocol hlp to inform low-level protocol
+llp that all previous openEnables made by hlp should be
+removed.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xOpenDisableAll(Protl hlp, Protl llp)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_opendisableall(Protl self, Protl hlp)
+<P>
+<H3><A NAME=SECTION00032500000000000000> xOpenDone</A></H3>
+<A NAME=xOpenDone>&#160;</A>
+<A NAME=225></A>
+<P>
+Used by low-level protocol to inform a high-level protocol 
+(hlp) that a session (session) has now been created
+corresponding to an earlier xOpenEnable on behalf of 
+hlpType.
+<P>
+Note that the hlpType argument is not required in the generic
+call because that value was saved in the Sessn object at the
+time of the xOpenEnable call.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xOpenDone(Protl hlp, Protl llp, Sessn session)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_opendone(Protl self, Protl llp, Sessn session,
+Protl hlpType)
+<P>
+<H3><A NAME=SECTION00032600000000000000> xCloseDone</A></H3>
+<A NAME=xCloseDone>&#160;</A>
+<A NAME=239></A>
+<P>
+Used by a low-level protocol to inform the high-level protocol that
+the session it originally opened has been closed by a peer participant.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xCloseDone(Sessn session)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_closedone(Sessn self)
+<P>
+<H3><A NAME=SECTION00032700000000000000> xDemux</A></H3>
+<A NAME=xDemux>&#160;</A>
+<A NAME=246></A>
+<P>
+Used by low-level session lls to pass message message to
+the high-level protocol that created it.  The high-level protocol demux
+routine should find the appropriate session, creating it if necessary,
+and xPop the message to the session.  See
+Section <A HREF="node10.html#xCreateSessn">2.3.2</A> for guidelines on when session creation is
+appropriate.
+<P>
+<P>
+<i>Generic</i>:
+XkReturn xDemux(Protl hlp, Sessn lls, Msg *message)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_demux(Protl self, Sessn lls, Msg *message)
+<P>
+<H3><A NAME=SECTION00032800000000000000> xCallDemux</A></H3>
+<A NAME=xCallDemux>&#160;</A>
+<A NAME=257></A>
+<P>
+This call is like xDemux but provides an argument to contain a
+return message.  Used with synchronous (RPC-like) protocols.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xCallDemux(Protl hlp, Sessn lls, Msg *request, Msg *reply)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_calldemux(Protl self, Sessn lls, Msg *request, Msg *reply)
+<P>
+<H3><A NAME=SECTION00032900000000000000> xControlProtl</A></H3>
+<A NAME=xControlProtl>&#160;</A>
+<A NAME=265></A>
+<P>
+Used by one protocol to act upon another protcol (llp) for
+retrieving information or for setting processing parameters.  The
+operation code opcode identifies the action; buffer is a
+character buffer from which an argument is retrieved and/or into which
+a result is placed; and length is the length of the buffer.
+Returns an integer that indicates the length in bytes of the
+information which was written into the buffer, or -1 to indicate an
+error.  There are two ``classes'' of operations: standard ones that
+may be implemented by more than one protocol, and protocol-specific
+ones.  A full discussion of control operation codes is in
+Section <A HREF="node54.html#control_ops">11</A>.
+<P>
+<P>
+<i>Generic</i>: 
+int xControlProtl(Protl llp, int opcode, char *buffer, int length)
+<P>
+<P>
+<i>Specific</i>: 
+int udp_controlprotl(Protl self, int opcode, char *buffer, intlength)
+<P>
+<H3><A NAME=SECTION000321000000000000000> xClose</A></H3>
+<A NAME=xClose>&#160;</A>
+<A NAME=277></A>
+<P>
+Decrements the reference count of a Sessn, calling the
+session's close function <i>only</i> if the reference count is zero.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xClose(Sessn session)
+<P>
+<P>
+<i>Specific</i>: 
+XkReturn udp_close(Sessn self)
+<P>
+<H3><A NAME=SECTION000321100000000000000> xPop</A></H3>
+<A NAME=xPop>&#160;</A>
+<A NAME=286></A>
+<P>
+Used by a protocol to pass an incoming message up to
+session hls for processing, and to indicate the lower-level
+session from which the message was received (lls).  This calls
+the pop routine of the session hls and increments the session
+reference count.  This call is invoked by a protocol on one of its own
+sessions.
+<P>
+The hdr argument is passed directly to the protocol-specific
+routine.  It is typically used to pass the header (which the demux
+routine used to find the session) to the session's pop routine.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xPop(Sessn hls, Sessn lls, Msg *message, void *hdr)
+<P>
+<P>
+<i>Specific</i>:
+XkReturn udp_pop(Sessn self, Sessn lls, Msg *message, void *hdr)
+<P>
+<H3><A NAME=SECTION000321200000000000000> xCallPop</A></H3>
+<A NAME=xCallPop>&#160;</A>
+<A NAME=297></A>
+<P>
+When a synchronous (RPC-like) protocol is demuxing a message to an
+asynchronous protocol, xCallPop can be used to allow the upper
+protocol to return a message.  This reply message may be the same one
+passed to the synchronous protocol via xCallDemux.
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xCallPop(Sessn hls, Sessn lls, Msg *request, void *hdr,
+Msg *reply)
+<P>
+<P>
+<i>Specific</i>: 
+XkReturn udp_callpop(Sessn self, Sessn lls, Msg *request, void *hdr,
+Msg *reply)
+<P>
+<H3><A NAME=SECTION000321300000000000000> xPush</A></H3>
+<A NAME=xPush>&#160;</A>
+<A NAME=306></A>
+<P>
+Used by a high-level protocol that opened session lls to pass
+a message down through that session.  The return
+value is an opaque handle on the message that was sent.  This handle
+may be used to identify this message in subsequent 
+xControlProtl and xControlSessn operations.  The message
+handle may also take one of three special values: a return value of
+XMSG_NULL_HANDLE indicates a successful push to a protocol
+which does not generate handles, XMSG_ERR_HANDLE indicates
+general failure, and XMSG_ERR_WOULDBLOCK indicates that a
+session in non-blocking mode would normally have blocked the push.
+<P>
+<P>
+<i>Generic</i>: 
+XkHandle xPush(Sessn lls, Msg *message)
+<P>
+<P>
+<i>Specific</i>:
+XkHandle udp_push(Sessn self, Msg *message)
+<P>
+<H3><A NAME=SECTION000321400000000000000> xCall</A></H3>
+<A NAME=xCall>&#160;</A>
+<A NAME=319></A>
+<P>
+Similar to xPush except that a reply message may be returned
+through the argument reply.  Used with synchronous (RPC-like)
+protocols.  Because the lower protocol typically retains no state for
+the request message after xCall returns, a message handle is
+not returned.  The message structure for the reply must be initialized
+(see Section <A HREF="node16.html#msgConstructEmpty">3.2.1</A>).
+<P>
+<P>
+<i>Generic</i>: 
+XkReturn xCall(Sessn lls, Msg *request, Msg *reply)
+<P>
+<P>
+<i>Specific</i>: 
+XkReturn udp_call(Sessn self, Msg *request, Msg *reply)
+<P>
+<H3><A NAME=SECTION000321500000000000000> xControlSessn</A></H3>
+<A NAME=xControlSessn>&#160;</A>
+<A NAME=330></A>
+<P>
+Used by one session to act upon another session (lls) for
+retrieving information or for setting processing parameters.  The
+operation code opcode identifies the action; buffer is a
+character buffer from which an argument is retrieved and/or into which
+a result is placed; and length is the length of the buffer.
+Returns an integer that indicates the length in bytes of the
+information which was written into the buffer, or -1 to indicate an
+error.  There are two ``classes'' of operations: standard ones that
+may be implemented by sessions of more than one protocol, and
+protocol-specific ones.  A full discussion of control operation codes
+is in Section <A HREF="node54.html#control_ops">11</A>.
+<P>
+<P>
+<i>Generic</i>: 
+int xControlSessn(Sessn lls, int opcode, char *buffer, int length)
+<P>
+<P>
+<i>Specific</i>: 
+int udp_controlsessn(Sessn self, int opcode, char *buffer, int length)
+<P>
+<H3><A NAME=SECTION000321600000000000000> xGetParticipants</A></H3>
+<A NAME=xGetParticipants>&#160;</A>
+<A NAME=342></A>
+<P>
+Used by one session to retrieve the participant list of another session,
+lls.
+<P>
+<P>
+<i>Generic</i>:
+Part *xGetParticipants(Sessn lls)
+<P>
+<P>
+<i>Specific</i>:
+Part *udp_getparticipants(Sessn self)
+<P>
+<H3><A NAME=SECTION000321700000000000000> xDuplicate</A></H3>
+<A NAME=xDuplicate>&#160;</A>
+<A NAME=350></A>
+<P>
+Increments the reference count of session.  This can be used to
+create a permanent handle on session from a temporary handle,
+or to create a new equivalent handle from an existing handle.  For a
+full discussion of session reference counts, see the x-kernel
+  Tutorial
+[<A HREF="node71.html#Tutorial">8</A>].
+<P>
+<P>
+<i>Generic</i>:
+XkReturn xDuplicate(Sessn session)
+<P>
+<P>
+<i>Specific</i>: 
+XkReturn udp_duplicate(Sessn self)
+<P>
+<BR> <HR><A NAME=tex2html650 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html648 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html642 HREF="node8.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html652 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html653 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html651 HREF="node10.html"> Graph Manipulation Operations</A>
+<B>Up:</B> <A NAME=tex2html649 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html643 HREF="node8.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

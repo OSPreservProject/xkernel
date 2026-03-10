@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Map Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Map Library">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html294 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html292 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html286 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html296 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html295 HREF="node19.html"> Example Protocol</A>
+<B>Up:</B> <A NAME=tex2html293 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html287 HREF="node17.html"> Event Library</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00070000000000000000> Map Library</A></H1>
+<A NAME=secmap>&#160;</A>
+<P>
+The final <b>x</b>-kernel tool we describe is the id mapper.  This tool
+provides a facility for maintaining a set of bindings between
+identifiers.  The id mapper supports operations for adding new
+bindings to the set, removing bindings from the set, and mapping one
+identifier into another, relative to a set of bindings.  Protocol
+implementations use these operations to translate identifiers
+extracted from message headers (e.g., addresses, demultiplexing keys)
+into capabilities for (pointers to) <b>x</b>-kernel objects such as
+sessions. (See [<A HREF="node40.html#Idmap">1</A>] for a description of how the map library
+is implemented.)
+<P>
+The id mapper supports two main objects: <i> maps</i> and <i>
+bindings</i>, represented by the types  Map and  Binding,
+respectively. A map is simply a table of bindings, where each binding
+is given by the pair <IMG  ALIGN=MIDDLE ALT="" SRC="img13.gif"> external key, internal id <IMG  ALIGN=MIDDLE ALT="" SRC="img14.gif">. An
+external key is a variable length byte string, and an internal id is a
+fixed-sized identifier (e.g., a 32 or 64-bit memory address).
+Typically, an external key is constructed from various fields in a
+message header, and an internal id is a pointer to a protocol or
+session object. A map is created with the following operation:
+<P>
+<blockquote>  Map mapCreate(int number, int size)
+</blockquote>
+<P>
+ This operation creates a map that is able to hold
+ number bindings in it, where the external keys bound in this
+map are  size bytes long.
+<P>
+Once a map is created, protocols can perform two basic operations on
+it. The first puts bindings into the map and the latter resolves
+external keys according to the map and returns the corresponding
+internal id:
+<P>
+<blockquote>  Binding mapBind(Map map, void *key, void *id)<BR> 
+<BR> 
+ XkReturn mapResolve(Map map, void *key, void **id)
+</blockquote>
+<P>
+The first operation inserts a binding of  key to  id into
+the specified  map, and returns a pointer to the resulting
+binding. If  key is already bound to some  id in the 
+map, then a pointer to that existing binding is returned.  The second
+operation returns the internal  id bound to the specified 
+key in the given  map. If the  key is not found in the
+map, then  mapResolve reports failure by returning 
+XK_FAILURE.
+<P>
+The id mapper also provides a pair of operations for removing bindings
+from a map:
+<P>
+<blockquote>  XkReturn mapRemoveBinding(Map map, Binding binding)<BR> 
+<BR> 
+ XkReturn mapRemoveKey(Map map, void *key)
+</blockquote>
+<P>
+The first removes the specified  binding---the value returned by
+an earlier  mapBind---and the second removes the binding for the
+specified  key. Both operations return a failure code if the
+binding does not exist in the map.
+<P>
+Protocols generally maintain two maps: an active map and a passive
+map.  Active maps are used to map keys found in incoming messages into
+the session that will process the message. Thus, the active map holds
+information about the set of currently active connections.  Passive
+maps are used to bind keys found in incoming messages into protocol
+objects, thereby allowing a protocol to create a session when a
+message that is part of a new connection arrives.
+<P>
+Typically, a protocol binds an active key to a session in its
+implementation of  xOpen, and a passive key to a protocol object
+in its  xOpenEnable routine. These bindings are then used in the
+protocol's  xDemux operation. This general pattern is illustrated
+in the example given Section <A HREF="node19.html#secexample">7</A>.
+<P>
+<BR> <HR><A NAME=tex2html294 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html292 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html286 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html296 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html295 HREF="node19.html"> Example Protocol</A>
+<B>Up:</B> <A NAME=tex2html293 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html287 HREF="node17.html"> Event Library</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

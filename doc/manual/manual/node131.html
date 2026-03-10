@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> semInit</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" semInit">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2397 HREF="node132.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2395 HREF="node130.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2389 HREF="node130.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2399 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2400 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2398 HREF="node132.html"> semWait</A>
+<B>Up:</B> <A NAME=tex2html2396 HREF="node130.html"> Synchronization Operations</A>
+<B> Previous:</B> <A NAME=tex2html2390 HREF="node130.html"> Synchronization Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00082100000000000000> semInit</A></H3>
+<A NAME=semInit>&#160;</A>
+<A NAME=1171>&#160;</A>
+<P>
+Initializes semaphore <tt>
+  sem</tt> with a count of <tt>
+  count</tt>.
+Semaphores in the kernel are normally allocated statically (i.e.,
+<tt>
+  Semaphore x;</tt>) and must be initialized (<tt>
+  semInit(&amp;x, 1);</tt>)
+before they are used.
+<P>
+<P>
+<tt>
+  void semInit(Semaphore *sem, int count)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

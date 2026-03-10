@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> semSignal</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" semSignal">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2419 HREF="node134.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2417 HREF="node130.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2413 HREF="node132.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2421 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2422 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2420 HREF="node134.html"> Delay</A>
+<B>Up:</B> <A NAME=tex2html2418 HREF="node130.html"> Synchronization Operations</A>
+<B> Previous:</B> <A NAME=tex2html2414 HREF="node132.html"> semWait</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00082300000000000000> semSignal</A></H3>
+<A NAME=semSignal>&#160;</A>
+<A NAME=1185>&#160;</A>
+<P>
+The current thread decrements the use count for semaphore <tt>
+  sem</tt>.
+The current thread continues executing.  Note that if multiple threads
+are blocked on the semaphore, there is no policy about which thread
+will be awakened by the <tt>
+  semSignal</tt>.
+<P>
+<P>
+<tt>
+  void semSignal(Semaphore *sem)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

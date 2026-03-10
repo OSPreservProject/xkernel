@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> FDDI</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" FDDI">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1544 HREF="node81.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1542 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1536 HREF="node79.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1546 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1547 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1545 HREF="node81.html"> ICMP</A>
+<B>Up:</B> <A NAME=tex2html1543 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1537 HREF="node79.html"> ETH</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000178000000000000000> FDDI</A></H2>
+<P>
+<A NAME=2343></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+FDDI (FDDI Protocol)
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+This hardware-independent protocol provides the interface between the
+rest of the x-kernel
+  protocols and the actual FDDI drivers.  It has a UPI
+interface to protocols above it and interacts with the drivers through
+a specialized UPI interface.  There should be a separate instantiation
+of the FDDI protocol for each driver protocol.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+FDDI is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+FDDI expects a single remote participant with an FDDIhost pointer on
+the top of the stack.  If the local participant is present it is
+ignored.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>MAC_SETPROMISCUOUS:</tt>
+<DD>
+Sets the corresponding device controller in promiscuous mode and
+deliver copies of all packets to this session.  (session only)
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>EXTERNAL INTERFACE</H5></b><BR>
+<P>
+FDDI driver protocols should include the file 
+protocols/fddi/fddi_i.h which defines the interface between FDDI
+and the drivers.
+<P>
+FDDI will openenable its driver protocol once at initialization time,
+without a participant list.  This gives the driver protocol
+the XObj it should use in xDemux when it delivers messages.
+<P>
+FDDI calls xPush with the driver <em>protocol</em> object (not a session)
+to send a message.  FDDI never opens the lower protocol.
+<P>
+FDDI will attach a pointer to an FDDIhdr as a message attribute for each
+outgoing message:
+<P>
+<PRE>        typedef struct {
+            FDDIhost     dst;
+            FDDIhost     src;
+            u_short     type;
+        } FDDIhdr;
+</PRE>
+<P>
+FDDI requires that the driver attach a message attribute pointing to an
+appropriate FDDIhdr structure for every incoming message.  For both
+incoming and outgoing messages, the FDDIhdr type field will be in 
+network byte order.
+<P>
+FDDI requires the driver protocol to implement the control op GETMYHOST.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+Each instantiation of FDDI should be configured above its corresponding
+driver protocol.
+<P>
+<P>
+<P>
+FDDI recognizes the following ROM options:
+<P>
+<P>
+<P>
+<tt>fddi/xxx mtu N</tt>:
+Instantiation xxx of FDDI should an MTU of N.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+David Yates
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

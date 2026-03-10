@@ -1,0 +1,10 @@
+#!/bin/csh -fvx
+
+echo "THIS IS THE BEGINNING"
+
+set filelist = "$*"
+foreach file ($filelist)
+        echo Doing $file
+        rcsMakeBranch x33 1 $file:t
+end
+

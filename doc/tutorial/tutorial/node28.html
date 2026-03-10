@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> References</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" References">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html415 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html413 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html407 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html417 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html416 HREF="node29.html"> Reference counts</A>
+<B>Up:</B> <A NAME=tex2html414 HREF="node27.html"> Reference Counting Sessions</A>
+<B> Previous:</B> <A NAME=tex2html408 HREF="node27.html"> Reference Counting Sessions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00091000000000000000> References</A></H2>
+<A NAME=refs>&#160;</A>
+<P>
+A  Sessn reference is a pointer to a  Sessn.  References
+come in two flavors: <i> permanent</i> and <i> temporary</i>.  A permanent
+reference can be used indefinitely.  As long as the holder of a
+permanent reference does not call  xClose on the reference, the
+holder knows that the pointer will remain valid.  Permanent references
+are returned by  xOpen.  A  Sessn pointer received as a
+parameter in a function call is a temporary reference.  It can only be
+safely used for the duration of that function call.
+<P>
+A permanent reference may be created from a temporary reference by
+using the following operation on  session:
+<P>
+<blockquote>  XkReturn xDuplicate(Sessn session)
+</blockquote>
+<P>
+For example,  xDemux passes a reference to the lower session as
+a parameter to the upper protocol.  If the upper protocol wishes to
+save this reference beyond the extent of the call, the protocol should
+call  xDuplicate on the session.  The protocol can then safely
+use the reference until it calls  xClose.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

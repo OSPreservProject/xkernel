@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Event Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Event Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html859 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html857 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html851 HREF="node25.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html861 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html862 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html860 HREF="node27.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html858 HREF="node24.html"> Event Library</A>
+<B> Previous:</B> <A NAME=tex2html852 HREF="node25.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00062000000000000000> Event Operations</A></H2>
+<A NAME=event_ops>&#160;</A>
+<P>
+<H3><A NAME=SECTION00062100000000000000> evSchedule</A></H3>
+<A NAME=evSchedule>&#160;</A>
+<A NAME=925></A>
+<P>
+Schedules an event that executes function func with argument
+arg after delay usec microseconds; usec may equal
+0.  A handle to the event is returned, and this can be used to cancel
+the event at some later time.  When an event fires, a new thread is
+created to run function func.  Note that even after an event
+fires and a thread has been scheduled to handle it, the thread does
+not run until sometime after the currently executing thread gives up
+the processor.  See Section <A HREF="node32.html#thread_lib">7</A> for a description of how
+threads are scheduled.
+<P>
+<P>
+Event evSchedule(EvFunc func, void *arg, unsigned usec)
+<P>
+typedef void (*EvFunc)(Event event, void *arg)
+<P>
+<P>
+Function func must be of type void and take two
+arguments: the first, of type Event, is a handle to the event
+itself, and the second, of type void *, is the argument passed
+to evSchedule.  In order to satisfy the C compiler type checking rules
+when accessing the arguments, function func must begin by
+casting its second argument to be a non-void type.
+<P>
+<H3><A NAME=SECTION00062200000000000000> evDetach</A></H3>
+<A NAME=evDetach>&#160;</A>
+<A NAME=941></A>
+<P>
+Releases a handle to an event.  As soon as func completes, the
+internal resources associated with the event are freed.  All events
+should eventually be either detached or canceled to assure that system
+resources are released.
+<P>
+<P>
+void evDetach(Event event)
+<P>
+<P>
+<H3><A NAME=SECTION00062300000000000000> evCancel</A></H3>
+<A NAME=evCancel>&#160;</A>
+<A NAME=946></A>
+<P>
+Cancels event and returns EVENT_FINISHED if the event
+has already happened, EVENT_RUNNING if the event is currently
+running, and EVENT_CANCELLED if the event has not run and can
+be guaranteed to not run.  In the case where evCancel returns
+EVENT_RUNNING, the caller must be careful to not delete
+resources required by the event.
+<P>
+<P>
+EvCancelReturn evCancel(Event event)
+<P>
+<H3><A NAME=SECTION00062400000000000000> evIsCancelled</A></H3>
+<A NAME=evIsCancelled>&#160;</A>
+<A NAME=956></A>
+<P>
+Returns true if an evCancel has been performed on the event.
+Because event handlers receive their event as the first calling
+argument, it is possible for a handler to check for cancellation of
+itself from other threads.
+<P>
+<P>
+bool evIsCancelled(Event event)
+<P>
+<H3><A NAME=SECTION00062500000000000000> evDump</A></H3>
+<A NAME=evDump>&#160;</A>
+<A NAME=961></A>
+<P>
+Displays a ps-style listing of x-kernel
+  threads when the x-kernel
+  is
+compiled with DEBUG mode.  The address of the entry function, the
+thread state (pending, scheduled, running, finished, or blocked), the
+time relevant to the thread state, and flags (detached or cancelled),
+are displayed for each thread controlled by x-kernel
+  monitor.  The
+meaning of the time entry varies according to the state.  For pending
+threads, the time is the time until it will be scheduled; for other
+states it is the time the thread has spent in that state.  The time is
+reset on each transition, i.e., it is not cumulative.
+<P>
+<P>
+void evDump(void)
+<P>
+<BR> <HR><A NAME=tex2html859 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html857 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html851 HREF="node25.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html861 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html862 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html860 HREF="node27.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html858 HREF="node24.html"> Event Library</A>
+<B> Previous:</B> <A NAME=tex2html852 HREF="node25.html"> Type Definitions</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

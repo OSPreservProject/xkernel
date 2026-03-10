@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Standalone</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Standalone">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3416 HREF="node211.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3414 HREF="node206.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3408 HREF="node209.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3418 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3419 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3417 HREF="node211.html"> Simulator</A>
+<B>Up:</B> <A NAME=tex2html3415 HREF="node206.html"> Running a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html3409 HREF="node209.html"> Running</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000142000000000000000> Standalone</A></H2>
+<A NAME=standalone>&#160;</A>
+<P>
+After performing the configure and build procedure in
+Section <A HREF="node194.html#config">12</A>, the build directory contains two <i> x</i>-kernel
+  files:
+<tt>
+  scout</tt> and <tt>
+  scout.boot</tt>.  File <tt>
+  scout</tt> is an
+OSF/1 binary, and <tt>
+  scout.boot</tt> is a bootable file.  In general,
+rebooting a machine with a new image requires superuser assistance, so
+contact your installation administrator to boot from <tt>
+<P>
+scout.boot</tt>.
+<P>
+The standalone <i> x</i>-kernel
+  boot procedure at the University of Arizona Computer
+Science department is as follows: copy <tt>
+  scout.boot</tt> to
+<tt>
+  /net/cag/usr1/local/boot/&lt;YOURNAME&gt;</tt> (or create a symlink), shut down
+the target system, and, at the boot prompt, type:
+<PRE>     boot ez -fi yourname
+</PRE>
+Note that, unless you put <tt>
+  yourname</tt> in double quotes, the
+bootstrap loader will convert the file name into all uppercase.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

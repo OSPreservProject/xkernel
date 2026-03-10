@@ -1,0 +1,94 @@
+#
+# $RCSfile: ComposeHacks,v $
+#
+# x-kernel v3.3
+#
+# Copyright (c) 1996,1993,1991,1990  Arizona Board of Regents
+#
+#
+# $Log: ComposeHacks,v $
+# Revision 1.4  1997/06/03 23:41:35  llp
+# added SWP and MSP
+#
+# Revision 1.3  1996/04/25 23:17:56  llp
+# I forget
+#
+# Revision 1.2  1996/02/02  15:49:28  slm
+# Added OBJS to directory names.
+#
+# Revision 1.1  1995/07/28  21:53:30  slm
+# Initial revision
+#
+# Revision 1.7.1.1.1.1  1994/11/01  22:33:53  hkaram
+# New branch
+#
+# Revision 1.7.1.1  1994/05/05  23:18:29  menze
+# All protocols in psync suite (divider, total_order, dispatch,
+# composer, consul_timing) are tied to the psync directory
+#
+# Revision 1.7  1994/01/12  21:43:44  menze
+#   [ 1994/01/10          menze ]
+#   Some hash and encryption utility files moved about.
+#
+# -----------------------------------------------------------------
+# The normal non-library build procedure depends on a protocol having
+# the same name as its source directory.  If there are protocols,
+# drivers or apis which are actually defined in a different directory,
+# their FILES and LIBS variables should be remapped here.  
+#
+# E.g., the protocol SRX is built from source code in a directory
+# named machnetipc.  The build procedure will define the variables
+# machnetipc_FILES and machnetipc_LIBS, but the remapping of srx_FILES
+# and srx_LIBS would need to be made in the appropriate ComposeHacks
+# directory: 
+#
+#	srx_FILES = $(machnetipc_FILES)
+#	srx_LIBS = $(machnetipc_LIBS)
+
+
+mselect_FILES = $(select_FILES)
+
+blasttest_FILES := \
+	 protocols/test/OBJS/$(HOW)/blasttest.o \
+
+
+chantest_FILES := \
+	 protocols/test/OBJS/$(HOW)/chantest.o \
+
+
+ethtest_FILES := \
+	 protocols/test/OBJS/$(HOW)/ethtest.o \
+
+
+iptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/iptest.o \
+
+
+icmptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/icmptest.o \
+
+
+sunrpctest_FILES := \
+	 protocols/test/OBJS/$(HOW)/sunrpctest.o \
+
+
+tcptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/tcptest.o \
+
+
+udptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/udptest.o \
+
+
+asptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/asptest.o \
+
+
+msptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/msptest.o \
+
+swptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/swptest.o \
+
+xrpctest_FILES := \
+	 protocols/test/OBJS/$(HOW)/xrpctest.o \

@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Internal vs. External Reference Counts</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Internal vs. External Reference Counts">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html459 HREF="node33.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html457 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html451 HREF="node31.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html461 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html460 HREF="node33.html"> Session Caching Strategies</A>
+<B>Up:</B> <A NAME=tex2html458 HREF="node27.html"> Reference Counting Sessions</A>
+<B> Previous:</B> <A NAME=tex2html452 HREF="node31.html"> Counting  xPops</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00093000000000000000> Internal vs. External Reference Counts</A></H2>
+<A NAME=int_ext_refcnts>&#160;</A>
+<P>
+Session reference counts are meant to count the number of 
+external references to the session (i.e., references held outside of
+the protocol).  If a protocol must keep track of session references
+internal to the protocol itself, a separate mechanism must be used.
+<P>
+This requirement is driven by upper protocols that require that when
+they release all of their references to a lower session, then the
+session's reference count goes to zero.  Virtual protocols that
+manipulate lower session's upper protocol pointers are specific
+examples of these types of upper protocols.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

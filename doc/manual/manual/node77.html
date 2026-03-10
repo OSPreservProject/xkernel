@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> BLAST</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" BLAST">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1508 HREF="node78.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1506 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1500 HREF="node76.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1510 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1511 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1509 HREF="node78.html"> CHAN</A>
+<B>Up:</B> <A NAME=tex2html1507 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1501 HREF="node76.html"> BIDCTL</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000175000000000000000> BLAST</A></H2>
+<P>
+<A NAME=2213></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+BLAST (RPC Blast Micro-Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+B. Welch. <i>The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+BLAST is a micro-protocol version of Sprite RPC's
+fragmentation algorithm. The algorithm was extracted from Sprite and
+made into a stand-alone protocol. BLAST takes a large message,
+fragments it into smaller packets, and sends them. 
+The maximum packet size accepted by BLAST (as returned by the GETMAXPACKET
+control op) is the product of the maximum number of fragments handled
+by BLAST (16 by default) and the optimal packet size of BLAST's lower
+protocol. Blast is tuned for the local area networks and should 
+not be used across the Internet.
+<P>
+The receiver gathers all of the packets and sends a NACK if it has
+reason to believe (through time-outs or other considerations) that
+a packet has been dropped.
+BLAST can handle any
+number on outstanding messages between two hosts (buffer space
+permitting, of course). The protocol is bidirectional; i.e., it
+supports blasts in both directions over the same session. Small
+messages take a short cut through the protocol and do not require the
+allocation of any resources.
+<P>
+The sender keeps a copy of the message
+around until a time-out occurs or the higher level protocol that sent
+the message notifies BLAST that it can free the message (through a
+FREERESOURCES control op.) Users of blast are strongly encouraged 
+to free messages as soon as possible. The sender knows which 
+BLAST (BLAST can be instantiated more than once) and which message
+to free because when a push was performed blast writes into a message
+attribute attached by CHAN (or some other high level protocol)  a pointer 
+to itself and a 32 bit integer ticket which uniquely identifies the message.
+<P>
+Because the sending BLAST may time-out and release a message before all
+fragments have been received, BLAST is not reliable. 
+It is, however, very persistent.
+<P>
+BLAST performance is critically dependant upon the time-out 
+strategy used and the initial values of those timers. As mentioned 
+earlier the sender uses a timer to free resources after a set 
+interval has occurred. Tuning this timer for use with higher 
+level protocols which do not explicitly free resources is very 
+difficult. For applications which do free resources this time-out 
+interval has no effect on performance unless it is set to too small a 
+value. The receiver sets a timer whenever a fragment from a 
+new packet arrives. The only purpose of this timer is to detect 
+the drop of the last fragment. This timer is set to some constant
+times the number of fragments in the message. If this timer 
+expires to early this is detected by the code and the constant 
+is increased by a factor of two. After a NACK is set to the 
+round trip time plus some constant times the number of 
+fragments. The purpose of this time is to generate a new NACK
+if the original NACK or retransmitted segments are lost.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+BLAST is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+BLAST neither removes nor adds anything to the participant stacks.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>FREERESOURCES:</tt>
+<DD>
+Free the storage associted with the message handle passed as 
+argument. The handle should be a value returned by xPush. 
+(protocol and session).
+<DL ><DT>Input:
+<DD> <tt>xmsg_handle_t</tt> 
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>CHAN_RETRANSMIT:</tt>
+<DD>
+This is CHAN's way of asking BLAST if it should go ahead and retransmit
+the message. BLAST returns true (1)  if and only it has received no 
+NACK's for this message since the message was sent or the last time 
+CHAN_RETRANSMIT was called. The idea being that CHAN should not 
+retransmit while BLAST is in the process of sending the message.
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> <tt>0 or 1</tt>
+<P>
+ </DL>
+<P>
+<DT><tt>BLAST_SETOUTSTANDINGMSGS:</tt>
+<DD>
+Set the number of outstanding messages allowed (protocol only).
+<DL ><DT>Input:
+<DD> <tt>int</tt> 
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>BLAST_GETOUTSTANDINGMSGS:</tt>
+<DD>
+Get the number of outstanding messages allowed (protocol only).
+<DL ><DT>Input:
+<DD>  none
+<DT>Output:
+<DD> <tt>int</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+BLAST requires only its lower transport protocol.  Since BLAST doesn't
+use host addresses, it can sit on top of protocols using different
+address types without modification.
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Sean O'Malley and Ed Menze
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1508 HREF="node78.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1506 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1500 HREF="node76.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1510 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1511 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1509 HREF="node78.html"> CHAN</A>
+<B>Up:</B> <A NAME=tex2html1507 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1501 HREF="node76.html"> BIDCTL</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

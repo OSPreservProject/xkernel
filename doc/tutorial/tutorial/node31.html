@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Counting  xPops</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Counting  xPops">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html448 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html446 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html442 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html450 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html449 HREF="node32.html"> Internal vs. External </A>
+<B>Up:</B> <A NAME=tex2html447 HREF="node29.html"> Reference counts</A>
+<B> Previous:</B> <A NAME=tex2html443 HREF="node30.html"> Counting External References</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00092200000000000000> Counting  xPops</A></H3>
+<A NAME=cnt_xpops>&#160;</A>
+<P>
+To understand the second component of the reference count, the number
+of outstanding  xPops on a session, it is important to realize
+that a protocol does not have explicit references to its own sessions.
+That is, while a protocol usually maintains pointers to its sessions
+(in a map) and invokes operations on them, the sessions' reference
+counts do not take these pointers into account.  (This is why 
+xCreateSessn returns an object with a reference count of 0 and not
+1.)
+<P>
+For a protocol to safely send this session pointer outside of the
+protocol (e.g., as a parameter in  xDemux), it needs to turn the
+pointer into a reference by incrementing the session's reference
+count.  It could do this by calling  xDuplicate on the session
+as soon as it is extracted from the session map, making the external
+call, and then closing the session.  But since all protocols must do
+this for incoming messages, this functionality has been absorbed into
+ xPop, that is,  xPop increments the reference count of
+the session before calling the pop function and decrements it
+(possibly calling the session's close operation) afterwards.
+<P>
+It could be argued that all UPI functions, not just  xPop,
+should indicate their use of a session by incrementing the reference
+count at their start and decrementing it at their completion.  To
+perform any other UPI operation on a session, however, you must
+already have a reference to that session.  As long as an  xClose
+is not performed on that reference, the session is not going to go
+away; maintaining reference counts for these operations is not
+necessary.   xPops are different in that a session's reference
+count does not reflect that its protocol may send messages up through
+it.
+<P>
+Note that reference counts will not help a protocol which performs an
+ xClose on a session reference while another thread has an
+outstanding operation on that same reference.  To perform such a
+sequence is a protocol error.  If two threads share a session
+reference, they should either synchronize to avoid such sequences or
+they should duplicate the reference with  xDuplicate and each
+thread should  xClose its reference when it is through.
+<P>
+<BR> <HR><A NAME=tex2html448 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html446 HREF="node29.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html442 HREF="node30.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html450 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html449 HREF="node32.html"> Internal vs. External </A>
+<B>Up:</B> <A NAME=tex2html447 HREF="node29.html"> Reference counts</A>
+<B> Previous:</B> <A NAME=tex2html443 HREF="node30.html"> Counting External References</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

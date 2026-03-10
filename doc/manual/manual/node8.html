@@ -1,0 +1,239 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Type Definitions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Type Definitions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html638 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html636 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html630 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html640 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html641 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html639 HREF="node9.html"> Protocol and Session </A>
+<B>Up:</B> <A NAME=tex2html637 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html631 HREF="node7.html"> Uniform Protocol Interface </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00031000000000000000> Type Definitions</A></H2>
+<A NAME=upi_type_defs>&#160;</A>
+<P>
+<H3><A NAME=SECTION00031100000000000000> Protocol and Session Objects</A></H3>
+<A NAME=Protl_Sessn>&#160;</A>
+<A NAME=102></A>
+<A NAME=103></A>
+<P>
+The Protl and Sessn structures are the fundamental
+objects in the system.  Most fields in the Protl and 
+Sessn structures are not directly read or written by the programmer;
+those that are available to the programmer are so indicated in the
+comments.
+<P>
+<PRE><TT> 
+		typedef struct protl {
+<P>
+				char         		*name;      				/* the protocol name, e.g., ``ethdrv'' */
+<P>
+				char         		*instName;  				/* the instance name, e.g., ``SE0'' */
+<P>
+				char         		*fullName;  				/* the name given in graph.comp, e.g., ``ethdrv/SE0'' */
+<P>
+				char         		*state;     				/* readable/writable */
+<P>
+				Binding      		binding;    				/* readable/writable */
+<P>
+				int          		id;
+<P>
+				int          		*traceVar;  				/* readable */
+<P>
+				/* pointers to protocols configured below this one */
+<P>
+				int          		numdown;    				/* readable - total number in down list */
+<P>
+				int          		downlistsz; 				/* size of downlist */
+<P>
+				struct protl 		*down[8];   				/* first 8 in down list */
+<P>
+				struct protl 		**downlist; 				/* overflow from down array */
+<P>
+				/* interface functions */
+<P>
+				XOpenFunc           				open;
+<P>
+				XOpenEnableFunc     				openenable;
+<P>
+				XOpenDisableFunc    				opendisable;
+<P>
+				XOpenDisableAllFunc 				opendisableall;
+<P>
+				XOpenDoneFunc       				opendone;
+<P>
+				XCloseDoneFunc      				closedone;
+<P>
+				XDemuxFunc          				demux;
+<P>
+				XCallDemuxFunc      				calldemux;
+<P>
+				XControlProtlFunc   				controlprotl;
+<P>
+		} *Protl;
+<P>
+</TT></PRE>
+<P>
+<PRE><TT> 
+		typedef struct sessn {
+<P>
+				char          		*state;     				/* readable/writable */
+<P>
+				Binding       		binding;    				/* readable/writable */
+<P>
+				int           		rcnt;
+<P>
+				unsigned char 		idle;
+<P>
+				/* pointers to open sessions below this one */
+<P>
+				int           		numdown;    				/* readable - total number in down list */
+<P>
+				int           		downlistsz; 				/* size of downlist */
+<P>
+				struct sessn  		*down[8];   				/* first 8 in down list */
+<P>
+				struct sessn  		**downlist; 				/* overflow from down array */
+<P>
+				/* interface functions */
+<P>
+				XCloseFunc           				close;
+<P>
+				XPopFunc             				pop;
+<P>
+				XCallPopFunc         				callpop;
+<P>
+				XPushFunc            				push;
+<P>
+				XCallFunc            				call;
+<P>
+				XControlSessnFunc    				controlsessn;
+<P>
+				XGetParticipantsFunc 				getparticipants;
+<P>
+				XDuplicateFunc       				duplicate;
+<P>
+				/* pointers to protocols associated with this session */
+<P>
+				struct protl  		*myprotl;   				/* session is an instance of this protocol */
+<P>
+				struct protl  		*up;        				/* session was created by this protocol */
+<P>
+				struct protl  		*hlpType;   				/* session was created on behalf of this protocol */
+<P>
+		} *Sessn;
+<P>
+</TT></PRE>
+<P>
+If you think of the x-kernel
+  as implementing protocol and session graphs,
+then each Protl represents a node in the protocol graph and
+each Sessn represents a node in the session graph.  A
+protocol's down vector represents protocol graph edges; it
+contains pointers to the Protls that are below the protocol in
+the graph.  The same is true for a session's down vector.  The
+fields myprotl and up in the Sessn structure link
+a session to the protocols that own and created it, respectively.
+<P>
+For historical reasons, there are some fields in the actual Protl
+and Sessn structures that aren't shown in this document.
+These fields should not be used, as they will eventually be removed.
+<P>
+<H3><A NAME=SECTION00031200000000000000> Enable Objects</A></H3>
+<A NAME=enable_objs>&#160;</A>
+<A NAME=125></A>
+<P>
+Protocol writers use Enable objects to remember 
+xOpenEnable calls. Typically, a protocol saves a pointer to an 
+Enable object in its passive map, using mapBind. An 
+Enable object has a field for reference counting.  Calls to 
+xOpenEnable with identical participants (the calls are redundant with
+respect to session creation) must be reference counted in order to
+properly handle xOpenDisable calls.
+<P>
+<PRE><TT> 
+		typedef struct xenable {
+<P>
+				Protl   		hlp;     		/* upper protocol */
+<P>
+				Protl   		hlpType; 		/* upper protocol */
+<P>
+				Binding 		binding; 		/* from mapBind */
+<P>
+				int     		rcnt;    		/* use count */
+<P>
+		}Enable;
+<P>
+</TT></PRE>
+<P>
+<H3><A NAME=SECTION00031300000000000000> Return Values</A></H3>
+<A NAME=return_values>&#160;</A>
+<P>
+Most routines have a return value type of XkReturn, which is
+either XK_SUCCESS or XK_FAILURE.  Routines that return
+type Protl or Sessn have a failure value of 
+ERR_PROTL or ERR_SESSN, respectively.  Some message handling
+routines use type XkHandle (see Section <A HREF="node9.html#xPush">2.2.13</A>).  Severe
+error conditions will result in console error messages and the
+termination of the x-kernel
+ .
+<P>
+<H3><A NAME=SECTION00031400000000000000> Function Types</A></H3>
+<A NAME=function_types>&#160;</A>
+<P>
+The following function typedefs are used in the Protl and 
+Sessn structures.
+<P>
+<PRE><TT> 
+		typedef struct sessn 		*(*XOpenFunc)(Protl, Protl, Protl, Part *);
+<P>
+		typedef XkReturn     		(*XOpenEnableFunc)(Protl, Protl, Protl, Part *);
+<P>
+		typedef XkReturn     		(*XOpenDisableFunc)(Protl, Protl, Protl, Part *);
+<P>
+		typedef XkReturn     		(*XOpenDisableAllFunc)(Protl, Protl);
+<P>
+		typedef XkReturn     		(*XOpenDoneFunc)(Protl, Protl, Sessn, Protl);
+<P>
+		typedef XkReturn     		(*XCloseDoneFunc)(Sessn);
+<P>
+		typedef XkReturn     		(*XDemuxFunc)(Protl, Sessn, Msg *);
+<P>
+		typedef XkReturn     		(*XCallDemuxFunc)(Protl, Sessn, Msg *, Msg *);
+<P>
+		typedef int          		(*XControlProtlFunc)(Protl, int, char *, int);
+<P>
+		typedef XkReturn     		(*XCloseFunc)(Sessn);
+<P>
+		typedef XkReturn     		(*XPopFunc)(Sessn, Sessn, Msg *, void *);
+<P>
+		typedef XkReturn     		(*XCallPopFunc)(Sessn, Sessn, Msg *, void *, Msg *);
+<P>
+		typedef XkHandle     		(*XPushFunc)(Sessn, Msg *);
+<P>
+		typedef XkReturn     		(*XCallFunc)(Sessn, Msg *, Msg *);
+<P>
+		typedef int          		(*XControlSessnFunc)(Sessn, int, char *, int);
+<P>
+		typedef Part         		*(*XGetParticipantsFunc)(Sessn);
+<P>
+		typedef XkReturn     		(*XDuplicateFunc)(Sessn);
+<P>
+</TT></PRE>
+<P>
+<BR> <HR><A NAME=tex2html638 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html636 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html630 HREF="node7.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html640 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html641 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html639 HREF="node9.html"> Protocol and Session </A>
+<B>Up:</B> <A NAME=tex2html637 HREF="node7.html"> Uniform Protocol Interface </A>
+<B> Previous:</B> <A NAME=tex2html631 HREF="node7.html"> Uniform Protocol Interface </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

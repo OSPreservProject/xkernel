@@ -1,0 +1,512 @@
+set ip = ip, ip vnet, vnet eth arp, arp eth, eth ethd, ethd sim;
+set tcpTraff = btcp;
+set tcpMegS = vtcp;
+set tcpMegR = btcp;
+set ed = 0;
+set len1 = 1024;
+set len2 = 1024;
+set coll = off;
+set buf1 = 400;
+set thresh1 = 200;
+set delay1 = 10s;
+set buf2 = 400;
+set thresh2 = 200;
+set delay2 = 10s;
+set rbufs = 60;
+set qmin = 1;
+set qmax = 60;
+set time = 15s;
+set megTime1 = 12s;
+set megTime2 = 12s;
+set cit = 90;
+set cit2 = 90;
+set begdur = 7 -begint=2;
+set begcit = 25;
+#set tcpTrace1 = ;
+set tcpTrace1 = -tcpTrace=350000:5;
+set tcpTrace2 = ;
+#set trafficTrace = -trafficTrace=120000;
+set trafficTrace = ;
+set ethdTrace = ;
+#set ethdTrace = -ethdTraceIn -ethdTraceOut;
+set db = db/junk -tcpTimerAuto ;
+set group = b;
+set prate = 45Mb;
+set pdelay0 = 7ms;
+set pdelay1 = 28ms;
+set pdelay2 = 9ms;
+set erateBig = 45Mb;
+set erate = 100Mb;
+set emaxpkt = 1500;
+set ehdrsize = 12;
+set edelay40 = 0;
+set edelay41 = 140us;
+set edelay42 = 780us;
+set edelay1 = 1120us;
+set edelay2 = 5830us;
+set edelay3 = 630us;
+set edelay4 = 3370us;
+set edelay5 = 1870us;
+set edelay6 = 2300us;
+set edelay7 = 3010us;
+set edelay8 = 430us;
+set edelay9 = 2830us;
+set edelay10 = 1700us;
+set edelay11 = 4030us;
+set edelay12 = 840us;
+set edelay13 = 1930us;
+set edelay14 = 3450us;
+set edelay15 = 2350us;
+set edelay16 = 1390us;
+set dbStr1 = -dbStr=rbufs:$rbufs;
+set dbStr2 = -dbStr=group:$group;
+set dbStr3 = -dbStr=qmin:$qmin;
+set dbStr4 = -dbStr=qmax:$qmax;
+
+#
+# Routers
+#
+router FCFS LA;
+ rtable = 192.0.1.0 192.0.1.0, 192.0.2.0 192.0.2.0, 192.0.3.0 192.0.3.0, 
+	192.0.4.0 192.0.4.0, 192.0.40.0 192.0.40.0, 0.0.0.0 192.0.50.2;
+ args = buf=$rbufs, qmin=$qmin, qmax=$qmax, shortTrace=30000, timeInc=10000, 
+	traceQueue=192.0.50.1, traceInOut=192.0.50.1, traceQueueLen=192.0.50.1,
+	traceOut=192.0.50.1;
+
+router FCFS SF;
+ rtable = 192.0.5.0 192.0.5.0, 192.0.6.0 192.0.6.0, 192.0.7.0 192.0.7.0, 
+	192.0.8.0 192.0.8.0, 192.0.1.0 192.0.50.1, 192.0.2.0 192.0.50.1, 
+	192.0.3.0 192.0.50.1, 192.0.4.0 192.0.50.1, 192.0.40.0 192.0.50.1, 
+	0.0.0.0 192.0.51.2;
+ args = buf=$rbufs, qmin=$qmin, qmax=$qmax, timeInc=10000, 
+	traceQueue=192.0.50.2, traceInOut=192.0.50.2, traceOut=192.0.50.2, 
+	traceQueueLen=192.0.50.2, traceQueue=192.0.51.1, traceInOut=192.0.51.1,
+	traceOut=192.0.51.1, traceQueueLen=192.0.51.1, pktTrace=100000:8, 
+	pktTraceBeginTime=5s, pktTraceEndTime=8s, 
+	pktTracePortOut=192.0.51.1 ;
+
+router FCFS CH;
+ rtable = 192.0.9.0 192.0.9.0, 192.0.10.0 192.0.10.0, 192.0.11.0 192.0.11.0, 
+	192.0.12.0 192.0.12.0, 192.0.41.0 192.0.41.0, 192.0.13.0 192.0.52.2, 
+	192.0.14.0 192.0.52.2, 192.0.15.0 192.0.52.2, 192.0.16.0 192.0.52.2, 
+	192.0.42.0 192.0.52.2, 0.0.0.0 192.0.51.1;
+ args = buf=$rbufs, qmin=$qmin, qmax=$qmax, shortTrace=50000, timeInc=10000, 
+	traceQueue=192.0.51.2, traceInOut=192.0.51.2, traceOut=192.0.51.2, 
+	traceQueueLen=192.0.51.2, traceQueue=192.0.52.1, traceInOut=192.0.52.1,
+	traceOut=192.0.52.1, traceQueueLen=192.0.52.1;
+
+router FCFS CL;
+ rtable = 192.0.13.0 192.0.13.0, 192.0.14.0 192.0.14.0, 192.0.15.0 192.0.15.0,
+	 192.0.16.0 192.0.16.0, 192.0.42.0 192.0.42.0, 0.0.0.0 192.0.52.1;
+ args = buf=$rbufs, qmin=$qmin, qmax=$qmax, shortTrace=30000, timeInc=10000, 
+	traceQueue=192.0.52.2, traceInOut=192.0.52.2, traceQueueLen=192.0.52.2,
+	traceOut=192.0.52.2;
+
+# 
+# Hosts (megtest)
+#
+host h1n40;
+ protocols = megtest $tcpMegS, $tcpMegS $ip;
+ args =  -c192.0.42.1 -buf=$buf1 -len=$len1 $tcpTrace1 -thresh=$thresh1 
+	-ethdDelay=$ed -megTime=$megTime1 -delay=$delay1 -dbStr2=delay:$delay1
+	 -db=$db -timeInc=10000 -ethdTraceOut -ethdTraceIn $dbStr1 $dbStr2 
+	$dbStr3 $dbStr4;
+ 
+host h2n40;
+ protocols = megtest $tcpMegS, $tcpMegS $ip;
+ args =  -c192.0.41.1 -buf=$buf2 -len=$len2 $tcpTrace2 -thresh=$thresh2 
+	-ethdDelay=$ed -megTime=$megTime2 -delay=$delay2 -dbStr2=delay:$delay2
+	 -db=$db -timeInc=10000 -ethdTraceOut -ethdTraceIn $dbStr1 $dbStr2 
+	$dbStr3 $dbStr4;
+ 
+host h1n41;
+ protocols = megtest $tcpMegR, $tcpMegR $ip;
+ args = -s -len=$len2 -buf=$buf2 -ethdDelay=$ed -timeInc=10000 -ethdTraceIn 
+	-ethdTraceOut;
+ 
+host h1n42;
+ protocols = megtest $tcpMegR, $tcpMegR $ip;
+ args = -s -len=$len1 -buf=$buf1 -ethdDelay=$ed -timeInc=10000 -ethdTraceIn 
+	-ethdTraceOut;
+
+#
+# Hosts (traffic)
+#
+
+# LA Nodes
+
+host h1n1;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.5.1 192.0.9.1 192.0.13.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -begkeep=200 -cit=$cit2 -db=$db -trafficTime=$time 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 -reset=10;
+
+host h2n1;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.6.1 192.0.10.1 192.0.14.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n1;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.7.1 192.0.11.1 192.0.15.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n2;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.8.1 192.0.12.1 192.0.16.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n2;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.5.2 192.0.9.2 192.0.13.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n3;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.6.2 192.0.10.2 192.0.14.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n3;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.7.2 192.0.11.2 192.0.15.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n3;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.8.2 192.0.12.2 192.0.16.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n4;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.5.3 192.0.9.3 192.0.13.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n4;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.7.3 192.0.11.3 192.0.15.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n4;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=1 192.0.12.1 -cit=50 -db=$db -trafficTime=$time 
+	-trafficTrace=120000 -ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 
+	$dbStr3 -showTraffic;
+
+# SF Nodes
+
+host h1n5;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.1 192.0.9.1 192.0.13.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time 
+	-trafficTrace=120000 -ethdDelay=$ed $dbStr1 $dbStr2 $dbStr3  
+	-timeInc 10000 -ethdTraceIn -ethdTraceOut;
+
+host h2n5;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.1 192.0.10.1 192.0.14.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n5;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.1 192.0.11.1 192.0.15.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n6;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.1 192.0.12.1 192.0.16.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n6;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.2 192.0.9.2 192.0.13.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n7;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.2 192.0.10.2 192.0.14.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n7;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.2 192.0.11.2 192.0.15.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n7;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.2 192.0.12.2 192.0.16.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n8;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.3 192.0.9.3 192.0.13.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n8;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.3 192.0.11.3 192.0.15.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+# CH Nodes
+
+host h1n9;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.1 192.0.5.1 192.0.13.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $dbStr1 $dbStr2 $dbStr3   -timeInc 10000 -ethdTraceIn 
+	-ethdTraceOut;
+
+host h2n9;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.1 192.0.6.1 192.0.14.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n9;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.1 192.0.7.1 192.0.15.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n10;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.1 192.0.8.1 192.0.16.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n10;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.2 192.0.5.2 192.0.13.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n11;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.2 192.0.6.2 192.0.14.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n11;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.2 192.0.7.2 192.0.15.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n11;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.2 192.0.8.2 192.0.16.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n12;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.3 192.0.5.3 192.0.13.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n12;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.3 192.0.7.3 192.0.15.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+# CL Nodes
+
+host h1n13;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.1 192.0.5.1 192.0.9.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n13;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.1 192.0.6.1 192.0.10.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n13;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.1 192.0.7.1 192.0.11.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n14;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.1 192.0.8.1 192.0.12.1 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n14;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.2 192.0.5.2 192.0.9.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n15;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.2.2 192.0.6.2 192.0.10.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n15;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.2 192.0.7.2 192.0.11.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h3n15;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.4.2 192.0.8.2 192.0.12.2 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h1n16;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.1.3 192.0.5.3 192.0.9.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+host h2n16;
+ protocols = traffic $tcpTraff, $tcpTraff $ip;
+ args = -hosts=3 192.0.3.3 192.0.7.3 192.0.11.3 -s1 -begcit=$begcit 
+	-begdur=$begdur -cit=$cit -db=$db -trafficTime=$time $trafficTrace 
+	-ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 ;
+
+#
+# Networks
+#
+net ETH 192.0.40.0;
+ connections = LA 0.0.0.100, h1n40 ethd 0.0.0.1, h2n40 ethd 0.0.0.2;
+ args = rate=$erateBig, delay=$edelay40, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.41.0;
+ connections = CH 0.0.0.100, h1n41 ethd 0.0.0.1;
+ args = rate=$erateBig, delay=$edelay41, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.42.0;
+ connections = CL 0.0.0.100, h1n42 ethd 0.0.0.1;
+ args = rate=$erateBig, delay=$edelay42, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.1.0;
+ connections = LA 0.0.0.100, h1n1 ethd 0.0.0.1, h2n1 ethd 0.0.0.2, 
+	h3n1 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay1, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.2.0;
+ connections = LA 0.0.0.100, h1n2 ethd 0.0.0.1, h2n2 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay2, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.3.0;
+ connections = LA 0.0.0.100, h1n3 ethd 0.0.0.1, h2n3 ethd 0.0.0.2, 
+	h3n3 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay3, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.4.0;
+ connections = LA 0.0.0.100, h1n4 ethd 0.0.0.1, h2n4 ethd 0.0.0.2, 
+	h3n4 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay4, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.5.0;
+ connections = SF 0.0.0.100, h1n5 ethd 0.0.0.1, h2n5 ethd 0.0.0.2, 
+	h3n5 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay5, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.6.0;
+ connections = SF 0.0.0.100, h1n6 ethd 0.0.0.1, h2n6 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay6, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.7.0;
+ connections = SF 0.0.0.100, h1n7 ethd 0.0.0.1, h2n7 ethd 0.0.0.2, 
+	h3n7 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay7, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.8.0;
+ connections = SF 0.0.0.100, h1n8 ethd 0.0.0.1, h2n8 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay8, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.9.0;
+ connections = CH 0.0.0.100, h1n9 ethd 0.0.0.1, h2n9 ethd 0.0.0.2, 
+	h3n9 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay9, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.10.0;
+ connections = CH 0.0.0.100, h1n10 ethd 0.0.0.1, h2n10 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay10, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.11.0;
+ connections = CH 0.0.0.100, h1n11 ethd 0.0.0.1, h2n11 ethd 0.0.0.2, 
+	h3n11 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay11, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.12.0;
+ connections = CH 0.0.0.100, h1n12 ethd 0.0.0.1, h2n12 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay12, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.13.0;
+ connections = CL 0.0.0.100, h1n13 ethd 0.0.0.1, h2n13 ethd 0.0.0.2, 
+	h3n13 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay13, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net ETH 192.0.14.0;
+ connections = CL 0.0.0.100, h1n14 ethd 0.0.0.1, h2n14 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay14, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.15.0;
+ connections = CL 0.0.0.100, h1n15 ethd 0.0.0.1, h2n15 ethd 0.0.0.2, 
+	h3n15 ethd 0.0.0.3;
+ args = rate=$erate, delay=$edelay15, maxPacket=$emaxpkt, hdrSize=$ehdrsize,
+	 collisions=$coll;
+
+net ETH 192.0.16.0;
+ connections = CL 0.0.0.100, h1n16 ethd 0.0.0.1, h2n16 ethd 0.0.0.2;
+ args = rate=$erate, delay=$edelay16, maxPacket=$emaxpkt, hdrSize=$ehdrsize, 
+	collisions=$coll;
+
+net PP 192.0.50.0;
+ connections = LA 0.0.0.1, SF 0.0.0.2;
+ args = rate=$prate, delay=$pdelay0;
+
+net PP 192.0.51.0;
+ connections = SF 0.0.0.1, CH 0.0.0.2;
+ args = rate=$prate, delay=$pdelay1;
+
+net PP 192.0.52.0;
+ connections = CH 0.0.0.1, CL 0.0.0.2;
+ args = rate=$prate, delay=$pdelay2;
+
+
+

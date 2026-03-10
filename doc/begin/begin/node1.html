@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Ten Step Process</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Ten Step Process">
+<meta name="keywords" value="begin">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html17 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html15 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html9 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>         <BR>
+<B> Next:</B> <A NAME=tex2html18 HREF="node2.html"> Troubleshooting</A>
+<B>Up:</B> <A NAME=tex2html16 HREF="begin.html">Getting Started with the </A>
+<B> Previous:</B> <A NAME=tex2html10 HREF="begin.html">Getting Started with the </A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00010000000000000000> Ten Step Process</A></H1>
+<P>
+<OL><LI> Create directory <tt>/usr/xkernel</tt> and copy the compressed tar
+file from <tt>ftp://ftp.cs.arizona.edu/xkernel/xkernel.tar.Z</tt> into
+this directory. Then type:
+<P>
+<blockquote> <tt>cd /usr/xkernel</tt><BR>
+<tt>uncompress xkernel.tar.Z</tt><BR>
+<tt>tar xf xkernel.tar</tt>
+</blockquote>
+This will create several subdirectories in <tt>/usr/xkernel</tt>.  A
+description of the <i>x</i>-kernel  directory hierarchy can be found in 
+<tt>/usr/xkernel/README</tt>. Note that you can skip this step if the 
+<i>x</i>-kernel has already been installed at your site.
+<P>
+<LI> Create a directory in which you will build an instance of the
+<i>x</i>-kernel . This is called your build directory, and in general, each
+different configuration of the <i>x</i>-kernel  has its own build directory.
+<blockquote> <tt>cd /usr/xkernel/user_level/build</tt><BR>
+<tt>mkdir solaris</tt>
+</blockquote>
+If directory <tt>/usr/xkernel/user_level/build/solaris</tt> already
+exists---because someone else has already followed this
+procedure---then you have two choices.
+<P>
+<OL><LI> Select another name for your build directory (e.g.,
+<tt>mydir</tt>) and create a directory with this name in directory 
+<tt>/usr/xkernel/user_level/build</tt>. The catch to this option is that 
+you have to either have write permission in directory 
+<tt>/usr/xkernel/user_level/build</tt>, or you have to have someone that 
+has write permission create your build directory for you.
+<P>
+<LI> Create a build directory in your own home directory; e.g., 
+<tt>/usr/llp/xk_build/solaris</tt>. This is the preferred approach if a 
+lot of different people are going to be building the <i>x</i>-kernel .
+</OL>
+<P>
+Substitute the name of your build directory, as appropriate, in the
+rest of the steps.
+<P>
+<LI> Copy configuration files into your build directory.
+<blockquote> <tt>cd /usr/xkernel/user_level/build/solaris</tt><BR>
+<tt>cp ../Template/Makefile.solaris Makefile</tt><BR>
+<tt>cp ../Template/graph.comp .</tt><BR>
+<tt>mkdir client server</tt><BR>
+<tt>cp ../Template/rom.client client/rom</tt><BR>
+<tt>cp ../Template/rom.server server/rom</tt><BR>
+<tt>chmod 664 Makefile graph.comp client/rom server/rom</tt>
+</blockquote>
+Note that if your build directory is not in <tt>
+/usr/xkernel/user_level/build</tt>, then you will have to use the full
+path names for these various files (e.g., 
+<tt>/usr/xkernel/user_level/build/Template/graph.comp</tt>) rather than the
+relative path names (e.g., <tt>../Template/graph.comp</tt>) given above.
+<P>
+<LI> Edit the <tt>``XRT =''</tt> line of the <tt>Makefile</tt> you just 
+copied into your build directory to reflect the root of your <i>x</i>-kernel 
+source tree.  Assuming your tree is at <tt>/usr/xkernel</tt>, this means
+changing
+<blockquote> <tt>XRT = ../../..</tt>
+</blockquote>
+to
+<blockquote> <tt>XRT = /usr/xkernel</tt>
+</blockquote>
+Note that this step is necessary only if your build directory is
+underneath your home directory. It is not necessary if your build
+directory is in <tt>/usr/xkernel/user_level/build</tt> since from there,
+<tt>../../..</tt> already points to the root of the <i>x</i>-kernel  source tree.
+<P>
+<LI> Edit the last line of the <tt>graph.comp</tt> file you just copied
+into your build directory to reflect the root of your <i>x</i>-kernel  tree. Assuming
+your tree is at <tt>/usr/kernel</tt>, this means changing
+<blockquote> <tt>prottbl=/cs/x33/etc/prottbl.std;</tt>
+</blockquote>
+to
+<blockquote> <tt>prottbl=/usr/xkernel/etc/prottbl.std;</tt>
+</blockquote>
+<P>
+<LI> Edit the two <tt>rom</tt> files you just copied to reflect
+the addresses of the two machines on which you will be running the
+<i>x</i>-kernel . This will involve editing the <tt>Real IP address</tt> field of
+the two lines that begin with <tt>arp</tt>. Specifically, edit 
+<tt>client/rom</tt> by changing 192.12.69.186 in the first <tt>arp</tt> 
+line to the IP address of machine <b>A</b>, and by changing 192.12.69.35 in 
+the second <tt>arp</tt> line to the IP address of machine <b>B</b>. Edit 
+<tt>server/rom</tt> in exactly the same way.
+<P>
+<P>
+Note that <b>A</b> and <b>B</b> can be the same machine, in this case, the same
+IP address is used in the <tt>rom</tt> file for both machines.
+<P>
+<LI> Put <tt>/usr/xkernel/bin/solaris-sparc</tt> and 
+<tt>/usr/xkernel/bin</tt> in your search path. They should appear before
+<tt>/bin</tt> and <tt>/usr/bin</tt> in order to pick up GNU <tt>make</tt>
+before the standard Unix <tt>make</tt>. If you are building the <i>x</i>-kernel  on
+a platform other than Solaris, then substitute <tt>sunos-sparc</tt>,
+<tt>osf1-alpha</tt>, <tt>irix-mips</tt>, <tt>linux-alpha</tt>, or <tt>linux-x86</tt> 
+for  <tt>solaris-sparc</tt>, as appropriate. Also, make sure the GNU C compiler
+<tt>(gcc)</tt> is in your search path. (At Arizona, <tt>gcc</tt> can be
+found in directory <tt>/usr/local/bin</tt>.)
+<P>
+<LI> Build libraries necessary for your <i>x</i>-kernel . This could take quite
+a while.
+<blockquote> <tt>cd /usr/xkernel/user_level/build/solaris</tt><BR>
+<tt>make system</tt>
+</blockquote>
+Note that you can skip this step if you are not the first person to
+build an <i>x</i>-kernel  for this platform.
+<P>
+<LI> You are now ready to build the <i>x</i>-kernel .
+<blockquote> <tt>cd /usr/xkernel/user_level/build/solaris</tt><BR>
+<tt>make compose</tt><BR>
+<tt>make depend</tt><BR>
+<tt>make</tt>
+</blockquote>
+This sequence should result in the creation of the binary file 
+<tt>xkernel</tt> in your build directory. Note that you may see what appear 
+to be error messages about missing files (e.g., <tt>Makefile.local</tt> and
+<tt>DEPS/Makedep.*</tt>) when you run <tt>make compose</tt>.  These
+warnings can be ignored.
+<P>
+<LI> You are now ready to run the <i>x</i>-kernel . This will involve
+being logged onto both machines <b>A</b> and <b>B</b>. This is easiest to do by
+using a window-based interface and opening a separate terminal (shell)
+window on both <b>A</b> and <b>B</b>. First, on machine <b>A</b> type:
+<blockquote> <tt>cd /usr/xkernel/user_level/build/solaris/server</tt><BR>
+<tt>../xkernel -s</tt>
+</blockquote>
+This starts a version of the <i>x</i>-kernel  on machine <b>A</b> that will act as
+a server for this run. Second, on machine <b>B</b> type:
+<blockquote> <tt>cd /usr/xkernel/user_level/build/solaris/client</tt><BR>
+<tt>../xkernel -c128.1.2.3</tt>
+</blockquote>
+This starts a version of the <i>x</i>-kernel  on machine <b>B</b> that will act as a
+client for this run. Note that you have to start the server before
+the client. When the run is over, you can kill the <i>x</i>-kernel  by typing 
+<tt>Control-C</tt> on both <b>A</b> and <b>B</b>.
+<P>
+<P>
+The run involves the client establishing a TCP connection to the
+server, with a sequence of different-sized messages then sent back and
+forth between the client and the server. The time it takes to exchange
+100 messages of each size between the client and the server will be
+printed out. For example, the output on the client will consist of a
+sequence of lines that look something like this:
+<PRE>Protocol: TCP
+Time: Fri Jun  6 16:16:11 1997
+Host: cicada.CS.Arizona.EDU
+Participant: client
+Round Trips: 100 
+
+Message Length (bytes): 1
+Times (sec):
+select: Interrupted system call
+     0.061818
+     0.060986
+     0.063218
+</PRE>
+This means it took 0.061818 seconds (or 61ms) to send 100, 1-byte
+messages between the client and server machines, for an average of
+.61ms per round-trip.
+<P>
+</OL><BR> <HR><A NAME=tex2html17 HREF="node2.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html15 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html9 HREF="begin.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>         <BR>
+<B> Next:</B> <A NAME=tex2html18 HREF="node2.html"> Troubleshooting</A>
+<B>Up:</B> <A NAME=tex2html16 HREF="begin.html">Getting Started with the </A>
+<B> Previous:</B> <A NAME=tex2html10 HREF="begin.html">Getting Started with the </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Sat Jul  5 10:50:07 MST 1997</I>
+</ADDRESS>
+</BODY>

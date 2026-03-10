@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Releasing a Protocol</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Releasing a Protocol">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3462 HREF="node215.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3460 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3454 HREF="node213.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3464 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3465 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3463 HREF="node215.html">References</A>
+<B>Up:</B> <A NAME=tex2html3461 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html3455 HREF="node213.html"> Troubleshooting</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION000150000000000000000> Releasing a Protocol</A></H1>
+<A NAME=releasing>&#160;</A>
+<P>
+Once you have debugged and tuned a new protocol, you can make it
+available for others to use by creating a new directory in <tt>
+<P>
+/usr/xkernel/protocols</tt>, copying your source files into that
+directory, creating a makefile in that directory, and modifying the
+makefile in <tt>
+  /usr/xkernel/protocols</tt>.  If your protocol is a
+device driver, instead put the source files in <tt>
+<P>
+/usr/xkernel/user_level/platforms/PLATFORM/drivers</tt>, where <tt>
+<P>
+PLATFORM</tt> is one of <tt>
+  sunos</tt>, <tt>
+  solaris</tt>, <tt>
+  osf1</tt>, <tt>
+<P>
+irix</tt>, or <tt>
+  linux</tt>.
+<P>
+If you want to make your new protocol available to other sites, then
+make a tar file of your protocol available and drop a note to <tt>
+<P>
+xkernel-help@cs.arizona.edu</tt>.  We will include your protocol in the
+next release.  You should also create a ``man page'' for you protocol
+similar to those found in the Appendix.  The source files for these
+man pages are in <tt>
+  /usr/xkernel/doc/manual/protocols</tt>.
+<P>
+
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

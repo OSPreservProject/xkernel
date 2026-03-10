@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Object-Based Protocol Implementation</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Object-Based Protocol Implementation">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html113 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html111 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html105 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html115 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html114 HREF="node3.html"> Protocols and Sessions</A>
+<B>Up:</B> <A NAME=tex2html112 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html106 HREF="node1.html">Contents</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00020000000000000000> Object-Based Protocol Implementation</A></H1>
+<A NAME=secoop>&#160;</A>
+<P>
+The <b>x</b>-kernel provides an object-based framework for implementing
+protocols, that is, the key abstractions of the <b>x</b>-kernel are
+represented by objects. An object may be conveniently thought of as a
+data structure with a collection of operations that are <em>
+exported</em>, that is, made available for invocation by other objects.
+Objects that have similar features are grouped into classes, with two
+obvious object classes for a protocol implementation environment being
+the <em> protocol</em> and the <i> message</i>.
+<P>
+To better understand the role played by the <b>x</b>-kernel, think of a
+protocol as an abstract object, one that exports both a <i> service
+interface</i> and a <i> peer-to-peer interface</i>.  The former defines the
+operations by which other protocols on the same machine invoke the
+services of this protocol, while the latter defines the form and
+meaning of messages exchanged between peers (instances of the same
+protocol running on different machines) to implement this service. In
+a nutshell, the <b>x</b>-kernel provides a concrete representation for a
+protocol's service interface.  While the protocol's specification
+defines what it means to send or receive a message using the
+protocol's service interface, the <b>x</b>-kernel defines the precise way
+in which these operations are invoked in a given system. For example,
+the <b>x</b>-kernel's operations for sending and receiving a message are
+ xPush and  xPop, respectively. An <b>x</b>-kernel protocol
+object would consist of an implementation of  xPush and 
+xPop that adheres to what the protocol specification says it means to
+send and receive messages using this protocol. In other words, the
+protocol specification defines the <i> semantics</i> of the service
+interface, while the <b>x</b>-kernel defines one possible <i> syntax</i> for
+that interface.
+<P>
+The fashionableness of object-based programming has been accompanied
+by a proliferation of object-oriented languages, of which C++ is
+probably the most well known example. The <b>x</b>-kernel, however, is
+written in C, which is not considered to be an object-oriented
+language. To deal with this, the <b>x</b>-kernel provides its own object
+infrastructure---the glue that makes it possible for one object to
+invoke an operation on another object.  For example, when an object
+invokes the operation  xOpen on some protocol  p (
+xOpen is the <b>x</b>-kernel operation for opening a communication
+channel) it includes  p as one of the arguments to this
+operation. The <b>x</b>-kernel's object infrastructure takes care of
+invoking the actual procedure that implements this operation on
+protocol  p. In other words, the <b>x</b>-kernel uses  xOpen(p,
+...) in place of the more conventional notation for invoking an
+operation on an object:  p.xOpen(...).
+<P>
+<BR> <HR><A NAME=tex2html113 HREF="node3.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html111 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html105 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html115 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html114 HREF="node3.html"> Protocols and Sessions</A>
+<B>Up:</B> <A NAME=tex2html112 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html106 HREF="node1.html">Contents</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Event Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Event Library">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html283 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html281 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html275 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html285 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html284 HREF="node18.html"> Map Library</A>
+<B>Up:</B> <A NAME=tex2html282 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html276 HREF="node16.html"> Relative Protocol Numbers</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00060000000000000000> Event Library</A></H1>
+<A NAME=secevents>&#160;</A>
+<P>
+Another common activity for protocols is to schedule an event to
+happen some time in the future. To understand how a protocol might use
+such events, consider the situation where a network sometimes fails to
+deliver a message to the destination. A protocol that wants to offer a
+reliable channel across such a network might, after sending a message,
+schedule an event that is to occur after a certain period of time. If
+the protocol has not received confirmation that the message was
+delivered by the time this event happens, then the protocol
+retransmits the message. In this case, the event implements a <i>
+timeout</i>; we will see an example of a protocol that uses timeouts
+in a later section. Note that another use for events is to perform
+periodic maintenance functions, such as garbage collection.
+<P>
+This section introduces the interface to the <b>x</b>-kernel's event
+manager, which allows protocols to schedule a procedure that is to be
+called after a period of time. (See [<A HREF="node40.html#Event">6</A>] for a description of
+the algorithm and data structures that underly the event manageer.)
+<P>
+The event manager defines a single object---the  Event---and the
+following operation:
+<P>
+<blockquote>  Event evSchedule(EvFunc function, void *argument, int time)
+</blockquote>
+<P>
+ This operation schedules an event that executes the specified
+ function with the given  argument after a delay of 
+time microseconds.  ( EvFunc is a pointer to function that
+returns a  void.) A handle to the event is returned, and this
+can be used to cancel the event at some later time.  When an event
+fires, a new process is created to run the specified  function;
+that is, the event runs asynchronously with respect to the rest of the
+system.  Since each event occurs at most one time, if the protocol
+wants a repeating event, then the next incarnation of the event should
+be re-scheduled using  evSchedule as the last action taken in
+the event handling  function.
+<P>
+A second operation:
+<P>
+<blockquote>  EvCancelReturn evCancel(Event event)
+</blockquote>
+<P>
+ is used to cancel the given  Event.  evCancel
+is called, for example, because a source has received confirmation
+that a message it sent was successfully delivered, and so there is no
+reason for it to retransmit the message. The operation's return value,
+as defined by the enumeration type  EvCancelReturn, is set to
+ EVENT_FINISHED if the event has already happened, 
+EVENT_RUNNING if the event is currently running, and 
+EVENT_CANCELLED if the event has not run and can be guaranteed to
+not run.
+<P>
+Finally, the following operation releases a handle to an event. As
+soon as  function completes, the internal resources associated
+with the event are freed:
+<P>
+<blockquote>  void evDetach(Event event)
+</blockquote><BR> <HR><A NAME=tex2html283 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html281 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html275 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html285 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html284 HREF="node18.html"> Map Library</A>
+<B>Up:</B> <A NAME=tex2html282 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html276 HREF="node16.html"> Relative Protocol Numbers</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

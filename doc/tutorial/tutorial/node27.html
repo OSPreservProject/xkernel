@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Reference Counting Sessions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Reference Counting Sessions">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html398 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html396 HREF="tutorial.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html390 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html400 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html399 HREF="node28.html"> References</A>
+<B>Up:</B> <A NAME=tex2html397 HREF="tutorial.html"> x-kernel  Tutorial</A>
+<B> Previous:</B> <A NAME=tex2html391 HREF="node26.html"> Close</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00090000000000000000> Reference Counting Sessions</A></H1>
+<A NAME=refcnt_sessns>&#160;</A>
+<P>
+The <i> x</i>-kernel
+  maintains reference counts for sessions in order to
+facilitate their destruction. This section discusses the system
+support for reference counts.  We discuss reference counts in the
+context of sessions (rather than protocols) because protocols are
+relatively static objects and the issues surrounding their reference
+counts are not very interesting.
+<P>
+Constructing a protocol that directly manipulates reference counts and
+does so correctly can be awkward and tedious.  The <i> x</i>-kernel
+  has addressed
+this difficulty by: (1) moving all direct reference count manipulation
+into the <i> x</i>-kernel
+  infrastructure; (2) explicitly documenting how
+references to other sessions may be used; and (3) adding system
+support for session caching and garbage collection.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html401 HREF="node28.html#SECTION00091000000000000000"> References</A>
+<LI> <A NAME=tex2html402 HREF="node29.html#SECTION00092000000000000000"> Reference counts</A>
+<UL> 
+<LI> <A NAME=tex2html403 HREF="node30.html#SECTION00092100000000000000"> Counting External References</A>
+<LI> <A NAME=tex2html404 HREF="node31.html#SECTION00092200000000000000"> Counting  xPops</A>
+</UL> 
+<LI> <A NAME=tex2html405 HREF="node32.html#SECTION00093000000000000000"> Internal vs. External Reference Counts</A>
+<LI> <A NAME=tex2html406 HREF="node33.html#SECTION00094000000000000000"> Session Caching Strategies</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

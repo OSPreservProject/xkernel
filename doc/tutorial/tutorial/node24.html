@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Sending and Receiving Messages</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Sending and Receiving Messages">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html367 HREF="node25.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html365 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html359 HREF="node23.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html369 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html368 HREF="node25.html"> Control Operations</A>
+<B>Up:</B> <A NAME=tex2html366 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html360 HREF="node23.html"> Demultiplexing Incoming Messages</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00085000000000000000> Sending and Receiving Messages</A></H2>
+<P>
+We now turn our attention to the ASP-specific implementation of 
+xPush and  xPop--- aspPush and  aspPop---the two
+routines that embody the semantics of ASP. Because of its simple
+nature,  aspPush simply prepends a copy of the header stored in
+the session state onto the outgoing message, and passes the resulting
+message to the IP session beneath it.  The header template found in
+the session state already contains the appropriate local and remote
+ASP ports, since these will not change in the lifetime of a session.
+However, the message length must be calculated and inserted into the
+appropriate header field. Subroutine  aspHdrStore, as defined in
+the previous subsection, converts this header template from host byte
+order to network byte order.
+<P>
+<PRE>static XkHandle 
+aspPush(Sessn self, Msg *msg)
+{
+    SessnState *sstate = (SessnState *)self-&gt;state;
+    ASPhdr     hdr;
+    char       *buf;
+
+    /* create a header by inserting length into header template */
+    hdr = sstate-&gt;hdr;
+    hdr.ulen = msgLength(msg) + HLEN;
+
+    /* attach header to message and pass it on down the stack */
+    buf = msgPush(msg, HLEN);
+    aspHdrStore(&amp;hdr, buf, HLEN);
+    return xPush(xGetSessnDown(self, 0), msg);
+}
+</PRE>
+<P>
+Again because of its simplicity, the only work that  aspPop
+performs is to check the length field in the message header, and
+truncate the message, if necessary. Notice that the last thing 
+aspPop does is invoke  xDemux on the high-level protocol that
+had earlier opened the session.
+<P>
+<PRE>static XkReturn
+aspPop(Sessn self, Sessn lls, Msg *msg, void *hdr)
+{
+    ASPhdr *h = (ASPhdr *)hdr;
+
+    /* truncate message to length shown in header */
+    if (h-&gt;ulen - HLEN &lt; msgLength(msg))
+        msgTruncate(msg, (int)h-&gt;ulen);
+
+    /* pass the message to the next protocol up the stack */
+    return xDemux(xGetUp(self), self, msg);
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

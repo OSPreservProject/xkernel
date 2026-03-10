@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Hosts</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Hosts">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html210 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html208 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html204 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html212 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html211 HREF="node14.html"> Building x-Sim
+ </A>
+<B>Up:</B> <A NAME=tex2html209 HREF="node10.html"> Another Example 
+  xsim.data </A>
+<B> Previous:</B> <A NAME=tex2html205 HREF="node12.html"> Routers</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00053000000000000000> Hosts</A></H2>
+<P>
+There are three types of hosts in the internetwork: hosts initiating a
+bulk transfer, hosts receiving a bulk transfer, and hosts generating
+traffic connections.
+<P>
+The hosts engaged in bulk transfers are at the supercomputer sites.
+Below, host <tt>
+  h1n40</tt> is at the SDSC and will initiate a transfer;
+host <tt>
+  h1n42</tt> is at the PSC and will receive the data sent by host
+<tt>
+  h1n40</tt>.
+<P>
+<PRE>    set ip = ip, ip vnet, vnet eth arp, arp eth, eth ethd, ethd sim;
+    set tcpMegS = vtcp;
+    set tcpMegR = btcp;
+    set buf1 = 400;
+    set len1 = 1024;
+    set tcpTrace1 = -tcpTrace=350000:5;
+    set thresh1 = 200;
+    set ed = 0;
+    set delay1 = 10s;
+    set megTime1 = 12s;
+    set db = db/junk -tcpTimerAuto ;
+    set dbStr1 = -dbStr=rbufs:$rbufs;
+    set dbStr2 = -dbStr=group:$group;
+    set dbStr3 = -dbStr=qmin:$qmin;
+    set dbStr4 = -dbStr=qmax:$qmax;
+
+    host h1n40;
+      protocols = megtest $tcpMegS, $tcpMegS $ip;
+      args = -c192.0.42.1 -buf=$buf1 -len=$len1 $tcpTrace1 -thresh=$thresh1 
+             -megTime=$megTime1 -delay=$delay1 -dbStr=delay:$delay1
+             -db=$db -timeInc=10000 -ethdTraceOut -ethdTraceIn $dbStr1 $dbStr2 
+             $dbStr3 $dbStr4;
+ 
+    host h1n42;
+      protocols = megtest $tcpMegR, $tcpMegR $ip;
+      args = -s -len=$len1 -buf=$buf1 -timeInc=10000 -ethdTraceIn 
+             -ethdTraceOut;
+</PRE>
+<P>
+The protocol stacks for both hosts are straightforward; note, however,
+that <tt>
+  h1n40</tt> will use TCP Vegas as its transport protocol, while
+<tt>
+  h1n42</tt> will run Big Window TCP.
+<P>
+Let's look at the more significant arguments for the hosts in detail.
+For explanations of arguments not discussed, see Section <A HREF="node9.html#hostApp">3.5</A>.
+<P>
+<UL><LI> The <tt>
+  -c192.0.42.1</tt> parameter indicates that <tt>
+  h1n40</tt> will
+initiate the bulk transfer to the specified address.  If you look at
+the entry for network 192.0.42.0, you will see that this is the
+address of <tt>
+  h1n42</tt>, which is given the <tt>
+  -s</tt> argument.
+<P>
+<LI> <tt>
+  -buf</tt> sets the maximum size of the TCP send buffer to 400KB
+for both hosts.
+<P>
+<LI> <tt>
+  -len</tt> specifies that 1024KB of data should be transferred.
+<P>
+<LI> <tt>
+  -thresh</tt> sets the initial threshold for TCP Slow Start at
+200KB.
+<P>
+<LI> <tt>
+  -delay</tt> specifies that the host should wait 10 seconds
+before starting the transfer, and <tt>
+  megTime</tt> says that the transfer
+should be cut off at 12 seconds.  Thus, the transfer is given 2
+seconds to run.
+<P>
+<LI> <tt>
+  -ethdTraceOut</tt> and <tt>
+  -ethdTraceIn</tt> trace the average
+number of bytes sent and received, respectively, by the host.
+<P>
+<LI> <tt>
+  -tcpTrace</tt> will trace significant TCP events, such as the
+transmission of a segment, the size of the send window, and the firing
+of a timeout.
+<P>
+</UL>
+<P>
+The other kind of host on our internetwork generates traffic
+connections.  Each of these hosts is both a client and a server.
+<P>
+<PRE>    set ip = ip, ip vnet, vnet eth arp, arp eth, eth ethd, ethd sim;
+    set tcpTraff = btcp;
+    set begcit = 25;
+    set begdur = 7 -begint=2;
+    set cit2 = 90;
+    set db = db/junk -tcpTimerAuto ;
+    set ed = 0;
+    set time = 15;
+    set ethdTrace = ;
+    set dbStr1 = -dbStr=rbufs:$rbufs;
+    set dbStr2 = -dbStr=group:$group;
+    set dbStr3 = -dbStr=qmin:$qmin;
+
+    host h1n1;
+      protocols = traffic $tcpTraff, $tcpTraff $ip;
+      args = -hosts=3 192.0.5.1 192.0.9.1 192.0.13.1 -s1 -begcit=$begcit 
+             -begdur=$begdur -begkeep=200 -cit=$cit2 -db=$db -trafficTime=$time 
+             -ethdDelay=$ed $ethdTrace $dbStr1 $dbStr2 $dbStr3 -reset=10;
+</PRE>
+<P>
+There is nothing surprising about the protocol stack on this host.
+Big Window TCP is used as the transport protocol.  Again, let's
+examine the arguments.
+<P>
+<UL><LI> The <tt>
+  -hosts=3 192.0.5.1 192.0.9.1 192.0.13.1</tt> argument
+specifies that this traffic host will act as a client, and open
+traffic connections with the three hosts specified.  Note that host
+192.0.5.1 is near San Francisco, 192.0.9.1 is near Chicago, and
+192.0.13.1 is near Cleveland; thus, packets sent to these hosts will
+have to traverse the point-to-point links between routers.  The <tt>
+<P>
+-s1</tt> parameter tells the host to accept connections initiated by other
+hosts.
+<P>
+<LI> The <tt>
+  -begcit</tt>, <tt>
+  -begdur</tt>, <tt>
+  -begint</tt>, and <tt>
+  -cit</tt>
+arguments all have to do with how often <b>tcplib</b> opens connections
+during the simulation.  See section <A HREF="node9.html#hostApp">3.5</A> for details.
+<P>
+<LI> <tt>
+  -trafficTime</tt> specifies to stop the traffic host after it has
+run for 15 seconds.
+<P>
+<LI> <tt>
+  -reset</tt> says to reset the trace information after 10
+seconds.  The bulk transfers start running then, and that's when the
+traces will get interesting.
+<P>
+</UL><BR> <HR><A NAME=tex2html210 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html208 HREF="node10.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html204 HREF="node12.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html212 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html211 HREF="node14.html"> Building x-Sim
+ </A>
+<B>Up:</B> <A NAME=tex2html209 HREF="node10.html"> Another Example 
+  xsim.data </A>
+<B> Previous:</B> <A NAME=tex2html205 HREF="node12.html"> Routers</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

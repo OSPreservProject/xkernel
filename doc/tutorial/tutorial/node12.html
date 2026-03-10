@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Traversing Messages</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Traversing Messages">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html230 HREF="node13.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html228 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html222 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html232 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html231 HREF="node13.html"> Other Operations</A>
+<B>Up:</B> <A NAME=tex2html229 HREF="node9.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html223 HREF="node11.html"> Fragmenting and Reassembling </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00043000000000000000> Traversing Messages</A></H2>
+<P>
+So as to avoid the unnecessary copying of data from one buffer to
+another, the message object is implemented by a tree of buffers. (See
+[<A HREF="node40.html#Message">2</A>] for a description of this data structure.)  Because the
+data contained in a message object is scattered over multiple,
+non-contiguous memory buffers, the <b>x</b>-kernel provides a set of
+operations for walking the tree and extracting the actual data.
+<P>
+<blockquote>  void msgWalkInit(MsgWalk cxt, Msg *message)<BR> 
+<BR> 
+ char *msgWalkNext(MsgWalk cxt, int *len)<BR> 
+<BR> 
+ void msgWalkDone(MsgWalk cxt)
+</blockquote>
+<P>
+ Operation  msgWalkNext traverses the message tree, and
+returns a pointer to the next chunk of data in the message; it also
+sets  len to the number of bytes in that chunk. Argument 
+cxt maintains the context for the message traversal, so that 
+msgWalkNext knows how far through the tree it got on the last
+invocation.  The other two operations--- msgWalkInit and 
+msgWalkDone---initialize and destroy this context, respectively.
+<P>
+As a simple example of how one might use  msgWalkNext, device
+drivers often create an array of pointers to the various pieces of the
+message (along with each piece's length). Arrays of buffer/length
+pairs are commonly accepted by network devices, so this might be
+something that is done by a network device driver to prepare an
+<b>x</b>-kernel message for transmission over a physical link.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

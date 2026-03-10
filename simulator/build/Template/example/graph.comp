@@ -1,0 +1,23 @@
+@;
+
+name=sim;
+name=ethd;
+name=eth;
+name=arp;
+name=vnet;
+name=ip;
+name=ttcp;
+name=rtcp;
+name=vtcp;
+name=megtest;
+name=traffic;
+
+@;
+
+prottbl=prottbl.default;
+prottbl=prottbl.xsim;
+
+#name=event    trace=TR_DETAILED;
+#name=protocol trace=TR_DETAILED;
+#name=init     trace=TR_DETAILED;
+#name=ptbl     trace=TR_DETAILED;

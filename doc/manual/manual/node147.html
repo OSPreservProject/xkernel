@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2593 HREF="node148.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2591 HREF="node141.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2587 HREF="node146.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2595 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2596 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2594 HREF="node148.html"> Data-Trace Library</A>
+<B>Up:</B> <A NAME=tex2html2592 HREF="node141.html"> Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html2588 HREF="node146.html"> xIfTracexIfTraceP, xIfTraceS</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00093000000000000000> Usage Rules</A></H2>
+<A NAME=trace_usage>&#160;</A>
+<P>
+Trace statements are macros which are only active in DEBUG mode
+(see Section <A HREF="node194.html#config">12</A>).  If you are writing a new protocol,
+you should insert trace statements.  Even though there will be no
+bugs left after you release your protocol, it may help others in
+debugging their protocols.  Don't delete these very helpful
+debugging statements when you are done.
+<P>
+The trace levels listed in Section <A HREF="node142.html#trace_type_defs">8.1</A> are in
+increasing order of severity.  When an <i> x</i>-kernel
+  runs with tracing
+enabled, trace statements associated with a trace variable will print
+if their trace level is at least as severe as the value of the trace
+variable.  For example, if the TCP trace variable is set to <tt>
+<P>
+TR_GROSS_EVENTS</tt>, this will cause TCP trace statements with trace
+levels of <tt>
+  TR_GROSS_EVENTS</tt>, <tt>
+  TR_ERRORS</tt> and <tt>
+<P>
+TR_ALWAYS</tt> to be displayed.  To display all TCP trace statements, you
+would set the TCP trace variable to have the value <tt>
+<P>
+TR_FULL_TRACE</tt>.
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

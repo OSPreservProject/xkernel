@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Another Example 
+  xsim.data File</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Another Example 
+  xsim.data File">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html176 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html174 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html168 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html178 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html177 HREF="node11.html"> Networks</A>
+<B>Up:</B> <A NAME=tex2html175 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html169 HREF="node9.html"> The 
+  host Entry</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00050000000000000000> Another Example 
+  xsim.data File</A></H1>
+<A NAME=more_examples>&#160;</A>
+<P>
+This section presents a more complex <tt>
+  xsim.data</tt> file that is
+included with the distribution.  The purpose of this section is to
+explain this file, which can be used to test protocols in a realistic
+internetwork environment, as well as to give a flavor of the complex
+internetworks that can be simulated using <i>x</i>-sim
+ . One word of warning:
+for a simulation of this complexity, it takes about one minute of real
+time to run 1 second of simulated time on a 200MHz workstation.
+<P>
+The <tt>
+  xsim.data</tt> file on which this section is based is located
+in
+<P>
+<PRE>     /xkernel/simulator/build/Template/example/xsim.data.ANS
+</PRE>
+<P>
+where <tt>
+  /xkernel</tt> is the root of the <i>x</i>-kernel
+  source tree.
+This canned configuration file represents a subset of the ANSnet
+backbone, a 45Mbps nationwide public data network.<A NAME=tex2html9 HREF="footnode.html#640"><IMG ALIGN=BOTTOM ALT="gif" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/foot_motif.gif"></A>
+<P>
+<P><A NAME=643>&#160;</A><A NAME=ans>&#160;</A><IMG  ALIGN=BOTTOM ALT="" SRC="img12.gif">
+<BR><STRONG>Figure 6:</STRONG> Subset of the ANS backbone<BR>
+<P>
+<P>
+Figure <A HREF="node10.html#ans">6</A> shows a diagram of the internetwork specified in the
+file.  Four routers, marked by circles in the figure, correspond to
+routers located in Los Angeles, San Francisco, Chicago and Cleveland.
+The boxes represent the supercomputer centers in San Diego and
+Pittsburgh, and the Argonne National Labs site near Chicago; large
+``bulk data'' transfers take place between these three sites.  The 16
+nodes marked <b>TS</b> are traffic sources, each consisting of two or
+three hosts.  The resulting traffic consists of nearly a thousand new
+connections being established per simulated second, where each
+connection is either a TELNET, FTP, SMTP or NNTP conversation.  The
+bulk data transfers between supercomputer centers must compete for
+network resources with all of these traffic conversations.
+<P>
+The <tt>
+  xsim.data</tt> file specifying this network is large, but easy
+to understand. This section gives only snippets of that file; see the
+actual file for the complete story. There are only a few types of
+components being configured: 45Mbps and 100Mbps links, routers, bulk
+transfer hosts, and traffic hosts.  Each type of component resembles
+others of its type; in other words, all 100Mbps links look almost the
+same.  The remainder of this section gives examples showing how an
+individual component of each type is specified in the <tt>
+  xsim.data</tt>
+file.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html179 HREF="node11.html#SECTION00051000000000000000"> Networks</A>
+<LI> <A NAME=tex2html180 HREF="node12.html#SECTION00052000000000000000"> Routers</A>
+<LI> <A NAME=tex2html181 HREF="node13.html#SECTION00053000000000000000"> Hosts</A>
+</UL>
+<BR> <HR><A NAME=tex2html176 HREF="node11.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html174 HREF="xsim.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html168 HREF="node9.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html178 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html177 HREF="node11.html"> Networks</A>
+<B>Up:</B> <A NAME=tex2html175 HREF="xsim.html">x-Sim User's Manual</A>
+<B> Previous:</B> <A NAME=tex2html169 HREF="node9.html"> The 
+  host Entry</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

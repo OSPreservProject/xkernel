@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Running</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Running">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3404 HREF="node210.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3402 HREF="node207.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3398 HREF="node208.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3406 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3407 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3405 HREF="node210.html"> Standalone</A>
+<B>Up:</B> <A NAME=tex2html3403 HREF="node207.html"> Unix User Level </A>
+<B> Previous:</B> <A NAME=tex2html3399 HREF="node208.html"> Simulated Drivers</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000141200000000000000> Running</A></H3>
+<A NAME=running_ul>&#160;</A>
+<P>
+As the result of configuring a kernel (Section <A HREF="node194.html#config">12</A>), a file
+named <tt>
+  xkernel</tt> should exist in your build directory.
+<P>
+While in this directory, you should create a sub-directory for each
+<i> x</i>-kernel
+  instance to be tested.  For example, if you intend to start up
+client and server instances of a user_level <i> x</i>-kernel
+ , create two
+subdirectories, e.g., <tt>
+  client</tt> and <tt>
+  server</tt>.  In each
+subdirectory, create a file named <tt>
+  rom</tt>, an example of which can
+be copied from <tt>
+  /usr/xkernel/user_level/build/Template</tt>.  The
+ROM files should contain configuration information as described in
+Section <A HREF="node199.html#rom_files">12.4</A>, and in the man pages for protocols and device
+drivers in Appendix <A HREF="node216.html#prot_specs">A</A>.
+<P>
+Each simulated host runs as a separate Unix process.  To run multiple
+<i> x</i>-kernel
+ s using a windowing user interface, you should start each process
+in a separate window.  For each simulated host, open a shell command
+window, <tt>
+  cd</tt> to the sub-directory that contains that host's <tt>
+<P>
+rom</tt> file (e.g., <tt>
+  cd client</tt>) and type <tt>
+  ../xkernel</tt>.  Use
+<tt>
+  DELETE</tt> or <tt>
+  CTRL-C</tt> to stop an <i> x</i>-kernel
+ .
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

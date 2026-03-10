@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Map Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Map Library">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2161 HREF="node115.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2159 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2153 HREF="node113.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2163 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2164 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2162 HREF="node115.html"> Type Definitions</A>
+<B>Up:</B> <A NAME=tex2html2160 HREF="manual.html"> x-kernel  Programmer's Manual   </A>
+<B> Previous:</B> <A NAME=tex2html2154 HREF="node113.html"> Event Granularity</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00070000000000000000> Map Library</A></H1>
+<A NAME=map_lib>&#160;</A>
+<P>
+The map library provides a facility for maintaining a set of bindings
+between identifiers.  The map library supports operations for adding
+new bindings to the set, removing bindings from the set, and mapping
+one identifier into another, relative to a set of bindings (lookup).
+Protocol implementations use these operations to translate identifiers
+extracted from message headers (e.g., addresses, port numbers) into
+capabilities for (pointers to) <i> x</i>-kernel
+  objects (e.g., <tt>
+  Protl</tt>,
+<tt>
+  Sessn</tt>, <tt>
+  Enable</tt>).
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html2165 HREF="node115.html#SECTION00071000000000000000"> Type Definitions</A>
+<LI> <A NAME=tex2html2166 HREF="node116.html#SECTION00072000000000000000"> Map Operations</A>
+<UL> 
+<LI> <A NAME=tex2html2167 HREF="node117.html#SECTION00072100000000000000"> mapCreate</A>
+<LI> <A NAME=tex2html2168 HREF="node118.html#SECTION00072200000000000000"> mapBind</A>
+<LI> <A NAME=tex2html2169 HREF="node119.html#SECTION00072300000000000000"> mapResolve</A>
+<LI> <A NAME=tex2html2170 HREF="node120.html#SECTION00072400000000000000"> mapRemoveBinding</A>
+<LI> <A NAME=tex2html2171 HREF="node121.html#SECTION00072500000000000000"> mapRemoveKey</A>
+<LI> <A NAME=tex2html2172 HREF="node122.html#SECTION00072600000000000000"> mapClose</A>
+<LI> <A NAME=tex2html2173 HREF="node123.html#SECTION00072700000000000000"> mapForEach</A>
+</UL> 
+<LI> <A NAME=tex2html2174 HREF="node124.html#SECTION00073000000000000000"> Usage Rules</A>
+<UL> 
+<LI> <A NAME=tex2html2175 HREF="node125.html#SECTION00073100000000000000"> Map Modifications During mapForEach</A>
+<LI> <A NAME=tex2html2176 HREF="node126.html#SECTION00073200000000000000"> External Keys</A>
+<LI> <A NAME=tex2html2177 HREF="node127.html#SECTION00073300000000000000"> Active and Passive Maps</A>
+</UL>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

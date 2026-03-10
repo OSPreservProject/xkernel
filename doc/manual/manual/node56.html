@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Protocol-Specific Control Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Protocol-Specific Control Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1231 HREF="node57.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1229 HREF="node54.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1223 HREF="node55.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1233 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1234 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1232 HREF="node57.html"> Forwarding Control Operations</A>
+<B>Up:</B> <A NAME=tex2html1230 HREF="node54.html"> Control Operations</A>
+<B> Previous:</B> <A NAME=tex2html1224 HREF="node55.html"> Standard Control Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000122000000000000000> Protocol-Specific Control Operations</A></H2>
+<A NAME=protl_ops>&#160;</A>
+<P>
+While all protocols support the control operations enumerated above,
+it is not uncommon for any given protocol to also support a collection
+of protocol-specific opcodes. These opcodes can be associated with
+either both the protocol's session and protocol objects, or with just
+its session objects. These opcodes are defined relative to an
+identifier that has been assigned to each protocol (in the file 
+include/upi.h).  For example, the protocol ARP has been assigned the
+id ARP_CTL.  Individual opcodes are then defined (in 
+arp.h) as:
+<P>
+<PRE><TT> 
+		#define ARP_INSTALL      		(ARP_CTL*MAXOPS + 0)
+<P>
+		#define ARP_IPINTERFACES 		(ARP_CTL*MAXOPS + 1)
+<P>
+		#define ARP_IPADDRS      		(ARP_CTL*MAXOPS + 2)
+<P>
+</TT></PRE>
+<P>
+This scheme is used to ensure that all control opcodes are unique.  By
+convention, protocol-specific opcodes defined by protocol XYZ are
+prefixed with XYZ_.  Also, until an identifier has been
+assigned to a protocol being written (i.e., until it's been defined in
+upi.h), a set of temporary ids, TMP0_CTL, 
+TMP1_CTL, ... TMP4_CTL, can be used.
+<P>
+Protocol-specific control operations are described in the manual page
+for each protocol in Appendix <A HREF="node72.html#prot_specs">A</A>.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

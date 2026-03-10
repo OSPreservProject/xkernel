@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Host Name Service</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Host Name Service">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3099 HREF="node186.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3097 HREF="node165.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3091 HREF="node184.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3101 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3102 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3100 HREF="node186.html"> xk_gethostbyname</A>
+<B>Up:</B> <A NAME=tex2html3098 HREF="node165.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html3092 HREF="node184.html"> str2ethHost</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000117000000000000000> Host Name Service</A></H2>
+<A NAME=host_names>&#160;</A>
+<A NAME=1564>&#160;</A>
+<A NAME=1565>&#160;</A>
+<P>
+A simple way of mapping host name strings to host IP addresses is provided via
+rom file entries (see Section <A HREF="node199.html#rom_files">12.4</A>) and the interface function
+<tt>
+  xk_gethostbyname</tt>.
+<P>
+During <i> x</i>-kernel
+  startup, rom file lines beginning with the string ``dns''
+are parsed into name and address components and added to the host name
+table.  E.g.:
+<P>
+<PRE>        dns umbra 192.12.69.97
+</PRE>
+<P>
+The host name must be less than 64 characters in length.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html3103 HREF="node186.html#SECTION000117100000000000000"> xk_gethostbyname</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

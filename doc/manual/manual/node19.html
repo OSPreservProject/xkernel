@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Participant Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Participant Library">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html770 HREF="node20.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html768 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html762 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html772 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html773 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html771 HREF="node20.html"> Type Definitions</A>
+<B>Up:</B> <A NAME=tex2html769 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html763 HREF="node18.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00050000000000000000> Participant Library</A></H1>
+<A NAME=part_lib>&#160;</A>
+<A NAME=837></A>
+<P>
+Participant lists identify members of a session and are used for
+opening connections.  An upper protocol interested in establishing a
+connection constructs a participant list and passes it to the lower
+protocol as a parameter of an open routine.  The lower protocol then
+extracts information from the participant list, possibly passing the
+participant list on to its own lower protocol.
+<P>
+Each participant in the list contains a participant address stack,
+designed to facilitate a general method of communicating encapsulated
+address information between protocol layers.  By using pointers to
+address information, one layer can pass address information through a
+lower layer without having the lower layer manipulate the address
+information at all, not even by copying.  The address information for
+each participant is kept as a stack of void * pointers to
+address components and the lengths of each component.  The component
+pointers are pushed or popped onto the stack by utility functions.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html774 HREF="node20.html#SECTION00051000000000000000"> Type Definitions</A>
+<LI> <A NAME=tex2html775 HREF="node21.html#SECTION00052000000000000000"> Participant List Operations</A>
+<LI> <A NAME=tex2html776 HREF="node22.html#SECTION00053000000000000000"> Relative Protocol Numbers</A>
+<LI> <A NAME=tex2html777 HREF="node23.html#SECTION00054000000000000000"> Usage Rules</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

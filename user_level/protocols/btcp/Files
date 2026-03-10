@@ -1,0 +1,3 @@
+FILES = btcp_output btcp_usrreq \
+	btcp_timer btcp_subr btcp_input btcp_x tcp_debug tcp_hdr tcp_trace sb in_hacks tcp_port
+DIRS =

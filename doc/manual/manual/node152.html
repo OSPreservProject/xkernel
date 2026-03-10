@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> dtTrace</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" dtTrace">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2682 HREF="node153.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2680 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2674 HREF="node151.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2684 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2685 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2683 HREF="node153.html"> dtTraceBuf</A>
+<B>Up:</B> <A NAME=tex2html2681 HREF="node150.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2675 HREF="node151.html"> dtCreateTraceObj</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000102200000000000000> dtTrace</A></H3>
+<A NAME=dtTrace>&#160;</A>
+<A NAME=1377>&#160;</A>
+<P>
+The <tt>
+  dtTrace</tt><b>n</b> macros take <b>n</b> arguments in addition to a
+pointer to a <tt>
+  dt</tt> object.  The effect of all of them is to save
+the trace variables given as arguments to the trace buffer, and
+advance the buffer pointer.  When the trace buffer becomes full, it is
+flushed to disk and the buffer pointer is reset to the start of the
+trace buffer.
+<P>
+<P>
+<tt>
+  void dtTrace<b>n</b>(dt *dtobj, args,...)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

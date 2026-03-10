@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Usage Rules</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Usage Rules">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1029 HREF="node41.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1027 HREF="node37.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1023 HREF="node39.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1031 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1032 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1030 HREF="node41.html"> Data-Trace Library</A>
+<B>Up:</B> <A NAME=tex2html1028 HREF="node37.html"> Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html1024 HREF="node39.html"> Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00093000000000000000> Usage Rules</A></H2>
+<A NAME=trace_usage>&#160;</A>
+<P>
+Trace statements are macros which are only active in DEBUG mode
+(see Section <A HREF="node58.html#config">12</A>).  If you are writing a new protocol,
+you should insert trace statements.  Even though there will be no
+bugs left after you release your protocol, it may help others in
+debugging their protocols.  Don't delete these very helpful
+debugging statements when you are done.
+<P>
+The trace levels listed in Section <A HREF="node38.html#trace_type_defs">8.1</A> are in
+increasing order of severity.  When an x-kernel
+  runs with tracing
+enabled, trace statements associated with a trace variable will print
+if their trace level is at least as severe as the value of the trace
+variable.  For example, if the TCP trace variable is set to 
+TR_GROSS_EVENTS, this will cause TCP trace statements with trace
+levels of TR_GROSS_EVENTS, TR_ERRORS and 
+TR_ALWAYS to be displayed.  To display all TCP trace statements, you
+would set the TCP trace variable to have the value 
+TR_FULL_TRACE.
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Thread Library</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Thread Library">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html930 HREF="node33.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html928 HREF="manual.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html922 HREF="node31.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html932 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html933 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html931 HREF="node33.html"> Type Definitions</A>
+<B>Up:</B> <A NAME=tex2html929 HREF="manual.html">x-Kernel Programmer's Manual</A>
+<B> Previous:</B> <A NAME=tex2html923 HREF="node31.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H1><A NAME=SECTION00080000000000000000> Thread Library</A></H1>
+<A NAME=thread_lib>&#160;</A>
+<P>
+The x-kernel
+  uses a ``thread-per-message'' model of computation, and
+provides primitives for synchronizing threads.  The following
+operations affect thread scheduling.  Of these, only semWait can
+cause the x-kernel
+  to run a different thread than the current one.
+<P>
+Note that this section does not define any operations for creating or
+destroying threads.  This is because x-kernel
+  threads are created and
+destroyed implicitly.  Threads are created by the device driver (in
+the case of incoming messages), by the system call interface (in the
+case of outgoing messages), and by the event library (in the case of
+an event firing).  Threads are destroyed when they return from the
+outer-most procedure.
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html934 HREF="node33.html#SECTION00081000000000000000"> Type Definitions</A>
+<LI> <A NAME=tex2html935 HREF="node34.html#SECTION00082000000000000000"> Synchronization Operations</A>
+<LI> <A NAME=tex2html936 HREF="node35.html#SECTION00083000000000000000"> Delay</A>
+<LI> <A NAME=tex2html937 HREF="node36.html#SECTION00084000000000000000"> Usage Rules</A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

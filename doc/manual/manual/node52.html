@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Host Name Service</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Host Name Service">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1182 HREF="node53.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1180 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1174 HREF="node51.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1184 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1185 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1183 HREF="node53.html"> ROM file parsing </A>
+<B>Up:</B> <A NAME=tex2html1181 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1175 HREF="node51.html"> Strings to Hosts</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000117000000000000000> Host Name Service</A></H2>
+<A NAME=host_names>&#160;</A>
+<A NAME=1496></A>
+<A NAME=1497></A>
+<P>
+A simple way of mapping host name strings to host IP addresses is provided 
+via rom file entries (see Section <A HREF="node62.html#rom_files">12.4</A>) and the interface 
+function xk_gethostbyname.
+<P>
+During x-kernel
+  startup, rom file lines beginning with the string ``dns''
+are parsed into name and address components and added to the host name
+table.  E.g.:
+<P>
+<PRE>        dns umbra 192.12.69.97
+</PRE>
+<P>
+The host name must be less than 64 characters in length.
+<P>
+<H3><A NAME=SECTION000117100000000000000> xk_gethostbyname</A></H3>
+<A NAME=xk_gethostbyname>&#160;</A>
+<A NAME=1503></A>
+<P>
+This function will look up a hostname and return its IP address in
+addr.  The name must be an exact match to a rom file entry; no
+substrings are allowed.  If the name is not found, the return code
+indicates failure.
+<P>
+<P>
+XkReturn xk_gethostbyname(char *name, IPhost *addr)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

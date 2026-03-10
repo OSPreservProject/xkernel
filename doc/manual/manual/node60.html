@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Specifying a Protocol Graph</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Specifying a Protocol Graph">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1283 HREF="node61.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1281 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1275 HREF="node59.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1285 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1286 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1284 HREF="node61.html"> Protocol Tables</A>
+<B>Up:</B> <A NAME=tex2html1282 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1276 HREF="node59.html"> Build Directory</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000132000000000000000> Specifying a Protocol Graph</A></H2>
+<A NAME=prot_graph>&#160;</A>
+<P>
+The graph.comp file is divided into three sections: device
+drivers, protocols, and miscellaneous configuration parameters.  The
+sections are separated by lines beginning with @; each section
+may be empty.
+<P>
+The first two sections---device drivers and protocols---describe the
+protocol graph to be configured into the x-kernel
+ .  The only difference
+between the two sections is that drivers in the first section are
+initialized directly from the x-kernel
+  boot thread, whereas protocols in
+the protocol section are initialized from a distinct protocol
+initialization thread.  For the device drivers and platforms in this
+distribution, this distinction is of no consequence and device drivers
+may be configured in either the first or the second section.
+<P>
+Device drivers and protocols are described by the same types of
+entries, as illustrated by the following example.
+<P>
+<PRE>      name=asp files=asp dir=asp protocols=ip,eth trace=TR_MAJOR_EVENTS;
+</PRE>
+<P>
+The first field gives the protocol's name.  The rest of the fields are
+optional and may occur in any order.  The dir and files
+fields describe the names and locations of the source files that
+implement the protocol.  Files are specified without extensions.  The
+dir and files fields are not used in the common case
+where you want to link in protocol object code from the public system
+object area (/usr/xkernel/protocols); they are used only when
+you want to compile and link code from your private build area.  If a
+files entry exists but no dir entry is specified, the
+current directory (i.e., the build directory) is assumed.  If a 
+dir entry exists without a files entry, the files 
+field defaults to a single .c file with the protocol's name.
+<P>
+The protocols field indicates the protocols directly below the
+current protocol in the graph, that is, the protocols upon which this
+protocol depends.  When this field contains multiple protocols, order
+is significant; the lower protocols will be loaded into the upper
+protocol's down vector in the order in which they are listed.  A
+protocol tha expects multiple protocols below it will describe the
+expected semantics of the lower protocols in its manual page in
+Appendix <A HREF="node72.html#prot_specs">A</A>.
+<P>
+The trace field defines the debugging level used in trace
+statements depending on the protocol variable traceaspp.
+<P>
+Multiple instantiations of protocols are supported by using a ``/''
+character after the protocol name, and then adding a unique suffix.
+In the following example, two instantiations of ``asp'' are indicated,
+one over ``ip'' and one over ``eth,'' and both are used by the ``prt''
+protocol.  In this example, each instance suffix for the ``asp''
+protocol is the name of the protocol below the instance, but this is
+just a convention; any distinct string could be used as an instance
+suffix.  Note that only the first of multiple instantiations should
+have dir, files, or trace fields.
+<P>
+<PRE>      name=asp/ip files=asp dir=asp protocols=ip trace=TR_MAJOR_EVENTS;
+      name=asp/eth protocols=eth;
+      name=prt files=prt dir=prt protocols=asp/ip,asp/eth trace=TR_ERRORS;
+</PRE>
+<P>
+The third section of graph.comp contains the names of protocol
+table files that are to be loaded during initialization.  It also
+contains the names of subsystems and their configuration parameters.
+Currently, trace variables are the only configuration parameters that
+can be set here.  The following illustrates a typical use of the third
+section.
+<P>
+<PRE>      @;
+      #
+      # You can specify protocol tables to be read in at boot time.
+      #
+      prottbl=/usr/xkernel/etc/prottbl.std;
+      prottbl=./prottbl.local;
+      #
+      # You can specify subsystem tracing for messages and protocol operations
+      # (see file include/xk_debug.h for a list of subsystem trace variables).
+      #
+      name=msg        trace=TR_GROSS_EVENTS;
+      name=protocol   trace=TR_MAJOR_EVENTS;
+      #
+      # You can specify the name of the ROM file to be used; it will be read
+      # during &quot;make compose&quot; and incorporated into the xkernel runtime image.
+      #
+      romfile=romfile.asp;
+      #
+      # You can specify romfile contents (see section &quot;ROM options&quot;).
+      #
+      romopt shepherd threads 8;
+</PRE>
+<P>
+The graph.comp file is read by an x-kernel
+  utility program called
+compose. This utility generates startup code to build the
+protocol graph and set up the described configuration.  The protocol
+graph is built bottom-up; when a protocol's initialization function is
+called, the lower level-protocols have already been initialized.
+<P>
+<BR> <HR><A NAME=tex2html1283 HREF="node61.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1281 HREF="node58.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1275 HREF="node59.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1285 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1286 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1284 HREF="node61.html"> Protocol Tables</A>
+<B>Up:</B> <A NAME=tex2html1282 HREF="node58.html"> Configuring a Kernel</A>
+<B> Previous:</B> <A NAME=tex2html1276 HREF="node59.html"> Build Directory</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

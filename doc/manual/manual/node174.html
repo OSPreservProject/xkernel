@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> xAssert</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" xAssert">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2967 HREF="node175.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2965 HREF="node173.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2959 HREF="node173.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2969 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2970 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2968 HREF="node175.html"> xError</A>
+<B>Up:</B> <A NAME=tex2html2966 HREF="node173.html"> Panic Conditions</A>
+<B> Previous:</B> <A NAME=tex2html2960 HREF="node173.html"> Panic Conditions</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000113100000000000000> xAssert</A></H3>
+<A NAME=xAssert>&#160;</A>
+<A NAME=1498>&#160;</A>
+<P>
+If the expression <tt>
+  exp</tt> evaluates to FALSE, the <i> x</i>-kernel
+  will print
+a message and halt.
+<P>
+<P>
+<tt>
+  xAssert(bool exp)</tt>
+<P>
+<P>
+Note that <tt>
+  xAssert</tt> statements are macros which are only active
+in DEBUG mode (see Section <A HREF="node194.html#config">12</A>).  In OPTIMIZE mode, <tt>
+  xAssert</tt>
+and trace statements go away completely.  You should keep this in mind
+to avoid bugs that show up only in OPTIMIZE mode.  For example, the
+statment:
+<P>
+<PRE>      xAssert(mapResolve(map, key, &amp;p) == XK_SUCCESS);
+</PRE>
+<P>
+will have no effect in OPTIMIZE mode.  You should be careful to
+separate the operation and the check of the return code, as follows.
+<P>
+<PRE>      res = mapResolve(map, key, &amp;p);
+      xAssert(res == XK_SUCCESS);
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

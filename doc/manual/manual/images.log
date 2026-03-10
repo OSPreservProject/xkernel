@@ -1,0 +1,113 @@
+This is TeX, Version 3.1415 (C version 6.1) (format=latex 95.2.8)  10 JAN 1996 10:45
+**images.tex
+(images.tex
+LaTeX2e <1994/12/01> patch level 1
+
+(/usr/local/texmf-Feb95/tex/latex2e/base/latex209.def
+File: latex209.def 1994/11/28 v0.39 Standard LaTeX file
+Entering LaTeX 2.09 compatibility mode.
+\footheight=\dimen102
+\@maxsep=\dimen103
+\@dblmaxsep=\dimen104
+(/usr/local/texmf-Feb95/tex/latex2e/base/tracefnt.sty
+Package: tracefnt 1994/11/18 v2.3m Standard LaTeX package (font tracing)
+\tracingfonts=\count82
+LaTeX Info: Redefining \selectfont on input line 101.
+)
+\symbold=\mathgroup4
+\symsans=\mathgroup5
+\symtypewriter=\mathgroup6
+\symitalic=\mathgroup7
+\symsmallcaps=\mathgroup8
+\symslanted=\mathgroup9
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 200.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 201.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 202.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 208.
+LaTeX Info: Redefining \em on input line 218.
+(/usr/local/texmf-Feb95/tex/latex2e/base/latexsym.sty
+Package: latexsym 1994/09/25 v2.1f Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup10
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 47.
+)
+LaTeX Font Info:    Redeclaring math delimiter \lgroup on input line 283.
+LaTeX Font Info:    Redeclaring math delimiter \rgroup on input line 285.
+LaTeX Font Info:    Redeclaring math delimiter \bracevert on input line 287.
+) (/usr/local/texmf-Feb95/tex/latex2e/base/article.cls
+Document Class: article 1994/12/09 v1.2x Standard LaTeX document class
+(/usr/local/texmf-Feb95/tex/latex2e/base/size10.clo
+File: size10.clo 1994/12/09 v1.2x Standard LaTeX file (size option)
+)
+\c@part=\count83
+\c@section=\count84
+\c@subsection=\count85
+\c@subsubsection=\count86
+\c@paragraph=\count87
+\c@subparagraph=\count88
+\c@figure=\count89
+\c@table=\count90
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+Compatibility mode: definition of \rm ignored.
+Compatibility mode: definition of \sf ignored.
+Compatibility mode: definition of \tt ignored.
+Compatibility mode: definition of \bf ignored.
+Compatibility mode: definition of \it ignored.
+Compatibility mode: definition of \sl ignored.
+Compatibility mode: definition of \sc ignored.
+LaTeX Info: Redefining \cal on input line 455.
+LaTeX Info: Redefining \mit on input line 456.
+\bibindent=\dimen105
+) (/usr/local/texmf-Feb95/tex/latex2e/psnfss/times.sty
+Package: times 94/11/11 4.2 Times PSNFSS2e package
+) (/r/bas/home/davidm/tmp/l2h/latex2html-95.1/html.sty) (/usr/llp/tex/fcanon.st
+y)
+\@indexfile=\write3
+Writing index file images.idx
+\lthtmlwrite=\write4
+\sizebox=\box26
+(images.aux)
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Try loading font information for OT1+ptm on input line 30.
+(/usr/local/texmf-Feb95/tex/latex2e/psnfss/OT1ptm.fd)
+LaTeX Font Info:    Try loading font information for OT1+pcr on input line 99.
+(/usr/local/texmf-Feb95/tex/latex2e/psnfss/OT1pcr.fd) [1] [2] [3]
+Overfull \hbox (4.24501pt too wide) in paragraph at lines 246--246
+[]            \OT1/pcr/m/n/10 /* xPush may have blocked - check to see if state
+ is still valid */[] 
+ []
+
+[4] [5]
+LaTeX Font Info:    Try loading font information for OT1+phv on input line 390.
+
+(/usr/local/texmf-Feb95/tex/latex2e/psnfss/OT1phv.fd) [6
+
+
+
+
+
+
+
+] (images.aux) ) 
+Here is how much of TeX's memory you used:
+ 733 strings out of 10950
+ 8225 string characters out of 73475
+ 50856 words of memory out of 262141
+ 3592 multiletter control sequences out of 9500
+ 4622 words of font info for 17 fonts, out of 100000 for 255
+ 14 hyphenation exceptions out of 607
+ 19i,4n,21p,176b,327s stack positions out of 300i,40n,60p,3000b,4000s
+
+Output written on images.dvi (6 pages, 3688 bytes).

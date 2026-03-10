@@ -1,0 +1,34 @@
+%
+% srx.tex
+%
+% $Revision: 1.1 $
+% $Date: 1995/07/28 21:20:47 $
+%
+
+\protspec{SRX}{SRX (transfer Mach send right).}
+\index{srx}
+
+\topic{SYNOPSIS}
+
+SRX is a send-right transfer protocol, used to transfer a Mach send
+right when there are more than two parties involved (i.e., when the
+original holder of the send right, the new holder of the send right,
+and the holder of the receive right are on different hosts.)
+
+
+\noindent
+\topic{EXTERNAL INTERFACE}
+
+SRX uses subroutine calls to accept transfer requests, and to notify 
+{\em MachNetIPC} of the arrival of new rights.
+
+\topic{CONFIGURATION}
+
+SRX depends on a synchronous lower protocol and BIDCTL to detect
+reboots.
+
+\noindent {\tt name=srx protocols=chan, bidctl;}
+
+\topic{AUTHOR}
+
+\noindent Ed Menze

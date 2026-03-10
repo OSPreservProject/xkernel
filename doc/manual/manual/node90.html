@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> VDELAY</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" VDELAY">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1664 HREF="node91.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1662 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1656 HREF="node89.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1666 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1667 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1665 HREF="node91.html"> VNET</A>
+<B>Up:</B> <A NAME=tex2html1663 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1657 HREF="node89.html"> VCHAN</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001718000000000000000> VDELAY</A></H2>
+<P>
+<A NAME=2807></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+VDELAY (Virtual Delay Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+Delays outgoing packets.  Used to exercise the ability of other
+protocols to keep the pipe full.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+VDELAY sessions delay packets for a fixed number of milliseconds to
+simulate end-to-end latency. VDELAY is designed to simulate
+propogation delay, not delays due to queuing and congestion.  The
+high-level protocol can set the delay (measured in milliseconds); the
+default is 25ms. VDELAY has no other effects on outgoing packets.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+VDELAY is in the ASYNC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+VDELAY passes participants to the lower protocols without manipulating
+them.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>VDELAY_SETDELAY:</tt>
+<DD>
+Sets the delay for this session to the specified number of milliseconds.
+<DL ><DT>Input:
+<DD> <tt>int delay</tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>VDELAY_GETDELAY:</tt>
+<DD>
+Returns the current delay for this session.
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> <tt>int delay</tt>
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+VDELAY can be configured between any two ASYNC protocols. It is
+commonly configured between the protocol you want to test (e.g., MSP)
+and IP.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

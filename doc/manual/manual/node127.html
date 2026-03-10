@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Active and Passive Maps</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Active and Passive Maps">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2334 HREF="node128.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2332 HREF="node124.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2328 HREF="node126.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2336 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2337 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2335 HREF="node128.html"> Thread Library</A>
+<B>Up:</B> <A NAME=tex2html2333 HREF="node124.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2329 HREF="node126.html"> External Keys</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00073300000000000000> Active and Passive Maps</A></H3>
+<A NAME=active_passive_maps>&#160;</A>
+<P>
+Protocols generally maintain two maps: an active map and a passive
+map.  Active maps are used to map keys found in incoming messages into
+the session that will process the message.  Thus, the active map holds
+information about the set of currently active connections.  Passive
+maps are used to bind keys to <tt>
+  Enable</tt> objects
+(Section <A HREF="node10.html#enable_objs">2.1.2</A>), thereby allowing a protocol to create a
+session when a message that is part of a new connection arrives.
+Typically, a protocol binds an active key to a session in its <tt>
+<P>
+xOpen</tt> routine, and a passive key to an enable object in its <tt>
+<P>
+xOpenEnable</tt> routine.  These bindings are then used in the protocol's
+<tt>
+  xDemux</tt> routine.
+<P>
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

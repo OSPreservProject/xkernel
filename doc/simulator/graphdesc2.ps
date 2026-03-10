@@ -1,0 +1,1365 @@
+%!PS-Adobe-2.0 EPSF-1.2
+%%DocumentFonts: Courier Helvetica Helvetica-Bold
+%%BoundingBox: 0 0 206 155
+%%EndComments
+%%BeginProcSet: trace.ps 1 0
+%
+% Define fonts
+%
+100 dict begin
+/Cfont {
+  /Courier findfont exch scalefont setfont
+}def
+%
+/Hfont {
+  /Helvetica findfont exch scalefont setfont
+} def
+%
+/HBfont {
+  /Helvetica-Bold findfont exch scalefont setfont
+} def
+%
+% Other defines
+%
+/in {72 mul} def
+/str 128 string def
+.4 setlinewidth
+%
+%xpos ypos xlen [tic1 tic2 ... ticn] title haxis
+%
+/haxis {
+  /title exch def
+  /vals exch def
+  /xlen exch in def
+  /yt exch in def /xpos exch in def
+  8 Hfont
+  0 setgray
+  xpos yt moveto xlen 0 rlineto closepath stroke
+  /xinc xlen vals length div def
+  1 1 vals length dup /xtics exch def { 
+    dup /x exch xinc mul xpos add def
+    x yt moveto  
+    x yt 0.08 in sub lineto stroke
+    vals exch 1 sub get dup stringwidth pop 2 div neg
+    x add yt 0.16 in sub moveto show
+  } for
+  8 HBfont
+  title stringwidth pop 2 div neg
+  xpos xlen 2 div add add yt .25 in sub moveto title show
+} def
+%
+%
+%xpos ypos ylen [tic1 tic2 ... ticn] title vaxis
+%
+/vaxis {
+  /title exch def
+  /vals exch def
+  /ylen exch in def
+  /ypos exch in def /xt exch in def
+  /xmin xt .4 in sub def
+  8 Hfont
+  0 setgray
+  xt ypos moveto 0 ylen rlineto closepath stroke
+  /yinc ylen vals length div def
+  1 1 vals length dup /ytics exch def { 
+    dup /y exch yinc mul ypos add def
+    xt y moveto  
+    xt 0.08 in sub y lineto stroke
+    vals exch 1 sub get dup stringwidth pop neg
+    xt add 0.12 in sub     
+    y 0.04 in sub moveto show
+  } for
+  /Helvetica-Bold findfont [0 8 -8 0 0 0] makefont setfont  
+  title stringwidth exch pop 2 div neg
+  xmin exch ypos ylen 2 div add add moveto title show
+} def
+%
+% Set origin and size of axes
+%
+/graph1of1 {
+  /axpos 1.25 def
+  /aypos 1.75 def
+  /axlen 6.5 def
+  /aylen 6.5 def
+} def
+/graph1of2 {
+  /axpos 1.25 def
+  /aypos 6.25 def
+  /axlen 6.4 def
+  /aylen 3.75 def
+} def  
+/graph2of2 {
+  /axpos 1.25 def
+  /aypos 1.00 def
+  /axlen 6.5 def
+  /aylen 3.75 def
+} def  
+%
+% Axes
+%
+/axes { % xanot yanot xtitle ytitle
+  /ytitle exch def
+  /xtitle exch def
+  /yanot exch def
+  /xanot exch def
+%  /aylen exch def
+%  /axlen exch def
+%  /aypos exch def
+%  /axpos exch def
+  axpos aypos axlen xanot xtitle haxis
+  axpos aypos aylen yanot ytitle vaxis
+} def
+%
+% define graph symbols
+%
+/symsize .025 in def
+/gzero {
+  symsize .8 mul dup 0 rmoveto 0 360 arc fill
+} def
+/g1 { 
+   .1 setlinewidth symsize 1.17 mul dup 0 rmoveto 0 360 arc stroke
+} def
+/g2 {
+  .1 setlinewidth
+  /t symsize def /nt symsize neg def /t2 symsize dup add def
+  moveto nt nt rmoveto 0 t2 rlineto t2 0 rlineto
+  0 t2 neg rlineto t2 neg 0 rlineto stroke
+} def
+/g3 {
+  2 copy
+  /t symsize def .1 setlinewidth 
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto stroke
+  /t symsize .3 mul def 0 setlinewidth 1 setgray
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto fill 0 setgray
+} def
+/g11 {
+  .1 setlinewidth symsize 1.17 mul dup 0 rmoveto 0 360 arc fill
+} def
+/g12 {
+  .1 setlinewidth 
+  /t symsize def /nt symsize neg def /t2 symsize dup add def
+  moveto nt nt rmoveto 0 t2 rlineto t2 0 rlineto
+  0 t2 neg rlineto t2 neg 0 rlineto fill
+} def
+/g13 {
+  /t symsize def .1 setlinewidth 
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto fill
+} def
+/g21 {
+  /t .03 in def  0 setlinewidth
+  moveto 0 t rmoveto 0 -2.2 t mul rlineto stroke
+} bind def
+/g22 {
+  /t .03 in def  0 setlinewidth
+  moveto 0 t rmoveto 0 -2.2 t mul rlineto 
+  t neg t neg rmoveto t t rlineto t t neg rlineto
+%      -.04 in 0 rmoveto .08 in 0 rlineto
+  stroke
+} bind def
+/g23 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -2.2 t mul rlineto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/g24 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 0 -2.2 t mul rlineto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc fill
+} bind def
+/g25 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -3.2 t mul rlineto 
+  xwq ywq t -2.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/g26 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 0 -2.2 t mul rmoveto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc fill
+} bind def
+/g27 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -3.2 t mul rmoveto
+  xwq ywq t -2.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/garray [ {gzero} {g1} {g2} {g3} {g11} {g12} {g13} {g21} {g22} {g23} {g24} {g25} {g26} {g27}] def
+%
+% grid lines
+%
+/xgridlines {  % lines-per-tic xgridlines
+%  0.78 setgray
+  [0.5 2] 0 setdash
+  0.1 setlinewidth
+  dup xtics { 
+    xinc mul xpos add dup ypos moveto ypos ylen add lineto stroke
+  } for
+  [] 0 setdash
+  0.4 setlinewidth
+%  0 setgray
+} def
+/ygridlines {  % lines-per-tic ygridlines
+%  0.78 setgray
+  [.5 2] 0 setdash
+  0.1 setlinewidth
+  dup ytics { 
+    yinc mul ypos add dup xpos exch moveto xpos xlen add exch lineto 
+    stroke
+  } for
+  [] 0 setdash
+  0.4 setlinewidth
+%  0 setgray
+} def
+/grid {  % lines-per-xtic lines-per-ytic grid
+  dup 0 ne { 1 exch div ygridlines } {pop} ifelse
+  dup 0 ne { 1 exch div xgridlines } {pop} ifelse
+} def
+%
+% fdescriptions 
+%
+/fdescriptions {
+  1 setlinewidth
+  count 2 idiv /n exch def
+  /x xpos xlen 2 div add def
+  /y ypos ylen add 0.15 in add def
+  10 Hfont
+  n { 
+    /i exch def
+    x y moveto x y garray i get exec 
+    x 0.15 in add y 0.03 in sub moveto
+    show y .2 in add /y exch def
+    i 1 add /i exch def
+  } repeat
+  /ymtitle y .07 in add def
+  0.4 setlinewidth
+} def
+%
+% main-title [other titles] Mtitles
+%
+/Mtitles {
+  /Helvetica-Bold findfont 14 scalefont setfont
+  .25 setgray
+  count /n exch def
+  /y ymtitle def
+  n 1 sub { 
+    dup stringwidth pop 2 div neg xpos xlen 2 div add add 
+    y moveto y 0.22 in add /y exch def show
+  } repeat
+  /Helvetica-Bold findfont 18 scalefont setfont
+  0 setgray
+  dup stringwidth pop 2 div neg xpos xlen 2 div add add 
+  y moveto
+  show
+} def
+%
+/xplot 1500 array def
+/yplot 1500 array def  
+/zplot 1500 array def
+% /xval 10000 array def
+/yval 1500 array def
+/zval 1500 array def
+/xfix { 0 add } def
+/yfix { 0 add } def
+% /g0n 1 def
+/beginFunction {
+%  /g0 { garray g0n get exec } def
+  /n -1 def
+  clear
+} def
+%/endFunction {
+%  count /n exch 2 idiv 1 sub def
+%  0 1 n {
+%    /i exch def
+%    dup yval exch n i sub exch put
+%    yplot exch n i sub exch yfix yinc mul ypos add put
+%    dup xval exch n i sub exch put
+%    xplot exch n i sub exch xfix xinc mul xpos add put
+%  } for
+%} def
+/endFunction {
+  count /m exch 2 idiv def
+  /n0 n def
+  /n n m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+} bind def
+/endFunctionZ {
+  count /m exch 3 idiv def
+  /n0 n def
+  /n n m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup zval exch i exch put
+    zplot exch i exch yfix yinc mul ypos add put
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+} bind def
+/endFunctionW {
+  count /m exch 3 idiv def
+  /n0 n def
+  /n n m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    zplot exch i exch xfix xinc mul xpos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+} bind def
+/plotZbars { % <linewidth in points> <graylevel> <over in points>
+  /j exch def
+  setgray
+  setlinewidth
+  0 1 n {
+    dup dup dup xplot exch get 
+      exch yplot exch get j add moveto 
+    xplot exch get exch zplot exch get lineto stroke
+  } for
+  0 setgray
+  1 setlinewidth
+} bind def
+/plotWbars { % <linewidth in points> <graylevel> <over in points>
+  /j exch def
+  setgray
+  setlinewidth
+  0 1 n {
+    dup dup dup xplot exch get 
+      exch yplot exch get moveto 
+    zplot exch get exch yplot exch get lineto stroke
+  } for
+  0 setgray
+  1 setlinewidth
+} bind def
+/plotStraightLines { % <linewidth in points> <graylevel>
+  setgray
+  setlinewidth
+  xplot 0 get yplot 0 get moveto
+  1 1 n {
+    dup xplot exch get 
+    exch yplot exch get lineto 
+  } for
+  stroke
+  0 setgray 1 setlinewidth
+} bind def
+/plotSymbols {
+%  0 setgray
+  /g0n exch def
+  /g0 garray g0n get def
+  1 setlinewidth
+  0 1 n {
+    dup xplot exch get 
+      exch yplot exch get moveto currentpoint g0
+  } for
+  0.4 setlinewidth
+} bind def
+/plotVBars {
+%  0 setgray
+  0 setlinewidth
+  0 1 n {
+    xplot exch get dup ypos moveto ypos ylen add lineto stroke
+  } for
+  0.4 setlinewidth
+} bind def
+/plotBars { % <width in inches>  <grey level>
+  setgray
+  /w exch 2 div in def
+  2 setlinewidth
+  0 1 n {
+    dup xplot exch get /x exch def
+    yplot exch get /y exch def
+    x w sub dup ypos moveto
+    y lineto x w add dup y lineto ypos lineto x w sub ypos lineto fill
+  } for
+  0 setgray
+} def
+/plotyNum { % <decimal places> <vertical offset from (x,y)> <font size>
+  Hfont
+  /h exch in def
+  /d exch def
+  0 1 n { 
+    dup dup xplot exch get /x exch def
+    yplot exch get /y exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add y h add /y exch def /x exch def 
+    1 setgray x 2 sub dup y 2 sub moveto y h add 1 add lineto
+    x w add 2 add dup y h add 1 add lineto y 2 sub lineto closepath fill
+    0 setgray x y moveto show
+  } for
+} def
+/plotNum { % <decimal places> <ypos of number string> <font size>
+  Hfont
+  yfix yinc mul ypos add /y exch def
+  /d exch def
+  0 1 n { 
+    dup xplot exch get /x exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add /x exch def 
+    x y moveto show
+  } for
+} def
+/plotNumPercent { % <decimal places> <ypos of number string> <font size>
+  Hfont
+  yfix yinc mul ypos add /y exch def
+  /d exch def
+  0 1 n { 
+    dup xplot exch get /x exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+	dup str exch 37 put 1 add
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add /x exch def 
+    x y moveto show
+  } for
+} def
+/plotxxx {
+  1 setlinewidth
+  5 Hfont
+  0 1 n {
+    /i exch def i
+    dup xplot exch get dup 0 lt {
+      neg exch yplot exch get moveto currentpoint g0
+      xval i get str cvs dup stringwidth pop 2 div neg
+      xplot i get abs add yplot i get 0.1 in add moveto show
+    } {
+      pop pop 
+    } ifelse
+  } for
+  0.4 setlinewidth
+} def
+%
+%----------------------------  Data  -------------------------------  
+%
+% Example of output:
+% ------------------------------
+% |      MAIN TITLE      	|
+% |       subtitle1		|
+% |          :			|
+% |          + 1st function	|
+% |          * 2nd function	|
+% |				|
+% | Y  |  *---*			|
+% | t  | /     \		|
+% | i  |* +--+  *-*		|
+% | t  | /    \			|
+% | l  |+      +--+		|
+% | e  |____________		|
+% |				|
+% |        Xtitle		|
+% |				|
+% |				|
+% -------------------------------
+% The existing symbols are:
+%   0 small filled circle
+%   1 unfilled circle
+%   2 unfilled square
+%   3 unfilled diamond
+%   4 filled circle
+%   5 filled square
+%   6 filled diamond
+%   7 vertical bar
+%   8 vertical bar with line in bottom (inverted T)
+%   9 vertical bar with circle at bottom
+%   10 vertical bar with dot at bottom
+%   11 longer vertical bar with circle at bottom
+%   12 Same as 10 w/out the vertical bar
+%   13 Same as 11 w/out the vertical bar
+%   
+%--------------------------------------------------------------------------
+% 			 Commands to do 1 graph
+%
+% do x axes
+%
+%%EndProcSet
+%%EndProlog
+%
+%   Initializations
+%
+-0.08 in -8 translate
+/showit { x y moveto show y 8 sub /y exch def } def
+/showit1 { x y moveto show } def
+/showit2 { x 2.25 in add y moveto show } def
+/showit3 { x 4.5 in add y moveto show y 8 sub /y exch def } def
+/EndPage { showpage } def
+/BeginPage { dup in 72 div dup /yy exch def /aypos0 exch def
+  /y exch in def /x exch in def
+  /aypos aypos0 def /yy aypos0 def } def
+/checkEOP { yy exch sub .3 lt 
+  { EndPage 1.000 10.400 BeginPage } if } def
+/axpos 0.600000 def
+/axlen 2.200000 def
+/aylen 1.500000 def
+%
+%   Begin Page
+%
+2.200000 in 72 div dup /yy exch def /aypos0 exch def
+8 Cfont /x 1.000000 in def /y 2.400000 in def
+/aypos aypos0 def /yy aypos0 def
+%12 HBfont () dup stringwidth pop 575 exch sub 758 moveto show
+%10 HBfont (  1) show
+%   End of Begin Page
+%
+%   Header
+%
+8 Cfont /x 1.000000 in def /y 2.400000 in def
+%(Test Date: Mon Dec 13 19:49:51 1993) showit
+%([h2n1 rtcp] Runtime: 13.795, bandwidth: 72.5KB/s) showit
+%(REXMT timeouts:   2) showit
+%(KB sent:       1000   router buffers: 20) showit
+%(KB rexmtd:       57) showit
+%(KB rcvd dup:      0) showit
+%(KB rcvd dup os:  26) showit
+%(exp_nseg:0, top_nseg:0, bot_nseg:0) showit
+%(Flags: ) showit
+%/yy yy 1.000 sub def
+/xfix { 0 sub 500 div } def
+%
+% y = 9.40
+%
+%
+%   Plot Npit
+%
+yy 1.800000 sub dup /aypos exch def .25 sub /yy exch def 
+[ (0.5) (1.0) (1.5) (2.0) (2.5) (3.0) (3.5) ]
+1 setlinewidth
+[ (0) (10) (20) (30) (40) (50) (60) (70) ]
+(Time in seconds)
+(KB)
+axes
+1
+1
+grid
+/yfix { -10 sub   10 div } def
+beginFunction
+746 0
+755 0
+755 0
+762 0
+762 0
+770 0
+770 0
+808 0
+808 0
+815 0
+815 0
+823 0
+823 0
+830 0
+838 0
+845 0
+854 0
+860 0
+868 0
+876 0
+883 0
+890 0
+898 0
+905 0
+913 0
+920 0
+2466 0
+2609 0
+endFunction
+plotVBars
+beginFunction
+0 0  
+103 0
+103 4
+204 4 
+204 50
+3500 50
+endFunction
+3 0.3 plotStraightLines
+beginFunction
+0 0
+2 0
+2 4
+103 4
+103 1
+214 1
+214 2
+326 2
+326 4 
+333 4 
+333 5 
+436 5
+436 7 
+443 7
+443 8
+451 8
+451 9    
+458 9    
+458 11
+546 11
+546 12
+553 12
+553 14  
+561 14  
+561 15
+568 15
+568 17
+576 17
+576 18
+584 18
+584 19
+591 19
+591 21
+599 21
+599 22
+656 22
+656 24
+664 24
+664 25
+671 25
+671 27
+679 27
+679 28
+686 28   
+686 29   
+694 29
+694 31
+701 31
+701 32
+709 32  
+709 34  
+716 34
+716 35
+724 35
+724 37
+731 37
+731 38
+739 38
+739 39
+746 39
+746 41
+755 41
+755 42
+762 42
+762 44
+770 44
+770 45
+808 45
+808 47
+815 47
+815 48   
+823 48   
+823 49
+830 49
+830 51
+838 51
+838 52  
+845 52  
+845 54
+854 54
+854 55
+860 55
+860 57
+868 57
+868 58
+876 58
+876 59
+883 59
+883 61
+890 61
+890 62
+898 62
+898 63
+1012 63
+1012 1
+1019 1
+1019 29
+1027 29  
+1027 31  
+1034 31
+1034 32
+1042 32
+1042 34
+1050 34 
+1050 35 
+1057 35
+1057 37
+1065 37
+1065 38
+1072 38
+1072 39
+1080 39
+1080 41
+1087 41
+1087 42
+1095 42
+1095 44
+1102 44
+1102 45
+1110 45
+1110 47
+1117 47
+1117 48
+1125 48
+1125 49  
+1133 49  
+1133 51
+1140 51
+1140 52
+1148 52
+1148 54 
+1155 54 
+1155 55
+1163 55
+1163 57
+1171 57
+1171 58
+1179 58
+1179 25
+2002 25
+2002 1 
+2112 1 
+2112 2 
+2222 2 
+2222 4 
+2332 4 
+2332 5 
+2348 5 
+2348 7 
+2450 7 
+2450 8 
+2466 8   
+2466 9   
+2482 9 
+2482 11
+2577 11
+2577 1 
+2584 1  
+2584 10 
+2631 10
+2631 1 
+2639 1 
+2639 9 
+2689 9 
+2689 12
+2702 12
+2702 14
+2711 14
+2711 17
+2723 17
+2723 5 
+2731 5 
+2731 6 
+2753 6 
+2753 7 
+2824 7 
+2824 8 
+2926 8 
+2926 9   
+2974 9   
+2974 10
+3080 10
+3080 11
+3196 11
+3196 12 
+3326 12 
+3326 13
+3429 13
+3429 14
+endFunction
+3 0.7 plotStraightLines
+[3] 0 setdash
+beginFunction
+0 0
+2 0
+2 63   
+1012 63
+1012 24
+2002 24
+2002 12
+2577 12
+2577 5   
+2631 5   
+2631 4 
+3500 4 
+endFunction
+2 0 plotStraightLines
+[] 0 setdash 
+beginFunction
+0 0
+103 0  
+103 1  
+214 1  
+214 2  
+326 2  
+326 4  
+333 4    
+333 5    
+436 5  
+436 7  
+443 7  
+443 8  
+451 8   
+451 9   
+458 9  
+458 11 
+546 11 
+546 12 
+553 12 
+553 14 
+561 14 
+561 15 
+568 15
+568 17
+576 17
+576 18
+584 18
+584 19 
+591 19 
+591 21 
+599 21 
+599 22 
+656 22 
+656 24   
+664 24   
+664 25 
+671 25 
+671 27 
+679 27 
+679 28  
+686 28  
+686 29 
+694 29 
+694 31 
+701 31 
+701 32 
+709 32 
+709 34 
+716 34 
+716 35
+724 35
+724 37
+731 37
+731 38
+739 38 
+739 39 
+746 39 
+746 41 
+755 41 
+755 42 
+762 42   
+762 44   
+770 44 
+770 45 
+808 45 
+808 47 
+815 47  
+815 48  
+1012 48
+1012 0 
+1019 0 
+1019 49
+1179 49
+1179 48
+2002 48
+2002 0 
+2112 0
+2112 2
+2222 2
+2222 4
+2332 4
+2332 5 
+2348 5 
+2348 7 
+2450 7 
+2450 8 
+2466 8 
+2466 9   
+2482 9   
+2482 11
+2577 11
+2577 0 
+2584 0 
+2584 10 
+2609 10 
+2609 9 
+2631 9 
+2631 0 
+2639 0 
+2639 9 
+2689 9 
+2689 11
+2702 11
+2702 12
+2711 12
+2711 15
+2731 15
+2731 14
+2738 14
+2738 12
+2746 12
+2746 11
+2753 11
+2753 9 
+2761 9   
+2761 8   
+2769 8 
+2769 7 
+2838 7 
+2838 8 
+2974 8  
+2974 9  
+3143 9 
+3143 11
+3319 11
+3319 12
+3467 12
+3467 14
+endFunction
+.8 0 plotStraightLines
+
+
+beginFunction
+103 -10
+214 -10
+326 -10
+333 -10
+436 -10
+443 -10
+451 -10
+458 -10
+546 -10
+553 -10
+561 -10
+568 -10
+576 -10
+584 -10
+591 -10
+599 -10
+656 -10
+664 -10
+671 -10
+679 -10
+686 -10
+694 -10
+701 -10
+709 -10
+716 -10
+724 -10
+731 -10
+739 -10
+746 -10
+755 -10
+762 -10
+770 -10
+808 -10
+815 -10
+823 -10
+830 -10
+838 -10
+845 -10
+854 -10
+860 -10
+868 -10
+876 -10
+883 -10
+890 -10
+898 -10
+905 -10
+913 -10
+920 -10
+928 -10
+935 -10
+943 -10
+950 -10
+958 -10
+965 -10
+973 -10
+980 -10
+988 -10
+1179 -10
+2112 -10
+2222 -10
+2332 -10
+2348 -10
+2450 -10
+2466 -10
+2482 -10
+2584 -10
+2592 -10
+2609 -10
+2723 -10
+2731 -10
+2738 -10
+2746 -10
+2753 -10
+2761 -10
+2769 -10
+2816 -10
+2824 -10
+2831 -10
+2838 -10
+2846 -10
+2926 -10
+2936 -10
+2943 -10
+2951 -10
+2958 -10
+2974 -10
+3050 -10
+3058 -10
+3065 -10
+3073 -10
+3080 -10
+3135 -10
+3143 -10
+3167 -10
+3180 -10
+3188 -10
+3196 -10
+3203 -10
+3256 -10
+3264 -10
+3272 -10
+3319 -10
+3326 -10
+3336 -10
+3347 -10
+3358 -10
+3415 -10
+3421 -10
+3429 -10
+3459 -10
+3467 -10
+3475 -10
+3483 -10
+3491 -10
+3499 -10
+endFunction
+7 plotSymbols
+beginFunction
+204 -10
+253 -10
+453 -10
+653 -10
+854 -10
+996 -10
+1005 -10
+1012 -10
+1019 -10
+1027 -10
+1034 -10
+1042 -10
+1050 -10
+1057 -10
+1065 -10
+1072 -10
+1080 -10
+1087 -10
+1095 -10
+1102 -10
+1110 -10
+1117 -10
+1125 -10
+1133 -10
+1140 -10
+1148 -10
+1155 -10
+1163 -10
+1171 -10
+1253 -10
+2230 -10
+2340 -10
+2443 -10
+2454 -10
+2459 -10
+2473 -10
+2560 -10
+2568 -10
+2577 -10
+2600 -10
+2617 -10
+2624 -10
+2631 -10
+2639 -10
+2688 -10
+2689 -10
+2702 -10
+2710 -10
+2711 -10
+2777 -10
+2853 -10
+3053 -10
+3253 -10
+3455 -10
+endFunction
+9 plotSymbols
+beginFunction
+2 70
+103 70
+103 70
+103 70
+204 70
+214 70
+214 70
+326 70
+326 70
+333 70
+333 70
+436 70
+436 70
+443 70
+443 70
+451 70
+451 70
+458 70
+458 70
+546 70
+546 70
+553 70
+553 70
+561 70
+561 70
+568 70
+568 70
+576 70
+576 70
+584 70
+584 70
+591 70
+591 70
+599 70
+599 70
+656 70
+656 70
+664 70
+664 70
+671 70
+671 70
+679 70
+679 70
+686 70
+686 70
+694 70
+694 70
+701 70
+701 70
+709 70
+709 70
+716 70
+716 70
+724 70
+724 70
+731 70
+731 70
+739 70
+739 70
+746 70
+746 70
+755 70
+755 70
+762 70
+762 70
+770 70
+770 70
+808 70
+808 70
+815 70
+815 70
+823 70
+823 70
+830 70
+838 70
+845 70
+854 70
+860 70
+868 70
+876 70
+883 70
+890 70
+898 70
+905 70
+913 70
+920 70
+928 70
+935 70
+943 70
+950 70
+958 70
+965 70
+973 70
+980 70
+988 70
+1012 70
+2002 70
+2112 70
+2112 70
+2222 70
+2222 70
+2222 70
+2332 70
+2332 70
+2332 70
+2348 70
+2348 70
+2348 70
+2450 70
+2450 70
+2450 70
+2466 70
+2466 70
+2466 70
+2482 70
+2482 70
+2482 70
+2482 70
+2482 70
+2577 70
+2584 70
+2592 70
+2592 70
+2592 70
+2609 70
+2609 70
+2609 70
+2609 70
+2609 70
+2609 70
+2609 70
+2631 70
+2688 70
+2689 70
+2702 70
+2710 70
+2711 70
+2816 70
+2824 70
+2831 70
+2838 70
+2838 70
+2846 70
+2926 70
+2936 70
+2943 70
+2951 70
+2958 70
+2974 70
+2974 70
+3050 70
+3058 70
+3065 70
+3073 70
+3080 70
+3135 70
+3143 70
+3143 70
+3167 70
+3180 70
+3188 70
+3196 70
+3203 70
+3256 70
+3264 70
+3272 70
+3319 70
+3319 70
+3326 70
+3336 70
+3347 70
+3358 70
+3415 70
+3421 70
+3429 70
+3459 70
+3467 70
+3467 70
+3475 70
+3483 70
+3491 70
+3499 70
+endFunction
+7 plotSymbols
+beginFunction
+701 60
+965 120
+3196 180
+endFunction
+0 72.400000 6 plotNum
+beginFunction
+2002 82
+endFunction
+4 plotSymbols
+beginFunction
+2 78
+502 78
+1002 78
+1502 78
+2002 78
+2502 78
+3002 78
+endFunction
+6 plotSymbols
+
+6 Hfont
+0.5 setlinewidth
+51 130 moveto 51 141 lineto stroke
+49 133 moveto 51 130 lineto 53 133 lineto stroke
+55 145 moveto 51 145 4 0 360 arc stroke
+(1) 50 143 moveto show
+
+117 113 moveto 117 125 lineto stroke
+115 116 moveto 117 113 lineto 119 116 lineto stroke
+121 129 moveto 117 129 4 0 360 arc stroke
+(2) 116 127 moveto show
+
+100 90 moveto 113 90 lineto stroke
+103 88 moveto 100 90 lineto 103 92 lineto stroke
+121 90 moveto 117 90 4 0 360 arc stroke
+(3) 116 88 moveto show
+
+136 90 moveto 144 90 lineto stroke
+139 88 moveto 136 90 lineto 139 92 lineto stroke
+152 90 moveto 148 90 4 0 360 arc stroke
+(4) 147 88 moveto show
+
+showpage

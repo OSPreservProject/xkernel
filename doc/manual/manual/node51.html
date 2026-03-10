@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Strings to Hosts</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Strings to Hosts">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1170 HREF="node52.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1168 HREF="node45.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1162 HREF="node50.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1172 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1173 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1171 HREF="node52.html"> Host Name Service</A>
+<B>Up:</B> <A NAME=tex2html1169 HREF="node45.html"> Utility Routines</A>
+<B> Previous:</B> <A NAME=tex2html1163 HREF="node50.html"> Checksum</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000116000000000000000> Strings to Hosts</A></H2>
+<A NAME=str_to_hosts>&#160;</A>
+<P>
+Utility routines exist for converting from string representations of
+IP and Ethernet addresses to their structural counterparts and
+vice-versa.
+<P>
+<H3><A NAME=SECTION000116100000000000000> ipHostStr</A></H3>
+<A NAME=ipHostStr>&#160;</A>
+<A NAME=1472></A>
+<P>
+Returns a pointer to a string with a ``dotted-decimal'' representation
+of IP host host (e.g., ``192.12.69.1'').  This string is in a
+static buffer, so it must be copied if its value is to be preserved.
+<P>
+<P>
+char *ipHostStr(IPhost *host)
+<P>
+<H3><A NAME=SECTION000116200000000000000> str2ipHost</A></H3>
+<A NAME=str2ipHost>&#160;</A>
+<A NAME=1477></A>
+<P>
+Interprets str as a ``dotted-decimal'' representation of an IP
+host and assigns the fields of host accordingly.  The operation
+fails if str does not seem to be in dotted-decimal form.
+<P>
+<P>
+XkReturn str2ipHost(IPhost *host, char *str)
+<P>
+<H3><A NAME=SECTION000116300000000000000> ethHostStr</A></H3>
+<A NAME=ethHostStr>&#160;</A>
+<A NAME=1484></A>
+<P>
+Returns a pointer to a string with a representation of Ethernet host
+host (e.g., ``8:0:2b:ef:23:11'').  This string is in a static
+buffer, so it must be copied if its value is to be preserved.
+<P>
+<P>
+char *ethHostStr(ETHhost *host)
+<P>
+<H3><A NAME=SECTION000116400000000000000> str2ethHost</A></H3>
+<A NAME=str2ethHost>&#160;</A>
+<A NAME=1489></A>
+<P>
+Interprets str as a six-hex-digit-colon-separated
+representation of an Ethernet host and assigns the fields of 
+host accordingly.  The operation fails if str does 
+not seem to be in the correct format.
+<P>
+<P>
+XkReturn str2ethHost(ETHhost *host, char *str)
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> mapCreate</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" mapCreate">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2217 HREF="node118.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2215 HREF="node116.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2209 HREF="node116.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2219 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2220 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2218 HREF="node118.html"> mapBind</A>
+<B>Up:</B> <A NAME=tex2html2216 HREF="node116.html"> Map Operations</A>
+<B> Previous:</B> <A NAME=tex2html2210 HREF="node116.html"> Map Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00072100000000000000> mapCreate</A></H3>
+<A NAME=mapCreate>&#160;</A>
+<A NAME=1046>&#160;</A>
+<P>
+Creates a map with <tt>
+  table_len</tt> elements in it.  External keys
+bound in this map are <tt>
+  keySize</tt> bytes long.  The maximum value
+for the key size is MAX_MAP_KEY_SIZE, currently 100 bytes.
+Programmers should normally use <i> sizeof(structuretype)</i> as the key
+size to facilitate platform independence.  Note that maps never
+overflow, but they perform best if <tt>
+  table_len</tt> is chosen so that
+the map is at most 50-80% full. Returns 0 if the map could not be
+created.
+<P>
+<P>
+<tt>
+  Map mapCreate(int table_len, int keySize)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Type Definitions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Type Definitions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2534 HREF="node143.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2532 HREF="node141.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2526 HREF="node141.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2536 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2537 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2535 HREF="node143.html"> Operations</A>
+<B>Up:</B> <A NAME=tex2html2533 HREF="node141.html"> Trace Library</A>
+<B> Previous:</B> <A NAME=tex2html2527 HREF="node141.html"> Trace Library</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00091000000000000000> Type Definitions</A></H2>
+<A NAME=trace_type_defs>&#160;</A>
+<P>
+The current value of the trace variable <tt>
+  tracevar</tt> is used to
+control whether or not a particular trace operation takes place.  The
+trace variable values can be set at system build time (see
+Section <A HREF="node194.html#config">12</A>).  The following defined constants are suggestive
+of how to use trace levels.
+<P>
+<PRE><TT> 
+		<tt>
+  TR_NEVER</tt>             		for debugging statements that are unused (noop)
+<P>
+		<tt>
+  TR_FULL_TRACE</tt>       		every subroutine entry and exit
+<P>
+		<tt>
+  TR_DETAILED</tt>          		all functions plus dumps of data structures at strategic points
+<P>
+		<tt>
+  TR_FUNCTIONAL_TRACE</tt> 		all the functions of the module and their parameters
+<P>
+		<tt>
+  TR_MORE_EVENTS</tt>      		even more detail on events
+<P>
+		<tt>
+  TR_EVENTS</tt>            		more detail than major events
+<P>
+		<tt>
+  TR_SOFT_ERRORS</tt>      		mild warnings
+<P>
+		<tt>
+  TR_MAJOR_EVENTS</tt>     		open, close, etc.
+<P>
+		<tt>
+  TR_GROSS_EVENTS</tt>     		the coarsest tracing level
+<P>
+		<tt>
+  TR_ERRORS</tt>            		serious non-fatal errors; some residual event traces
+<P>
+		<tt>
+  TR_ALWAYS</tt>            		normally only used during protocol development
+<P>
+</TT></PRE><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

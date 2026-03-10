@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> dtCreateTraceObj</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" dtCreateTraceObj">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2670 HREF="node152.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2668 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2662 HREF="node150.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2672 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2673 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2671 HREF="node152.html"> dtTrace</A>
+<B>Up:</B> <A NAME=tex2html2669 HREF="node150.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2663 HREF="node150.html"> Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000102100000000000000> dtCreateTraceObj</A></H3>
+<A NAME=dtCreateTraceObj>&#160;</A>
+<A NAME=1363>&#160;</A>
+<P>
+Creates and initializes a trace object with name <tt>
+  traceName</tt>.
+The <tt>
+  traceName</tt> and <tt>
+  instName</tt> fields are also used to
+create the name of the trace output file.  If <tt>
+  instName</tt> is NULL,
+the output file is ``<tt>
+  traceName</tt>.dt''; otherwise, it is ``<tt>
+<P>
+traceName_instName.dt</tt>'' (substituting the appropriate values for
+the variable names).
+<P>
+The <tt>
+  logsize</tt> parameter specifies the size of the trace buffer in
+bytes, and <tt>
+  fileSize</tt> states the maximum length of the trace file
+in terms of trace buffers (e.g., <tt>
+  logsize</tt> = 10000 and <tt>
+<P>
+fileSize</tt> = 3 means a trace buffer of approximately 10KB and a maximum
+trace file size of 30KB).
+<P>
+<P>
+<tt>
+  dt *dtCreateTraceObj(char *traceName, char *instName, int logsize, int fileSize)</tt>
+<P>
+Note that both the trace buffer and trace file are circular.  When the
+trace buffer is full, it will be flushed to disk; when the trace file
+is full, the next trace buffer written will overwrite the first one in
+the file.
+<P>
+A list of all trace objects created by any protocol is maintained by
+the datatrace tool.  The newly created trace object is put at the end
+of this list.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

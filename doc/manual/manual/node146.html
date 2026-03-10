@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> xIfTrace, xIfTraceP, xIfTraceS</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" xIfTrace, xIfTraceP, xIfTraceS">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2583 HREF="node147.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2581 HREF="node143.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2577 HREF="node145.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2585 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2586 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2584 HREF="node147.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html2582 HREF="node143.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2578 HREF="node145.html"> xTracePxTraceS</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00092300000000000000> xIfTrace, xIfTraceP, xIfTraceS</A></H3>
+<A NAME=xIfTrace>&#160;</A>
+<A NAME=1321>&#160;</A>
+<A NAME=1322>&#160;</A>
+<A NAME=1323>&#160;</A>
+<P>
+If the <tt>
+  tracelevel</tt> is less than or equal to the value of the
+<tt>
+  tracevar</tt>, then execute the statement directly following.
+<P>
+<P>
+<tt>
+  xIfTrace(int tracevar, int tracelevel)</tt>
+<P>
+<P>
+For example:
+<P>
+<PRE>        int traceudpp;
+
+        xIfTrace(udpp, TR_ERRORS)
+            dump_header();
+</PRE>
+<P>
+<tt>
+  xIfTraceP</tt> and <tt>
+  xIfTraceS</tt> are the analogous operations,
+taking a <tt>
+  Protl</tt> or <tt>
+  Sessn</tt> instead of a trace variable.
+<P>
+<P>
+<tt>
+  xIfTraceP(Protl protocol, int tracelevel)</tt>
+<tt>
+  xIfTraceS(Sessn session, int tracelevel)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

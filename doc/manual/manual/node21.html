@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Participant List Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Participant List Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html798 HREF="node22.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html796 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html790 HREF="node20.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html800 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html801 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html799 HREF="node22.html"> Relative Protocol Numbers</A>
+<B>Up:</B> <A NAME=tex2html797 HREF="node19.html"> Participant Library</A>
+<B> Previous:</B> <A NAME=tex2html791 HREF="node20.html"> Type Definitions</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00052000000000000000> Participant List Operations</A></H2>
+<A NAME=part_list_ops>&#160;</A>
+<P>
+The following operations provide a convenient interface that hides the
+PartStack data structure.  However, the fact that a participant
+list is really an array of type Part is visible to the
+programmer.
+<P>
+<H3><A NAME=SECTION00052100000000000000> partInit</A></H3>
+<A NAME=partInit>&#160;</A>
+<A NAME=852></A>
+Initialize participant list participants of number entries.
+<P>
+<P>
+void partInit(Part *participants, int number)
+<P>
+<P>
+<H3><A NAME=SECTION00052200000000000000> partPush</A></H3>
+<A NAME=partPush>&#160;</A>
+<A NAME=858></A>
+<P>
+Pushes address addr, pointing to length bytes, onto the
+stack of participant.  A length of 0 indicates a
+``special-value'' pointer (e.g., ANY_HOST) whose value as a
+pointer should be preserved across protection boundaries (and not
+dereferenced).  See Section <A HREF="node23.html#part_usage">4.4</A>.
+<P>
+<P>
+void partPush(Part participant, void *addr, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00052300000000000000> partPop</A></H3>
+<A NAME=partPop>&#160;</A>
+<A NAME=867></A>
+<P>
+Pops an address off the stack of participant. Returns NULL if
+there are no more elements on the stack.
+<P>
+<P>
+void *partPop(Part participant)
+<P>
+<P>
+<H3><A NAME=SECTION00052400000000000000> partStackTopByteLen</A></H3>
+<A NAME=partStackTopByteLen>&#160;</A>
+<A NAME=872></A>
+<P>
+Returns the number of bytes pointed to by the top element of the stack
+of participants.  Returns 0 if the stack element was pushed with
+a length field of zero (i.e., a ``special-value'' pointer).  Returns
+-1 if there are no elements on the stack.
+<P>
+<P>
+int partStackTopByteLen(Part participants)
+<P>
+<P>
+<H3><A NAME=SECTION00052500000000000000> partLength</A></H3>
+<A NAME=partLength>&#160;</A>
+<A NAME=877></A>
+<P>
+Returns the number of entries in participant list participants.
+<P>
+<P>
+int partLength(Part *participants)
+<P>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Session Caching Strategies</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Session Caching Strategies">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html468 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html466 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html462 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html470 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html469 HREF="node34.html"> More Example Protocols</A>
+<B>Up:</B> <A NAME=tex2html467 HREF="node27.html"> Reference Counting Sessions</A>
+<B> Previous:</B> <A NAME=tex2html463 HREF="node32.html"> Internal vs. External </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00094000000000000000> Session Caching Strategies</A></H2>
+<A NAME=caching>&#160;</A>
+<P>
+In the presence of correct management of reference counts, protocols
+may want to implement some sort of session caching.  For example, many
+of the sessions created on the receiving end of a remote procedure
+call will have their reference counts go to zero after the reply has
+been sent, and without caching, all of those sessions will be
+destroyed.  While caching may not be important for all protocols, it
+is vital to the performance of protocols that experience a high
+frequency of traffic from the same sources.
+<P>
+If a protocol does cache idle sessions, it is important to make the
+caching transparent to upper protocols (i.e., an upper protocol should
+not be able to distinguish a newly created lower session from a cached
+lower session that is being reused).  One aspect of this requirement
+is that protocols that cache sessions must be sure to check for the
+presence of openEnables when reusing sessions which would otherwise be
+passively created, and to call  xOpenDone when reusing such
+sessions from the cache.
+<P>
+Following are some examples of caching strategies and how a protocol
+might implement them.  These are just examples; other strategies are
+certainly possible.
+<P>
+<UL><LI>
+Destroy the session if inactive.
+<P>
+In this ``null caching'' strategy, the session's close routine destroys the
+session.
+<P>
+<PRE>    fooClose(s)
+        xAssert(s-&gt;rcnt == 0);
+        xDestroy(s);
+</PRE>
+<P>
+<LI>
+Garbage collection on a per-session basis.
+<P>
+A garbage collector event is started for each idle session.  When the
+event expires, the session is collected.
+<P>
+<PRE>    fooDemux()
+        if (active session does not exist) {
+            if (openEnable exists) {
+                if (cached session exists) {
+                    evCancel(sstate-&gt;gc);
+                    sstate-&gt;gc = 0;
+                }
+                else
+                    s = fooOpen();
+                xOpenDone(s, ...);
+            }
+            else {
+                drop packet;
+                return;
+            }
+        }
+        xPop()
+
+    fooOpen()
+        ...
+        if (active session does not exist) {
+            if (cached session exists) {
+                evCancel(sstate-&gt;gc);
+                sstate-&gt;gc = 0;
+            }
+        }
+        ...
+
+    fooClose(s)
+        sstate-&gt;gc = evRegister(foo_gc, s);
+        mark session as cached
+
+    foo_gc(s)
+        xDestroy(s);
+</PRE>
+<P>
+<LI>
+Garbage collection on a per-protocol basis.
+<P>
+There is a single garbage collector for the protocol.  It runs every
+so often and looks for idle sessions in the protocol's session map,
+calling a protocol-specific destroy function if it finds one.
+<P>
+The <i> x</i>-kernel
+  has a default session garbage collector that a protocol can
+use for this purpose.  See  xkernel/include/gc.h for the
+interface.
+<P>
+<PRE>    foo_init()
+        ...
+        initSessionCollector(cacheMap, interval, fooDestroy);
+
+    fooDemux()
+        if (active session does not exist) {
+            if (openEnable exists) {
+               if (cached session exists) {
+                   move sessn from cached map to active map
+               }
+               else
+                   s = fooOpen();
+               xOpenDone(s, ...);
+            }
+            else {
+               drop packet;
+               return;
+            }
+        }
+        xPop()
+
+    fooOpen()
+        ...
+        if (active session does not exist) {
+            if (cached session exists) {
+                move sessn from cached map to active map
+            }
+        }
+        ...
+
+    fooClose(s)
+        xAssert(s-&gt;rcnt == 0);
+        move sessn from active map to cached map
+
+    fooDestroy(s)
+        xDestroy(s);
+</PRE>
+<P>
+</UL><BR> <HR><A NAME=tex2html468 HREF="node34.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html466 HREF="node27.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html462 HREF="node32.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html470 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html469 HREF="node34.html"> More Example Protocols</A>
+<B>Up:</B> <A NAME=tex2html467 HREF="node27.html"> Reference Counting Sessions</A>
+<B> Previous:</B> <A NAME=tex2html463 HREF="node32.html"> Internal vs. External </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

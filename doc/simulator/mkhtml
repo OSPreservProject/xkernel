@@ -1,0 +1,3 @@
+#!/usr/local/bin/bash
+export PATH=/cs/x32/www-tools/bin:$PATH
+latex2html -split 2 -t "x-Sim User's Manual" xsim.tex

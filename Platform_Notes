@@ -1,0 +1,30 @@
+The user-level version of the xkernel has been tested on the following
+platforms:
+
+	Sun Sparc running Solaris 2.5.1
+
+	Intel Pentium running Linux (Red Hat 5.0 / 2.0.32 Kernel)
+
+	DEC Alpha running Linux (Red Hat 5.0 / 2.0.32 Kernel)
+
+	DEC Alpha running Digital Unix (OSF/1) 4.0
+
+The release contains unsupported versions of the user-level xkernel on 
+the following platforms:
+
+	Sun Sparc running SunOS 4.1.1
+
+	SGI Iris running IRIX 5.2
+
+The simulator version of the xkernel has been tested on the following
+platforms:
+
+	Sun Sparc running Solaris 2.5.1
+
+	Intel Pentium running Linux (Red Hat 5.0 / 2.0.32 Kernel)
+
+	DEC Alpha running Linux (Red Hat 5.0 / 2.0.32 Kernel)
+
+	DEC Alpha running Digital Unix  (OSF/1) 4.0
+
+

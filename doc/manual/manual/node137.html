@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Blocking</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Blocking">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2470 HREF="node138.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2468 HREF="node135.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2462 HREF="node136.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2472 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2473 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2471 HREF="node138.html"> External Threads</A>
+<B>Up:</B> <A NAME=tex2html2469 HREF="node135.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2463 HREF="node136.html"> Scheduling and Preemption</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00084200000000000000> Blocking</A></H3>
+<A NAME=blocking>&#160;</A>
+<A NAME=1206>&#160;</A>
+<P>
+Although the <i> x</i>-kernel
+  advocates a ``thread-per-message'' model and it
+provides primitives for blocking threads, as a general rule, threads
+should not block except when waiting for a reply in an RPC-like
+protocol.  In most other cases, should a thread not be able to
+proceed, it should put the message in a protocol-dependent queue and
+return.  Later, another thread can pick up the message from the queue
+and continue processing it.
+<P>
+For example, when an incoming thread/message arrives in IP and
+discovers that it is just one fragment of a larger datagram, rather
+than blocking the thread and waiting for the other fragments to
+arrive, the thread should insert the fragment into a reassembly buffer
+and return.  The thread that delivers the last fragment will then
+reassemble the fragments into a single datagram and continue.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

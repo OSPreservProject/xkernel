@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> ARP</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" ARP">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1460 HREF="node74.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1458 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1452 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1462 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1463 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1461 HREF="node74.html"> ASP</A>
+<B>Up:</B> <A NAME=tex2html1459 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1453 HREF="node72.html"> Protocol Specifications</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000171000000000000000> ARP</A></H2>
+<P>
+<A NAME=2022></A>
+<A NAME=2023></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+ARP (Address Resolution Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+D. Plummer. <i>An Ethernet Address Resolution Protocol</i>.
+Request for Comments 826, USC Information Sciences Institute, Marina
+del Ray, Calif., Nov. 1982.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+ARP translates IP addresses into ethernet addresses, and
+vice versa (i.e., it also implements RARP).  This implementation of
+ARP supports a single interface, but may be multiply instantiated to
+support several network interfaces.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+ARP is in the CONTROL realm.  There are no ARP sessions -- control
+operations may be performed on the protocol object only.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>RESOLVE:</tt>
+<DD>
+Maps an IP address into an ethernet address.
+<DL ><DT>Input:
+<DD> <tt>IPhost </tt>
+<DT>Output:
+<DD> <tt>ETHhost</tt>
+<P>
+ </DL>
+<P>
+<DT><tt>RRESOLVE:</tt>
+<DD>
+Maps an ethernet address into an IP address.
+<DL ><DT>Input:
+<DD> <tt>ETHhost</tt>
+<DT>Output:
+<DD> <tt>IPhost</tt>
+<P>
+ </DL>
+<P>
+<DT><tt>ARP_INSTALL:</tt>
+<DD>
+Installs an IP address to ETH address binding.
+<DL ><DT>Input:
+<DD>  ArpBinding == <tt>{ETHhost eth; IPhost ip;} </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>ARP_GETMYBINDING:</tt>
+<DD>
+Return the IP and ETH address of the local host for the interface.
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD>  ArpBinding == <tt>{ETHhost eth; IPhost ip;} </tt>
+<P>
+ </DL>
+<P>
+<DT><tt>ARP_FOREACH:</tt>
+<DD>
+This is a kludge to allow non-broadcast device drivers, such as
+SIMETH, to simulate broadcast without having to keep their own tables
+of reachable hosts.  When the ARP_FOREACH control operation is
+invoked, ARP will call-back the invoking protocol once for each
+binding in its table.  
+<DL ><DT>Input:
+<DD>  ArpForEach == <tt>{ void *arg; ArpForEachFunc f; } </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<i>typedef int</i>      (<b>ArpForEachFunc</b>)
+( 
+<i>ArpBinding</i> *, 
+<i>void</i> * 
+);
+<P>
+<DT><tt>ETH_REGISTER_ARP:</tt>
+<DD>
+ARP invokes this control operation on its lower protocol at
+initialization time so the driver knows which protocol to use if it
+has to invoke an ARP_FOREACH.  This is not pretty.
+<DL ><DT>Input:
+<DD>  <tt>XObj </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+<tt>name=arp protocols=eth;</tt>
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+Larry Peterson and Norm Hutchinson
+
+<BR> <HR><A NAME=tex2html1460 HREF="node74.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1458 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1452 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1462 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1463 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1461 HREF="node74.html"> ASP</A>
+<B>Up:</B> <A NAME=tex2html1459 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1453 HREF="node72.html"> Protocol Specifications</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

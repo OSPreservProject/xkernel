@@ -1,0 +1,403 @@
+\batchmode
+
+
+
+
+
+
+\documentstyle[times,html,fcanon]{article}
+\makeatletter
+
+%
+\makeindex
+
+
+\newcommand {\xk}{{\it x}-kernel}
+
+\renewcommand {\baselinestretch}{1}
+
+\newcommand {\topic}[1]{\vspace{3.5ex}\noindent{\large\bf #1}\\ }
+
+\newcommand {\protspec}[2]{\subsection{#1} #2}
+
+\newcommand {\var}{\sf}
+
+\makeatother
+\newenvironment{tex2html_wrap}{}{}
+\newwrite\lthtmlwrite
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newbox\sizebox
+\begin{document}
+\pagestyle{empty}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{paragraph}
+\stepcounter{paragraph}
+\stepcounter{paragraph}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+{\newpage
+\clearpage
+\samepage \begin{figure}
+\begin{verbatim}static XkReturn
+yapOpenEnable(Protl self, Protl hlp, Protl hlpType, Part *p)
+{
+    long   key;
+    PState *ps = self->state;
+
+    key = getRelProtNum(hlpType, self));
+    return defaultOpenEnable(ps->passive_map, hlp, hlpType, &key);
+}
+
+static XkReturn
+yapOpenDisable(Protl self, Protl hlp, Protl hlpType, Part *p)
+{
+    long   key;
+    PState *ps = self->state;
+
+    key = getRelProtNum(hlpType, self));
+    return defaultOpenDisable(ps->passive_map, hlp, hlpType, &key);
+}
+
+static XkReturn
+yapOpenDisableAll(Protl self, Protl hlp)
+{
+    PState *ps = self->state;
+
+    return defaultOpenDisableAll(ps->passive_map, hlp, NULL);
+}
+\end{verbatim}
+\end{figure}
+}
+
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage
+\clearpage
+\samepage \begin{figure}
+\begin{verbatim}/* protocol invoking xOpen on low-level protocol llp */
+{
+    Part p[2];
+
+    ...
+    /* set participant addresses before calling low-level protocol's open */
+    partInit(p, 2);
+    partPush(p[0], &ServerHostAddr, sizeof(IPhost));  /* remote */
+    partPush(p[0], &ServerPort, sizeof(long));        /* remote */
+    partPush(p[1], ANY_HOST, 0);                      /* local  */
+    partPush(p[1], &ClientPort, sizeof(long));        /* local  */
+    xOpen(self, self, llp, p);
+    ...
+}
+
+llp_open(Protl self, Protl hlp, Protl hlpType, Part *p)
+{
+    /* get participant addresses within low-level protocol's open */
+    remoteport = (long *)partPop(p[0]);
+    localport  = (long *)partPop(p[1]);
+    ...
+}
+\end{verbatim}
+\end{figure}
+}
+
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+{\newpage
+\clearpage
+\samepage \begin{figure}
+\begin{verbatim}        foo_init()
+        {
+            ...
+            evDetach(evSchedule(func, arg, INTERVAL));
+        }
+
+        func(Event self, void *arg)
+        {
+            actual work
+            ...
+            evDetach(evSchedule(func, arg, INTERVAL));
+        }
+\end{verbatim}
+\end{figure}
+}
+
+\stepcounter{subsubsection}
+{\newpage
+\clearpage
+\samepage \begin{figure}
+\begin{verbatim}        foo_destroy()
+        {
+            ...
+            evCancel(state->timeoutEvent);
+            ...
+        }
+
+        foo_timeout(Event self, void *arg)
+        {
+	    PState *state = (PState *)arg;
+
+            ...
+            xPush(lls, retransmitMsg);
+            /* xPush may have blocked - check to see if state is still valid */
+            if (evIsCancelled(self))
+                return;
+            state->timeoutEvent = evSchedule(foo_timeout, arg, INTERVAL);
+        }
+\end{verbatim}
+\end{figure}
+}
+
+\stepcounter{subsubsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+{\newpage
+\clearpage
+\samepage \begin{figure}
+\begin{verbatim}static XkReturn readMtu(Protl, char **, int, int, void *);
+static XkReturn readPort(Protl, char **, int, int, void *);
+
+static ProtlRomOpt opts[] = {
+    { "mtu", 3, readMtu },
+    { "port", 3, readPort }
+};
+
+static XkReturn
+readMtu(Protl self, char **arr, int nFields, int line, void *arg)
+{
+    PState *ps = (PState *)self->state;
+
+    return sscanf(arr[2], "%d", &ps->mtu) < 1 ? XK_FAILURE : XK_SUCCESS;
+}
+
+static XkReturn
+readPort(Protl self, char **arr, int nFields, int line, void *arg)
+{
+    PState *ps = (PState *)self->state;
+
+    return sscanf(arr[2], "%d", &ps->port) < 1 ? XK_FAILURE : XK_SUCCESS;
+}
+
+foo_init(Protl self)
+{
+    ...
+    findProtlRomOpts(self, opts, sizeof(opts)/sizeof(ProtlRomOpt), 0);
+    ...
+}
+\end{verbatim}
+\end{figure}
+}
+
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsubsection}
+\stepcounter{subsubsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage
+\clearpage
+\samepage \begin{var}ARP: Could not get my IP address for interface eth (still trying)
+\end{var}
+}
+
+\stepcounter{section}
+\appendix
+\stepcounter{section}
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{section}
+
+\end{document}

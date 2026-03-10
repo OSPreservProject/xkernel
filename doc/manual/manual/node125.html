@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Map Modifications During mapForEach</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Map Modifications During mapForEach">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2312 HREF="node126.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2310 HREF="node124.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2304 HREF="node124.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2314 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2315 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2313 HREF="node126.html"> External Keys</A>
+<B>Up:</B> <A NAME=tex2html2311 HREF="node124.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2305 HREF="node124.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00073100000000000000> Map Modifications During mapForEach</A></H3>
+<A NAME=map_mods>&#160;</A>
+<P>
+It is no longer permissible to directly remove the ``current'' entry
+in a <tt>
+  mapForEach</tt> callback function, as it was in <i> x</i>-kernel
+  version
+3.2.  When adapting a version 3.2 protocol, care should be take to
+remove such illegal map modifications.
+<P>
+Illegal map modifications often appear in timeout handlers closing
+active sessions.  Such code can be fixed easily because it is
+customary to save the binding of an active session in the <tt>
+<P>
+binding</tt> field of the <tt>
+  Sessn</tt> and for functions that close
+sessions to check this field and perform a <tt>
+  mapRemoveKey</tt> only if
+it is non-zero.  The fix is to modify the timeout handler to (a) reset
+<tt>
+  binding</tt> to zero, (b) call the session-closing function, and (c)
+return the flag <tt>
+  MFE_REMOVE</tt> in addition to any other flags that
+may have been returned by the <tt>
+  mapForEach</tt> callback function.
+This ensures that the map entry for the active session that is being
+closed remains in the map until the <tt>
+  mapForEach</tt> callback
+function returns.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

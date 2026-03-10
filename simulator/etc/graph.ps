@@ -1,0 +1,740 @@
+%!PS-Adobe-1.0
+%%DocumentFonts: Courier Helvetica Helvetica-Bold
+%%EndComments
+%%BeginProcSet: trace.ps 1 0
+%
+% Define fonts
+%
+200 dict begin
+
+/AxesTitleFontSize 8 def
+/TicsNumbersFontSize 8 def
+/setbw { 0 setgray } bind def
+
+/Cfont {
+  /Courier findfont exch scalefont setfont
+}def
+%
+/Hfont {
+  /Helvetica findfont exch scalefont setfont
+} def
+%
+/HBfont {
+  /Helvetica-Bold findfont exch scalefont setfont
+} def
+%
+% Other defines
+%
+/in {72 mul} def
+/str 128 string def
+.4 setlinewidth
+%
+%xpos ypos xlen [tic1 tic2 ... ticn] title haxis
+%
+/haxis {
+  /title exch def
+  /vals exch def
+  /xlen exch in def
+  /yt exch in def /xpos exch in def
+  TicsNumbersFontSize Hfont
+  0 setgray
+  xpos yt moveto xlen 0 rlineto closepath stroke
+  /xinc xlen vals length div def
+  1 1 vals length dup /xtics exch def { 
+    dup /x exch xinc mul xpos add def
+    x yt moveto  
+    x yt 0.08 in sub lineto stroke
+    vals exch 1 sub get dup stringwidth pop 2 div neg
+    x add yt 0.16 in sub moveto show
+  } for
+  AxesTitleFontSize HBfont
+  title stringwidth pop 2 div neg
+  xpos xlen 2 div add add yt .25 in sub moveto title show
+} def
+%
+%
+%xpos ypos ylen [tic1 tic2 ... ticn] title vaxis
+%
+/vaxis {
+  /title exch def
+  /vals exch def
+  /ylen exch in def
+  /ypos exch in def /xt exch in def
+  /xmin xt .4 in sub def
+  TicsNumbersFontSize Hfont
+  0 setgray
+  xt ypos moveto 0 ylen rlineto closepath stroke
+  /yinc ylen vals length div def
+  1 1 vals length dup /ytics exch def { 
+    dup /y exch yinc mul ypos add def
+    xt y moveto  
+    xt 0.08 in sub y lineto stroke
+    vals exch 1 sub get dup stringwidth pop neg
+    xt add 0.12 in sub     
+    y 0.04 in sub moveto show
+  } for
+  /Helvetica-Bold findfont [0 AxesTitleFontSize AxesTitleFontSize neg 0 0 0] 
+  makefont setfont  
+  title stringwidth exch pop 2 div neg
+  xmin exch ypos ylen 2 div add add moveto title show
+} def
+%
+% Set origin and size of axes
+%
+/graph1of1 {
+  /axpos 1.25 def
+  /aypos 1.75 def
+  /axlen 6.5 def
+  /aylen 6.5 def
+} def
+/graph1of2 {
+  /axpos 1.25 def
+  /aypos 6.25 def
+  /axlen 6.4 def
+  /aylen 3.75 def
+} def  
+/graph2of2 {
+  /axpos 1.25 def
+  /aypos 1.00 def
+  /axlen 6.5 def
+  /aylen 3.75 def
+} def  
+%
+% Axes
+%
+/axes { % xanot yanot xtitle ytitle
+  /ytitle exch def
+  /xtitle exch def
+  /yanot exch def
+  /xanot exch def
+%  /aylen exch def
+%  /axlen exch def
+%  /aypos exch def
+%  /axpos exch def
+  axpos aypos axlen xanot xtitle haxis
+  axpos aypos aylen yanot ytitle vaxis
+} def
+%
+% define graph symbols
+%
+/symsize .025 in def
+/gzero {
+  symsize .8 mul dup 0 rmoveto 0 360 arc fill
+} def
+/g1 { 
+   .1 setlinewidth symsize 1.17 mul dup 0 rmoveto 0 360 arc stroke
+} def
+/g2 {
+  .1 setlinewidth
+  /t symsize def /nt symsize neg def /t2 symsize dup add def
+  moveto nt nt rmoveto 0 t2 rlineto t2 0 rlineto
+  0 t2 neg rlineto t2 neg 0 rlineto stroke
+} def
+/g3 {
+  2 copy
+  /t symsize def .1 setlinewidth 
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto stroke
+  /t symsize .3 mul def 0 setlinewidth 1 setgray
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto fill 0 setgray
+} def
+/g11 {
+  .1 setlinewidth symsize 1.17 mul dup 0 rmoveto 0 360 arc fill
+} def
+/g12 {
+  .1 setlinewidth 
+  /t symsize def /nt symsize neg def /t2 symsize dup add def
+  moveto nt nt rmoveto 0 t2 rlineto t2 0 rlineto
+  0 t2 neg rlineto t2 neg 0 rlineto fill
+} def
+/g13 {
+  /t symsize def .1 setlinewidth 
+  moveto 0 t rmoveto t t neg rlineto t neg t neg rlineto
+  t neg t rlineto t t rlineto fill
+} def
+/g21 {
+  /t .03 in def  0 setlinewidth
+  moveto 0 t rmoveto 0 -2.2 t mul rlineto stroke
+} bind def
+/g22 {
+  /t .03 in def  0 setlinewidth
+  moveto 0 t rmoveto 0 -2.2 t mul rlineto 
+  t neg t neg rmoveto t t rlineto t t neg rlineto
+%      -.04 in 0 rmoveto .08 in 0 rlineto
+  stroke
+} bind def
+/g23 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -2.2 t mul rlineto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/g24 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 0 -2.2 t mul rlineto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc fill
+} bind def
+/g25 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -3.2 t mul rlineto 
+  xwq ywq t -2.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/g26 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 0 -2.2 t mul rmoveto 
+  xwq ywq t -1.2 mul add .015 in dup 0 rmoveto 0 360 arc fill
+} bind def
+/g27 {
+  /t .03 in def  0 setlinewidth
+  /ywq exch def /xwq exch def xwq ywq moveto 0 t rmoveto 
+  0 -3.2 t mul rmoveto
+  xwq ywq t -2.2 mul add .015 in dup 0 rmoveto 0 360 arc stroke
+} bind def
+/garray [ {gzero} {g1} {g2} {g3} {g11} {g12} {g13} {g21} {g22} {g23} {g24} {g25} {g26} {g27}] def
+%
+% grid lines
+%
+/xgridlines {  % lines-per-tic xgridlines
+%  0.78 setgray
+  [0.5 2] 0 setdash
+  0.1 setlinewidth
+  dup xtics { 
+    xinc mul xpos add dup ypos moveto ypos ylen add lineto stroke
+  } for
+  [] 0 setdash
+  0.4 setlinewidth
+%  0 setgray
+} def
+/ygridlines {  % lines-per-tic ygridlines
+%  0.78 setgray
+  [.5 2] 0 setdash
+  0.1 setlinewidth
+  dup ytics { 
+    yinc mul ypos add dup xpos exch moveto xpos xlen add exch lineto 
+    stroke
+  } for
+  [] 0 setdash
+  0.4 setlinewidth
+%  0 setgray
+} def
+/grid {  % lines-per-xtic lines-per-ytic grid
+  dup 0 ne { 1 exch div ygridlines } {pop} ifelse
+  dup 0 ne { 1 exch div xgridlines } {pop} ifelse
+} def
+%
+% fdescriptions 
+%
+/fdescriptions {
+  1 setlinewidth
+  count 2 idiv /n031 exch def
+  /x xpos xlen 2 div add def
+  /y ypos ylen add 0.15 in add def
+  10 Hfont
+  n031 { 
+    /i exch def
+    x y moveto x y garray i get exec 
+    x 0.15 in add y 0.03 in sub moveto
+    show y .2 in add /y exch def
+    i 1 add /i exch def
+  } repeat
+  /ymtitle y .07 in add def
+  0.4 setlinewidth
+} def
+%
+% main-title [other titles] Mtitles
+%
+/Mtitles {
+  /Helvetica-Bold findfont 14 scalefont setfont
+  .25 setgray
+  count /n031 exch def
+  /y ymtitle def
+  n031 1 sub { 
+    dup stringwidth pop 2 div neg xpos xlen 2 div add add 
+    y moveto y 0.22 in add /y exch def show
+  } repeat
+  /Helvetica-Bold findfont 18 scalefont setfont
+  0 setgray
+  dup stringwidth pop 2 div neg xpos xlen 2 div add add 
+  y moveto
+  show
+} def
+%
+/xplot 1500 array def
+/yplot 1500 array def  
+/zplot 1500 array def
+% /xval 10000 array def
+/yval 1500 array def
+/zval 1500 array def
+/xfix { 0 add } def
+/yfix { 0 add } def
+% /g0n 1 def
+/beginFunction {
+%  /g0 { garray g0n get exec } def
+  /n031 -1 def
+  mark
+} def
+/beginSwapFunction {
+  /n035 -1 def
+  mark
+} def
+%/endFunction {
+%  count /n exch 2 idiv 1 sub def
+%  0 1 n {
+%    /i exch def
+%    dup yval exch n i sub exch put
+%    yplot exch n i sub exch yfix yinc mul ypos add put
+%    dup xval exch n i sub exch put
+%    xplot exch n i sub exch xfix xinc mul xpos add put
+%  } for
+%} def
+/endFunction {
+  counttomark /m exch 2 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+} bind def
+/endSwapFunction {
+  counttomark /m exch 2 idiv def
+  n031 1 n031 m add 1 sub {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+  /n031 n031 m add 1 sub def
+} bind def
+/endFunctionInter {
+  counttomark /m exch 2 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+  mark 
+} bind def
+/endFunctionZ {
+  counttomark /m exch 3 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup zval exch i exch put
+    zplot exch i exch yfix yinc mul ypos add put
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+} bind def
+/endFunctionZInter {
+  counttomark /m exch 3 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup zval exch i exch put
+    zplot exch i exch yfix yinc mul ypos add put
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+  mark
+} bind def
+/endFunctionW {
+  counttomark /m exch 3 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    zplot exch i exch xfix xinc mul xpos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+} bind def
+/endFunctionWInter {
+  counttomark /m exch 3 idiv def
+  /n0 n031 def
+  /n031 n031 m add def
+  m n0 add   -1   1 n0 add {
+    /i exch def
+    dup yval exch i exch put
+    yplot exch i exch yfix yinc mul ypos add put
+    zplot exch i exch xfix xinc mul xpos add put
+    xplot exch i exch xfix xinc mul xpos add put
+  } for
+  cleartomark
+  mark
+} bind def
+/plotZbars { % <linewidth in points> <graylevel> <over in points>
+  /j exch def
+  setgray
+  plotZbarsB
+} bind def
+/plotZbarsC {
+  /j exch def
+  plotZbarsB
+  setbw
+} bind def
+/plotZbarsB {
+  setlinewidth
+  0 1 n031 {
+    dup dup dup xplot exch get 
+      exch yplot exch get j add moveto 
+    xplot exch get exch zplot exch get lineto stroke
+  } for
+  0 setgray
+  1 setlinewidth
+} bind def
+/plotZbarsBlk { % <linewidth in points> <graylevel> <over in points> <block size>
+  /n021 exch def
+  /j exch def
+  setgray
+  setlinewidth
+  0 n021 n031 n021 sub { /n011 exch def
+    /y031 0 def  /z031 100000 def
+    xplot n011 get xplot n011 n021 1 sub add get add 2 div /x031 exch def
+    n011 1 n011 n021 1 sub add { dup
+      yplot exch get dup y031 gt { /y031 exch def } { pop } ifelse
+      zplot exch get dup z031 lt { /z031 exch def } { pop } ifelse
+    } for
+    x031 y031 j add moveto
+    x031 z031 lineto stroke
+  } for
+  0 setgray
+  1 setlinewidth
+} bind def
+
+/plotWbars { % <linewidth in points> <graylevel> <over in points>
+  /j exch def
+  setgray
+  setlinewidth
+  0 1 n031 {
+    dup dup dup xplot exch get 
+      exch yplot exch get moveto 
+    zplot exch get exch yplot exch get lineto stroke
+  } for
+  0 setgray
+  1 setlinewidth
+} bind def
+/plotStraightLinesC { % <linewidth in points> <color fun>
+ setlinewidth plotStraightLinesB
+} def
+/plotStraightLines { % <linewidth in points> <graylevel>
+  setgray
+  setlinewidth
+  plotStraightLinesB
+} def
+/plotStraightLinesB { % <linewidth in points>
+  xplot 0 get yplot 0 get moveto
+  1 1 n031 {
+    dup xplot exch get 
+    exch yplot exch get lineto 
+  } for
+  stroke
+  0 setgray 1 setlinewidth
+} bind def
+/plotBlkStraightLines { % <linewidth in points> <graylevel> <block size>
+  /n021 exch def
+  setgray
+  setlinewidth
+  xplot 0 get yplot 0 get moveto
+  1 n021 n031 n021 sub { /n011 exch def
+    /y031 0 def
+    xplot n011 get xplot n011 n021 1 sub add get add 2 div /x031 exch def
+    n011 1 n011 n021 1 sub add {
+      yplot exch get  y031 add /y031 exch def
+    } for
+    x031 y031 n021 div lineto
+  } for
+  stroke
+  0 setgray 1 setlinewidth
+} bind def
+/plot3AvgStraightLinesC { % <linewidth in points> <procedure to set color>
+ setlinewidth
+ plot3AvgStraightLinesB
+} def
+/plot3AvgStraightLines { % <linewidth in points> <graylevel>
+  setgray
+  setlinewidth
+  plot3AvgStraightLinesB
+} def
+/plot3AvgStraightLinesB {
+  xplot 0 get yplot 0 get moveto
+  2 1 n031 1 sub {
+    /ii exch def
+    xplot ii get
+    yval ii get yval ii 1 sub get yval ii 1 add get add add 3 div
+    yfix yinc mul ypos add lineto
+  } for 
+  stroke 
+  0 setgray 1 setlinewidth
+} bind def
+/plotNAvgStraightLines { % <linewidth in points> <graylevel> <avg size (odd)>
+  1 sub 2 idiv /a031 exch def
+  setgray
+  setlinewidth
+  xplot 0 get yplot 0 get moveto
+  a031 1 n031 a031 sub {
+    /ii exch def
+    xplot ii get
+    yval ii get 
+    1 1 a031 { /iii exch def yval ii iii add get  
+               yval ii iii sub get add add 
+             } for
+    a031 2 mul 1 add div
+    yfix yinc mul ypos add lineto
+  } for
+  stroke
+  0 setgray 1 setlinewidth
+} bind def
+/plotArea {
+  0 setlinewidth exec
+  xplot 0 get yplot 0 get moveto
+  1 1 n031 {
+    dup xplot exch get
+    exch yplot exch get lineto
+  } for
+  closepath fill 0 setgray 1 setlinewidth
+} bind def
+/plotSymbolsC {
+%/symsize .035 in def
+  plotSymbols
+%/symsize .025 in def
+  setbw
+} bind def
+/plotSymbols {
+%  0 setgray
+  /g0n exch def
+  /g0 garray g0n get def
+  1 setlinewidth
+  0 1 n031 {
+    dup xplot exch get 
+      exch yplot exch get moveto currentpoint g0
+  } for
+  0.4 setlinewidth
+} bind def
+/plotVBarsC {
+%  0 setgray
+  0 setlinewidth
+  0 1 n031 {
+    xplot exch get dup ypos moveto ypos ylen add lineto stroke
+  } for
+  0.4 setlinewidth
+  setbw
+} bind def
+/plotVBars {
+%  0 setgray
+  0 setlinewidth
+  0 1 n031 {
+    xplot exch get dup ypos moveto ypos ylen add lineto stroke
+  } for
+  0.4 setlinewidth
+} bind def
+/plotBars { % <width in inches>  <grey level>
+  setgray
+  /w exch 2 div in def
+  2 setlinewidth
+  0 1 n031 {
+    dup xplot exch get /x exch def
+    yplot exch get /y exch def
+    x w sub dup ypos moveto
+    y lineto x w add dup y lineto ypos lineto x w sub ypos lineto fill
+  } for
+  0 setgray
+} def
+/plotyNum { % <decimal places> <vertical offset from (x,y)> <font size>
+  Hfont
+  /h exch in def
+  /d exch def
+  0 1 n031 { 
+    dup dup xplot exch get /x exch def
+    yplot exch get /y exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add y h add /y exch def /x exch def 
+    1 setgray x 2 sub dup y 2 sub moveto y h add 1 add lineto
+    x w add 2 add dup y h add 1 add lineto y 2 sub lineto closepath fill
+    0 setgray x y moveto show
+  } for
+} def
+/plotNum { % <decimal places> <ypos of number string> <font size>
+  Hfont
+  yfix yinc mul ypos add /y exch def
+  /d exch def
+  0 1 n031 { 
+    dup xplot exch get /x exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add /x exch def 
+    x y moveto show
+  } for
+} def
+/plotNumPercent { % <decimal places> <ypos of number string> <font size>
+  Hfont
+  yfix yinc mul ypos add /y exch def
+  /d exch def
+  0 1 n031 { 
+    dup xplot exch get /x exch def
+    0 1 16 { str exch 0 put } for
+    yval exch get str cvs pop /j 0 def 
+    0 1 16 { str exch get dup 0 eq 
+      { str j 46 put /j j 1 add def
+        1 1 d { pop str j 48 put /j j 1 add def } for exit 
+      } if
+      46 eq 
+      { /j j 1 add def 1 1 d 
+        { pop str j get 0 eq { str j 48 put } if /j j 1 add def } for exit
+      } if
+      /j j 1 add def
+    } for
+    str 0 j d 0 eq { 1 sub } if
+	dup str exch 37 put 1 add
+    getinterval dup stringwidth pop dup /w exch def 
+    2 div neg x add /x exch def 
+    x y moveto show
+  } for
+} def
+/plotxxx {
+  1 setlinewidth
+  5 Hfont
+  0 1 n031 {
+    /i exch def i
+    dup xplot exch get dup 0 lt {
+      neg exch yplot exch get moveto currentpoint g0
+      xval i get str cvs dup stringwidth pop 2 div neg
+      xplot i get abs add yplot i get 0.1 in add moveto show
+    } {
+      pop pop 
+    } ifelse
+  } for
+  0.4 setlinewidth
+} def
+%
+%----------------------------  Data  -------------------------------  
+%
+% Example of output:
+% ------------------------------
+% |      MAIN TITLE      	|
+% |       subtitle1		|
+% |          :			|
+% |          + 1st function	|
+% |          * 2nd function	|
+% |				|
+% | Y  |  *---*			|
+% | t  | /     \		|
+% | i  |* +--+  *-*		|
+% | t  | /    \			|
+% | l  |+      +--+		|
+% | e  |____________		|
+% |				|
+% |        Xtitle		|
+% |				|
+% |				|
+% -------------------------------
+% The existing symbols are:
+%   0 small filled circle
+%   1 unfilled circle
+%   2 unfilled square
+%   3 unfilled diamond
+%   4 filled circle
+%   5 filled square
+%   6 filled diamond
+%   7 vertical bar
+%   8 vertical bar with line in bottom (inverted T)
+%   9 vertical bar with circle at bottom
+%   10 vertical bar with dot at bottom
+%   11 longer vertical bar with circle at bottom
+%   12 Same as 10 w/out the vertical bar
+%   13 Same as 11 w/out the vertical bar
+%   
+%--------------------------------------------------------------------------
+% 			 Commands to do 1 graph
+%
+% do x axes
+%
+%%EndProcSet
+%%EndProlog
+%
+% figure title
+%
+/figureTitle { % <title-string>
+  /Times-Roman findfont 14 scalefont setfont
+  .96 .87 .70 setrgbcolor
+  300 5 moveto
+  % (Figure 9: TCP Vegas with tcplib-generated background traffic.) 
+  dup stringwidth pop dup /sw exch def 2 div neg /sb exch def 
+  300 sb add 5 sub 0 moveto 0 20 rlineto sw 10 add 0 rlineto 0 -20 
+  rlineto closepath fill
+  0 setgray 300 5 moveto sb 0 rmoveto show
+} def
+%
+% color definitions
+%
+/Red { 1.0 0 0 setrgbcolor } def
+/Red50 { 0.5 0 0 setrgbcolor } def
+/Red80 {0.8 0 0 setrgbcolor } def
+/Gray80 { 0.8 0.8 0.8 setrgbcolor } def
+/Green50 { 0 0.5 0 setrgbcolor } def
+/Black { 0 setgray } def
+/Aqua1 { 0.3 0.8 1 setrgbcolor } def
+/Purple1 { 0.5 0.5 1 setrgbcolor } def
+/Turq { 0.4 0.8 0.8 setrgbcolor } def
+/Wheat { .96 .87 .70 setrgbcolor } def
+/Grey90 { 0.9 setgray } def
+/Grey85 { 0.85 setgray } def
+
+/useColor true def
+
+ /VerticalBars { useColor { Red } { 0 setgray } ifelse } def
+ /Timeout { useColor { Red } { 0 setgray } ifelse } def	
+ /ThreshWin { useColor { Green50 } { 0 setgray } ifelse } def
+ /SendWin { useColor { Red50 } { 0.3 setgray } ifelse } def
+ /CongWin { useColor { Aqua1 } { 0.7 setgray } ifelse } def
+ /CurWin { 0 setgray } def
+ /ExpectedTp { useColor { Purple1 } { 0.8 setgray } ifelse } def
+ /ActualTp { 0 setgray } def
+ /AlphaBeta { useColor { Turq } { 0.90 setgray } ifelse } def
+ /AvgRate { useColor { Turq } { 0.90 setgray } ifelse } def
+%
+%
+

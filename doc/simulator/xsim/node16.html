@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Debugging</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Debugging">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html243 HREF="node17.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html241 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html237 HREF="node15.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html245 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html244 HREF="node17.html"> Output</A>
+<B>Up:</B> <A NAME=tex2html242 HREF="node14.html"> Building x-Sim
+ </A>
+<B> Previous:</B> <A NAME=tex2html238 HREF="node15.html"> The Steps</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00062000000000000000> Debugging</A></H2>
+<P>
+There are some debugging aids built in to <i>x</i>-Sim
+ .
+If you type
+<P>
+<blockquote> <tt>
+  xsim -h</tt>
+</blockquote>
+<P>
+<i>x</i>-Sim
+  will print the following help documentation:
+<P>
+<PRE>Help for debugging xsim:
+
+  xsim  -xsimdbg  E:&lt;Event codes&gt;  S:&lt;Simulator codes&gt;  T:&lt;Test codes&gt;
+
+    where code strings are 2-letter, event specific codes
+
+         Event codes:
+           IQ  show event queue inserts
+           RQ  show event queue removals
+           SE  show stub executions
+           ES  show evSchedule calls
+           CI  show clock interupt handler execution
+           SQ  show full queue in IQ and RQ
+           FN  use function names when listing
+           AL  equivalent to all Event codes
+
+         Simulator codes:
+           ED  show ethd stuff
+           L0  show very detailed simulator stuff
+           L1  show detailed simulator stuff
+           L2  show coarse simulator stuff
+           PC  show packet collision stuff
+           AL  equivalent to all Simulator codes
+
+         Test codes:
+           ET  show ethtest stuff
+           MG  show megtest stuff
+           TR  show traffic stuff
+           AL  equivalent to all Test codes
+
+ Examples:     xsim -xsimdbg E:ESCIFN S:AL T:MG
+           or  xsim -xsimdbg E:ES,CI,FN S:AL T:MG
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 18:43:36 MST 1997</I>
+</ADDRESS>
+</BODY>

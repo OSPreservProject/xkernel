@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> mapForEach</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" mapForEach">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2287 HREF="node124.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2285 HREF="node116.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2281 HREF="node122.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2289 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2290 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2288 HREF="node124.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html2286 HREF="node116.html"> Map Operations</A>
+<B> Previous:</B> <A NAME=tex2html2282 HREF="node122.html"> mapClose</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00072700000000000000> mapForEach</A></H3>
+<A NAME=mapForEach>&#160;</A>
+<A NAME=1107>&#160;</A>
+<P>
+Allows iterative access to the entries of a map by the provided
+callback function <tt>
+  func</tt>.  Each call to <tt>
+  mapForEach</tt> puts
+the external key and its internal id into arguments passed the
+function <tt>
+  func</tt>.  The third argument passed to <tt>
+  func</tt> is the
+supplied value <tt>
+  arg</tt>.  As long as the flag <tt>
+  MFE_CONTINUE</tt>
+is set in the callback function's return value and there are
+unprocessed keys, <tt>
+  mapForEach</tt> will continue to call <tt>
+  func</tt>.
+<P>
+If the flag <tt>
+  MFE_REMOVE</tt> is set in the return value of the
+callback function, <tt>
+  mapForEach</tt> will remove the entry from the
+map after the user function returns and before it is called with the
+next map entry.  This is the only correct way to remove the
+``current'' map entry during a <tt>
+  mapForEach</tt> operation.  If the
+user callback function attempts to remove the ``current'' entry
+directly (via <tt>
+  mapRemoveBinding</tt> or <tt>
+  mapRemoveKey</tt>), the
+result is unpredictable and may result in system crashes.
+<P>
+It is currently possible to remove entries other than the ``current''
+entry from within the callback function.  However, we strongly
+discourage such use as its correctness depends on implementation
+details that may change in future versions of the <i> x</i>-kernel
+ .
+<P>
+New map entries added in the middle of a <tt>
+  mapForEach</tt> iteration
+may or may not show up during that iteration.  Map manipulations
+within a <tt>
+  mapForEach</tt> user function are generally not
+recommended.
+<P>
+<tt>
+  MFE_REMOVE</tt> and <tt>
+  MFE_CONTINUE</tt> are binary flags which may
+be combined using bitwise OR.  The order in which keys are returned
+depends on the internal structure of the map.
+<P>
+<P>
+<tt>
+  void mapForEach(Map map, MapForEachFun func, void *arg)</tt>
+<P>
+<P>
+<tt>
+  typedef int MapForEachFun(void *key, void *id, void *arg)</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

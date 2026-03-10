@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> xTraceP, xTraceS</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" xTraceP, xTraceS">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2573 HREF="node146.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2571 HREF="node143.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2565 HREF="node144.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2575 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2576 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2574 HREF="node146.html"> xIfTracexIfTraceP, xIfTraceS</A>
+<B>Up:</B> <A NAME=tex2html2572 HREF="node143.html"> Operations</A>
+<B> Previous:</B> <A NAME=tex2html2566 HREF="node144.html"> xTrace</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00092200000000000000> xTraceP, xTraceS</A></H3>
+<A NAME=xTraceP>&#160;</A><A NAME=xTraceS>&#160;</A>
+<A NAME=1302>&#160;</A>
+<A NAME=1303>&#160;</A>
+<P>
+The <tt>
+  xTraceP</tt><b>n</b> and <tt>
+  xTraceS</tt><b>n</b> macros function much the
+same way as the <tt>
+  xTrace</tt><b>n</b> macros, except that they take a 
+<tt>
+  Protl</tt> or <tt>
+  Sessn</tt> as their first parameter (instead of a
+trace variable) and they print the protocol instance name before the
+rest of the trace statement.  This turns out to be very useful when
+reading an <i> x</i>-kernel
+  trace where several protocols were interleaving trace
+statements.  We recommend using the <tt>
+  xTraceP</tt><b>n</b> and <tt>
+  xTraceS</tt><b>n</b>
+macros whenever you have an appropriate <tt>
+  Protl</tt> <tt>
+  Sessn</tt> in
+scope, using the <tt>
+  xTrace</tt><b>n</b> macros only when there is no such
+<tt>
+  Protl</tt> or <tt>
+  Sessn</tt> available.
+<P>
+<P>
+<tt>
+  xTraceP<b>n</b>(Protl protocol, int tracelevel, char *formatstring, args, ...)</tt>
+<tt>
+  xTraceS<b>n</b>(Sessn session, int tracelevel, char *formatstring, args, ...)</tt>
+<P>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

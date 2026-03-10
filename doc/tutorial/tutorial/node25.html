@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Control Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Control Operations">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html378 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html376 HREF="node19.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html370 HREF="node24.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html380 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html379 HREF="node26.html"> Close</A>
+<B>Up:</B> <A NAME=tex2html377 HREF="node19.html"> Example Protocol</A>
+<B> Previous:</B> <A NAME=tex2html371 HREF="node24.html"> Sending and Receiving </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00086000000000000000> Control Operations</A></H2>
+<A NAME=control>&#160;</A>
+<P>
+High-level protocols and sessions may request information from or
+change the state of ASP protocol and session objects by calling the
+following two control functions.  If the opcode used in the call is
+not recognized by the ASP control function, one of IP's control
+functions is called with the same opcode.  In these routines 
+checkLen is a simple macro that makes sure the the buffer  len
+is large enough to hold the value being returned.
+<P>
+<PRE>static int
+aspControlProtl(Protl self, int opcode, char *buf, int len)
+{
+    switch (opcode) {
+        case GETMAXPACKET:
+        case GETOPTPACKET:
+            checkLen(len, sizeof(int));
+            if (xControlProtl(xGetProtlDown(self, 0), opcode, buf, len) &lt;
+                    sizeof(int))
+                return -1;
+            *(int *)buf -= HLEN;
+            return sizeof(int);
+        default:
+            return xControlProtl(xGetProtlDown(self, 0), opcode, buf, len);
+    }
+}
+
+static int
+aspControlSessn(Sessn self, int opcode, char *buf, int len)
+{
+    SessnState *sstate = (SessnState *)self-&gt;state;
+    ASPhdr     *hdr;
+
+    hdr = &amp;(sstate-&gt;hdr);
+    switch (opcode) {
+        case GETMYPROTO:
+            checkLen(len, sizeof(long));
+            *(long *)buf = sstate-&gt;hdr.sport;
+            return sizeof(long);
+        case GETPEERPROTO:
+            checkLen(len, sizeof(long));
+            *(long *)buf = sstate-&gt;hdr.dport;
+            return sizeof(long);
+        case GETMAXPACKET:
+        case GETOPTPACKET:
+            checkLen(len, sizeof(int));
+            if (xControlSessn(xGetSessnDown(self, 0), opcode, buf, len) &lt;
+                    sizeof(int))
+                return -1;
+            *(int *)buf -= HLEN;
+            return sizeof(int);
+        default:
+            return xControlSessn(xGetSessnDown(self, 0), opcode, buf, len);
+    }
+}
+</PRE>
+<P>
+In addition to invoking these control operations on low-level protocols
+and sessions, high-level entities can query ASP for participants associated
+with the session. This is done by invoking  xGetParticipants on
+the session. The ASP-specific implementation of this operation turns around
+and asks the session below it (i.e., an IP session) for the same information.
+<P>
+<PRE>static Part *
+aspGetParticipants(Sessn self)
+{
+    Part       *p;
+    int        numParts;
+    SessnState *sstate = (SessnState *)self-&gt;state;
+    long       localPort, remotePort;
+
+    p = xGetParticipants(xGetSessnDown(self, 0));
+    if (!p)
+        return NULL;
+    numParts = partLength(p);
+    if (numParts &gt; 0 &amp;&amp; numParts &lt;= 2) {
+        if (numParts == 2) {
+            localPort = (long)sstate-&gt;hdr.sport;
+            partPush(p[1], (void *)&amp;localPort, sizeof(long));
+        }
+        remotePort = (long)sstate-&gt;hdr.dport;
+        partPush(p[0], (void *)&amp;remotePort, sizeof(long));
+        return p;
+    }
+    else    /* Bad number of participants */
+        return NULL;
+}
+</PRE>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

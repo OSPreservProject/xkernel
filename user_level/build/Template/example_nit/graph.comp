@@ -1,0 +1,24 @@
+#
+# This example graph.comp file uses the NIT packet filter to directly
+# send and receive packets on an Ethernet.
+# This graph exercises the TCP protocol.
+#
+
+@;
+
+name=nit trace=TR_MAJOR_EVENTS;
+name=eth protocols=nit;
+name=arp protocols=eth;
+name=vnet protocols=eth,arp;
+name=ip protocols=vnet;
+name=icmp protocols=ip;
+name=tcp protocols=ip;
+
+name=tcptest protocols=tcp;
+
+@;
+
+name=prottest	trace=TR_MAJOR_EVENTS;
+
+prottbl=/cs/x33/etc/prottbl.nonstd;
+prottbl=../prottbl.local;

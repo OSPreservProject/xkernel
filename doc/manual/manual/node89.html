@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> VCHAN</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" VCHAN">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1652 HREF="node90.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1650 HREF="node72.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1644 HREF="node88.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1654 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1655 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1653 HREF="node90.html"> VDELAY</A>
+<B>Up:</B> <A NAME=tex2html1651 HREF="node72.html"> Protocol Specifications</A>
+<B> Previous:</B> <A NAME=tex2html1645 HREF="node88.html"> UDP</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION0001717000000000000000> VCHAN</A></H2>
+<P>
+<A NAME=2762></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+VCHAN (Channel Virtual-Protocol)
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+S. O'Malley and L. Peterson.  A Dynamic Network Architecture.  <i>
+ACM Transactions on Computer Systems 10</i>, 2 (May 1992), 110--143.
+<P>
+<P>
+B. Welch. <i>The Sprite remote procedure call</i>. 
+University of California at Berkeley, Tech Report UCB/CSD 86/302,
+June 1986.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+VCHAN is a virtual protocol that multiplexes multiple client
+procedure invocations over some number of open channels. The call
+blocks if there are no idle channels available.  VCHAN was originally
+based on the Sprite RPC protocol.
+<P>
+VCHAN initially opens a default number of channels for a new session,
+though this number can be increased or decreased via control
+operations.
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+VCHAN is in the RPC realm.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+VCHAN expects an IPhost pointer on the stack of each participant.  It
+will not remove this pointer before passing the address down to the
+lower protocol.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>VCHAN_INCCONCURRENCY:</tt>
+<DD>
+Increase the number of active channels by the number given
+(<tt>xControlSessn</tt> only).
+<DL ><DT>Input:
+<DD> <tt>int</tt>
+<DT>Output:
+<DD> none;
+<P>
+ </DL>
+<P>
+<DT><tt>VCHAN_DECCONCURRENCY:</tt>
+<DD>
+Decrease the number of active channels by the number given
+(<tt>xControlSessn</tt> only).
+<DL ><DT>Input:
+<DD> <tt>int</tt>
+<DT>Output:
+<DD> none;
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+VCHAN expects to be configured above another RPC realm protocol.  It
+expects that each xOpen on the lower protocol with the same
+participants will return a new lower session.
+<P>
+<H5><b>AUTHOR</H5></b><BR>
+<P>
+Ed Menze
+
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

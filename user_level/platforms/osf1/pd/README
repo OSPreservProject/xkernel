@@ -1,0 +1,13 @@
+alloc.c: taken from simulator code. Has locking
+scout_queue.c
+scout_thread.c: taken from simulator. Seems to be same as scout versions,
+                but without interupt stuff.
+time.c: taken from sunos? Uses gettimeofday
+trace.c: taken from simulator. Uses locking
+utils.c: defines Kabort.
+event.c: taken from sunos. Only differences from simulator event.c seems to
+         be the the simulator uses different data structures for the event
+         queues, and for the time.
+process.c: taken from simulator. Uses scout threads. Minor xsimhost junk.
+init.c: mating of the solaris and simulator code.
+machine.c: 

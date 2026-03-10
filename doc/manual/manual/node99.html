@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> SIMFDDI</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" SIMFDDI">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html1773 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1771 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1767 HREF="node98.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1775 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1776 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1774 HREF="node100.html">Index</A>
+<B>Up:</B> <A NAME=tex2html1772 HREF="node94.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html1768 HREF="node98.html"> SIMETH</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION000185000000000000000> SIMFDDI</A></H2>
+<P>
+<A NAME=3214></A>
+<P>
+<H5><b>NAME</H5></b><BR>
+<P>
+SIMFDDI (Simulated FDDI Driver (IRIX platform))
+<P>
+<H5><b>SPECIFICATION</H5></b><BR>
+<P>
+SIMFDDI simulates an x-kernel
+  FDDI driver by sending and receiving
+messages using Unix UDP sockets.
+<P>
+<H5><b>SYNOPSIS</H5></b><BR>
+<P>
+Each instantiation of SIMFDDI is associated with a specific Unix UDP
+port and simulates an FDDI driver for a single interface.  SIMFDDI
+transmits outgoing messages by sending to other UDP ports and presents
+UDP messages received on its port as incoming FDDI packets.  Note that
+since messages sent from one IRIX x-kernel
+  to another are encapsulated
+within Unix UDP packets, it is only possible to communicate with
+another peer running the x-kernel
+  with this same driver.  Communication
+with ``native'' peers is not possible with this driver.
+<P>
+The mapping between Unix UDP ports and SIMFDDI fddi addresses is
+very simple.  The six bytes of SIMFDDI fddi address are formed by
+the concatenation of the four byte IP host number for the Unix host on
+which the simulator is running and the two byte UDP port used
+by the SIMFDDI instantiation.  Note that this is the <em>real</em> IP host
+number, not the <em>simulated</em> IP host number.  See the CONFIGURATION
+section below.
+<P>
+Note that an x-kernel
+  may be configured with multiple instantiations of
+SIMFDDI, each with its own UDP port, to simulate a multihomed host.
+<P>
+SIMFDDI can awkwardly simulate FDDI broadcast messages.  When an
+outgoing broadcast message is sent to SIMFDDI, SIMFDDI asks its
+corresponding ARP protocol for a dump of all hosts in its table.
+SIMFDDI then sends the message to each of these hosts in a
+point-to-point fashion.  Note that for a reasonable simulation of FDDI
+broadcast, all x-kernel
+ s in communication should have the same ARP table
+(see ARP).
+<P>
+<H5><b>REALM</H5></b><BR>
+<P>
+SIMFDDI is in the ANCHOR realm, supporting the FDDI driver interface
+described in FDDI.
+<P>
+<H5><b>PARTICIPANTS</H5></b><BR>
+<P>
+SIMFDDI supports the FDDI driver interface rather than a standard
+xkernel UPI interface and thus makes no use of participant stacks.
+<P>
+<H5><b>CONTROL OPERATIONS</H5></b><BR>
+<P>
+<DL ><DT><tt>MAC_REGISTER_ARP:</tt>
+<DD>
+Used by an ARP instantiation to register itself with its corresponding
+SIMFDDI driver.  This is used to simulate fddi broadcasts as
+described above.  If no ARP protocol registers with a SIMFDDI
+instantiation, broadcasts on that instantiation will not be
+possible. 
+<DL ><DT>Input:
+<DD> <tt>XObj /* ARP protocol object */ </tt>
+<DT>Output:
+<DD> none
+<P>
+ </DL>
+<P>
+<DT><tt>MAC_DUMP_STATS:</tt>
+<DD>
+If SIMFDDI_STATS or PACKET_STATS have been defined when the module is
+compiled (the default), this causes the driver to print out relevant
+statistics such as packets sent and received, broadcasts sent, errors, etc.
+<DL ><DT>Input:
+<DD> none
+<DT>Output:
+<DD> none
+<P>
+ </DL> 
+ </DL>
+<P>
+<H5><b>EXTERNAL INTERFACE</H5></b><BR>
+<P>
+SIMFDDI adheres to the external interface defined by FDDI.
+<P>
+<H5><b>CONFIGURATION</H5></b><BR>
+<P>
+SIMFDDI requires no lower protocol.  It can be configured in either
+the driver section or the protocol section of graph.comp.
+<P>
+<P>
+<P>
+SIMFDDI recognizes the following ROM options:
+<P>
+<P>
+<tt>simfddi nnnn</tt>:
+This instantiation of simfddi should use UDP port nnnn.  There must be
+such a line for each instantiation of SIMFDDI in the x-kernel
+ .
+<P>
+<H5><b>AUTHORS</H5></b><BR>
+<P>
+David Yates and Erich Nahum
+<P>
+
+<P>
+<BR> <HR><A NAME=tex2html1773 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html1771 HREF="node94.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html1767 HREF="node98.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html1775 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html1776 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html1774 HREF="node100.html">Index</A>
+<B>Up:</B> <A NAME=tex2html1772 HREF="node94.html"> Device Drivers</A>
+<B> Previous:</B> <A NAME=tex2html1768 HREF="node98.html"> SIMETH</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

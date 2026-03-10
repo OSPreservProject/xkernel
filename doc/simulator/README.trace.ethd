@@ -1,0 +1,70 @@
+			Events Traced by Eth Driver
+			---------------------------
+The Ethernet driver traces the following events, but most importantly,
+it can also save the input average rate of data comming in from the
+network, and the output average rate of data going out to the network.
+
+In the Vegas code, we used the DO_TRACE macro. At this stage we created
+some specialized macros to simplify things:
+
+DO_TRACE_WT will automatically store the current time with the trace.
+DO_TRACE_L  will not save the time, but will save a 4 byte integer instead
+DO_TRACE_S  will not save the time, but will save 2 2-byte integers instead.
+
+The events traced are:
+
+Open Enable failed:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_OPENEN, TRACE_ERROR, 0);
+
+Open Enable succeeded:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_OPENEN, TRACE_OK, 0);
+
+When we try to send and the network is busy:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_SEND_BUSY, ps->queueCnt, 0);
+
+When we were able to send something:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_SEND_OKAY, 
+
+When an error occurs:
+DO_TRACE_L(ps->ts, TRACE_EVENT_ERROR, ps->queueCnt, 0, 0);
+
+When the network does an upcall to our call back function (this mimics
+the behavior of interrupts):
+DO_TRACE_WT(ps->ts, TRACE_EVENT_CB, op, rv);
+
+If the packet was sent okay (no collisions):
+DO_TRACE_L(ps->ts, TRACE_EVENT_SENT_OKAY,  
+           msgLen(&ps->msgQueue[ps->queueBeg]), ps->queueCnt-1, 0);
+DO_TRACE_L(ps->ts, TRACE_EVENT_DATA, ps->retryCnt, ps->retryDelay, 0);
+
+If doing collisions and we have done 15 retries (with exp backoffs) without
+being able to send the packet sucessfully, we drop the packet:
+DO_TRACE_L(ps->ts, TRACE_EVENT_DROP, 
+           msgLen(&ps->msgQueue[ps->queueBeg]), ps->queueCnt, 0);
+
+If there was a collision, we need to do exp backoff:
+DO_TRACE_L(ps->ts, TRACE_EVENT_BACKOFF, rvar*51, ps->queueCnt, 0);
+DO_TRACE_L(ps->ts, TRACE_EVENT_DATA, ps->retryCnt, ps->retryDelay, 0);
+
+When the upper protocol does a push:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_PUSH, msgLen(msg), 0);
+
+If the packet is larger than the networks maximum packet size we need to
+drop it:
+DO_TRACE_L(ps->ts, TRACE_EVENT_ERROR, 1, 0, 0);
+DO_TRACE_L(ps->ts, TRACE_EVENT_DROP, len, 0, 0);
+
+If we need to buffer the packet, and the queue is full, we drop it:
+DO_TRACE_L(ps->ts, TRACE_EVENT_DROP, len, ps->queueCnt, 0);
+
+If the buffer was empty, we try to send it:
+DO_TRACE_L(ps->ts, TRACE_EVENT_PUSH_SEND, len, ps->queueCnt, 0);
+
+When the demux function is called:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_DEMUX, msgLen(msg), 0);
+
+When a control operation is done:
+DO_TRACE_WT(ps->ts, TRACE_EVENT_CTL_PROTL, opcode, 0);
+
+
+

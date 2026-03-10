@@ -1,0 +1,110 @@
+#
+# $RCSfile: ComposeHacks,v $
+#
+# x-kernel v3.2
+#
+# Copyright (c) 1993,1991,1990  Arizona Board of Regents
+#
+#
+# $Log: ComposeHacks,v $
+# Revision 1.2  1995/10/17 21:06:44  slm
+# Added OBJ/ before $(HOW).
+#
+# Revision 1.1  1995/07/29  03:05:07  slm
+# Initial revision
+#
+# Revision 1.1  1994/11/22  23:08:12  hkaram
+# Initial revision
+#
+# Revision 1.7.1.1  1994/05/05  23:18:29  menze
+# All protocols in psync suite (divider, total_order, dispatch,
+# composer, consul_timing) are tied to the psync directory
+#
+# Revision 1.7  1994/01/12  21:43:44  menze
+#   [ 1994/01/10          menze ]
+#   Some hash and encryption utility files moved about.
+#
+# -----------------------------------------------------------------
+# The normal non-library build procedure depends on a protocol having
+# the same name as its source directory.  If there are protocols,
+# drivers or apis which are actually defined in a different directory,
+# their FILES and LIBS variables should be remapped here.  
+#
+# E.g., the protocol SRX is built from source code in a directory
+# named machnetipc.  The build procedure will define the variables
+# machnetipc_FILES and machnetipc_LIBS, but the remapping of srx_FILES
+# and srx_LIBS would need to be made in the appropriate ComposeHacks
+# directory: 
+#
+#	srx_FILES = $(machnetipc_FILES)
+#	srx_LIBS = $(machnetipc_LIBS)
+
+
+mselect_FILES = $(select_FILES)
+
+srx_FILES = $(machnetipc_FILES)
+
+rrx_FILES = $(machnetipc_FILES)
+
+chantest_FILES := \
+	 protocols/test/OBJS/$(HOW)/chantest.o \
+
+
+ethtest_FILES := \
+	 protocols/test/OBJS/$(HOW)/ethtest.o \
+
+
+iptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/iptest.o \
+
+
+icmptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/icmptest.o \
+
+
+sunrpctest_FILES := \
+	 protocols/test/OBJS/$(HOW)/sunrpctest.o \
+
+
+tcptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/tcptest.o \
+
+
+udptest_FILES := \
+	 protocols/test/OBJS/$(HOW)/udptest.o \
+
+
+xrpctest_FILES := \
+	 protocols/test/OBJS/$(HOW)/xrpctest.o \
+
+
+xkpm_client_FILES := \
+	 protocols/test/OBJS/$(HOW)/xkpm_client.o \
+
+
+xkpm_server_FILES := \
+	 protocols/test/OBJS/$(HOW)/xkpm_server.o \
+
+
+udpcrypttest_FILES := \
+	 protocols/test/OBJS/$(HOW)/udpcrypttest.o \
+
+
+km_FILES = $(keym_FILES)
+km_LIBS = $(keym_LIBS)
+
+md5_FILES := $(md5_FILES) protocols/util-noforn/OBJS/$(HOW)/md5hash.o
+
+sha_FILES := $(sha_FILES) protocols/util-noforn/OBJS/$(HOW)/shahash.o
+dss_FILES := $(dss_FILES) protocols/util-noforn/OBJS/$(HOW)/shahash.o
+
+crypt_FILES := $(crypt_FILES) protocols/util-noforn/OBJS/$(HOW)/des.o
+tcrypt_FILES := $(tcrypt_FILES) protocols/util-noforn/OBJS/$(HOW)/des.o
+confounder_FILES := $(confounder_FILES) protocols/util-noforn/OBJS/$(HOW)/des.o
+vconf_FILES := $(vconf_FILES) protocols/util-noforn/OBJS/$(HOW)/des.o
+
+consul_timing_FILES := $(psync_FILES)
+composer_FILES := $(psync_FILES)
+dispatch_FILES := $(psync_FILES)
+total_order_FILES := $(psync_FILES)
+divider_FILES := $(psync_FILES)

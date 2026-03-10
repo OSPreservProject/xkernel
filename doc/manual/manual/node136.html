@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Scheduling and Preemption</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Scheduling and Preemption">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2458 HREF="node137.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2456 HREF="node135.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2450 HREF="node135.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2460 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2461 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2459 HREF="node137.html"> Blocking</A>
+<B>Up:</B> <A NAME=tex2html2457 HREF="node135.html"> Usage Rules</A>
+<B> Previous:</B> <A NAME=tex2html2451 HREF="node135.html"> Usage Rules</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION00084100000000000000> Scheduling and Preemption</A></H3>
+<A NAME=sched_preempt>&#160;</A>
+<P>
+The currently executing thread gives up control by either terminating
+or executing a <tt>
+  semWait</tt> operation.  In other words, the <i> x</i>-kernel
+ 
+does not preempt threads; threads voluntarily give up control of the
+processor.  However, because each protocol is assumed to be an
+independent component, protocols are written to assume that control
+may be given up when a higher or lower level protocol is invoked.
+Therefore, all protocol-to-protocol operations are considered to have
+the potential to cause a thread switch, and all data structures must
+be ``secured'' before calling such operations.
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Operations Common to Both Protocols and Sessions</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Operations Common to Both Protocols and Sessions">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html3163 HREF="node191.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html3161 HREF="node189.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html3155 HREF="node189.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html3165 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html3166 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html3164 HREF="node191.html"> Session-Only Operations</A>
+<B>Up:</B> <A NAME=tex2html3162 HREF="node189.html"> Standard Control Operations</A>
+<B> Previous:</B> <A NAME=tex2html3156 HREF="node189.html"> Standard Control Operations</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000121100000000000000> Operations Common to Both Protocols and Sessions</A></H3>
+<A NAME=protl_sessn_ops>&#160;</A>
+<P>
+These operations can be performed on both protocols and sessions.
+<P>
+<blockquote> <tt>
+  GETMYHOST, GETMYHOSTCOUNT</tt>
+<P>
+<blockquote> When used on a protocol, <tt>
+  GETMYHOST</tt> asks for all possible host
+addresses for the local host.  When used on a session, <tt>
+<P>
+GETMYHOST</tt> asks for the local host addresses actually being used on
+the connection.  If the buffer is too small for all of the hosts,
+<tt>
+  GETMYHOST</tt> will write as many hosts as the buffer allows (<tt>
+<P>
+GETMYHOST</tt> with a buffer large enough to hold one host will return the
+most common or default host). <tt>
+  GETMYHOSTCOUNT</tt> asks for the
+number of hosts which could be returned by <tt>
+  GETMYHOST</tt>.
+</blockquote>
+<P>
+<P>
+<tt>
+  GETMAXPACKET, GETOPTPACKET</tt>
+<P>
+<blockquote> Treats the buffer as a pointer to an integer and sets it to the length
+of the longest message that the protocol can deliver (<tt>
+<P>
+GETMAXPACKET</tt>) or the length of the longest message that can be
+delivered without fragmentation (<tt>
+  GETOPTPACKET</tt>).  A protocol
+typically implements this operation by querying its lower protocol and
+then subtracting its header length.
+<P>
+<P>
+Although <tt>
+  GETMAXPACKET</tt> and <tt>
+  GETOPTPACKET</tt> can be performed
+on protocols, it is preferable to use them on sessions, since
+different sessions of the same protocol may return different values.
+</blockquote>
+<P>
+<P>
+<tt>
+  RESOLVE, RRESOLVE</tt>
+<P>
+<blockquote> These operations map high-level addresses into low-level addresses
+(<tt>
+  RESOLVE</tt>) and vice versa (<tt>
+  RRESOLVE</tt>).
+</blockquote></blockquote><BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

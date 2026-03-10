@@ -1,0 +1,57 @@
+%
+% icmp.tex
+%
+% $Revision: 1.2 $
+% $Date: 1996/02/02 00:04:22 $
+%
+
+\subsection{ICMP}
+\index{icmp}
+
+\topic{NAME}
+ICMP (Internet Control Message Protocol)
+
+\topic{SPECIFICATION}
+
+\noindent J. Postel. {\it Internet Protocol}. Request for Comments 
+792, USC Information Sciences Institute, Marina del Ray, Calif., Sept. 1981.
+;
+\topic{SYNOPSIS}
+
+\noindent ICMP handles control messages for IP. This implementation is
+complete in that it handles all possible incoming ICMP requests.
+
+\topic{REALM}
+
+\noindent
+ICMP is in the CONTROL realm.  ICMP sessions may be opened to allow
+control operations.
+
+\topic{PARTICIPANTS}
+
+\noindent
+ICMP neither removes nor adds anything to the participant stacks.  
+It passes the participants directly to IP. 
+
+\topic{CONTROL OPERATIONS}
+
+\begin{description}
+
+\item[{\tt ICMP\_ECHO\_REQ:}]
+Send an ICMP Echo Request message to the peer host and wait for a
+reply.  The buffer contains the length of the message.  Returns 0 if
+successful, -1 if a timeout occurred.  (session only)
+\begin{description}
+\item[{\rm Input:}] {\tt int} 
+\item[{\rm Output:}] none
+\end{description}
+
+\end{description}
+
+\topic{CONFIGURATION}
+
+\noindent {\tt name=icmp protocols=ip;}
+
+\topic{AUTHOR}
+
+\noindent Clinton Jeffery

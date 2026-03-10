@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> Manipulation Operations</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" Manipulation Operations">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html748 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html746 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html740 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html750 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html751 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html749 HREF="node18.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html747 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html741 HREF="node16.html"> Constructor/Destructor Operations</A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00043000000000000000> Manipulation Operations</A></H2>
+<A NAME=manipulation_ops>&#160;</A>
+<P>
+Protocols manipulate messages (e.g., add and strip headers, fragment
+and reassemble packets) using the following set of operations.
+<P>
+<H3><A NAME=SECTION00043100000000000000> msgLength</A></H3>
+<A NAME=msgLength>&#160;</A>
+<A NAME=719></A>
+<P>
+Returns the number of bytes of data in message.
+<P>
+<P>
+int msgLength(Msg *message)
+<P>
+<P>
+<H3><A NAME=SECTION00043200000000000000> msgTruncate</A></H3>
+<A NAME=msgTruncate>&#160;</A>
+<A NAME=724></A>
+<P>
+Truncates the data in message to the given length.  An attempt
+to to reduce the length to less than zero will result in no change to
+the message.  No storage is freed as a result of truncation.  This
+operation is used to strip trailers from a message.
+<P>
+<P>
+void msgTruncate(Msg *message, int newLength)
+<P>
+<P>
+<H3><A NAME=SECTION00043300000000000000> msgBreak</A></H3>
+<A NAME=msgBreak>&#160;</A>
+<A NAME=729></A>
+<P>
+Removes length bytes from the front of original_msg and
+assigns them to fragment_msg.  No copying is done.  This
+operation is used to fragment a message into smaller pieces.  Both
+messages must be valid at the time of the call.
+<P>
+<P>
+void msgBreak(Msg *original_msg, Msg *fragment_msg, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00043400000000000000> msgJoin</A></H3>
+<A NAME=msgJoin>&#160;</A>
+<A NAME=736></A>
+<P>
+Assigns (in the same sense as msgAssign) to new_msg the
+concatenation of message fragment1 to the front of fragment2.
+This operation is used to reassemble fragments into a larger message.
+The first argument must be a valid message.  The arguments need not
+refer to distinct messages. One common use of msgJoin is to attach
+a fragment to the end of a larger message, in which case the first two
+arguments are the same (the larger message) and the third argument is
+the fragment.
+<P>
+<P>
+void msgJoin(Msg *new_msg, Msg *fragment1, Msg *fragment2)
+<P>
+<P>
+<H3><A NAME=SECTION00043500000000000000> msgPush</A></H3>
+<A NAME=msgPush>&#160;</A>
+<A NAME=745></A>
+<P>
+Used to prepend space for a header to the front of a message. Returns
+a pointer to contiguous buffer of length bytes that is
+logically attached to the front of message.  Typically, a
+header is then copied into this buffer.
+<P>
+<P>
+char *msgPush(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00043600000000000000> msgPop</A></H3>
+<A NAME=msgPop>&#160;</A>
+<A NAME=751></A>
+<P>
+Used to remove a header from the front of a message.  Returns a
+pointer to a contiguous buffer of length bytes that contains
+the data that was at the front of message and removes 
+length bytes from the front of the message.
+<P>
+<P>
+char *msgPop(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00043700000000000000> msgPeek</A></H3>
+<A NAME=msgPeek>&#160;</A>
+<A NAME=758></A>
+<P>
+Used to examine a header at the front of a message.  Returns a pointer
+to a contiguous buffer of length bytes that contains the data
+at the front of message.  The message remains unchanged.
+<P>
+<P>
+char *msgPeek(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00043800000000000000> msgDiscard</A></H3>
+<A NAME=msgDiscard>&#160;</A>
+<A NAME=764></A>
+<P>
+Used to remove and discard a header of length length from the
+front of a message.  msgDiscard is faster than msgPop
+since it doesn't have to worry about making the returned buffer
+contiguous.
+<P>
+<P>
+void msgDiscard(Msg *message, int length)
+<P>
+<P>
+<H3><A NAME=SECTION00043900000000000000> msgSetAttr</A></H3>
+<A NAME=msgSetAttr>&#160;</A>
+<A NAME=771></A>
+<A NAME=772></A>
+<P>
+Associates an attribute of length bytes with name
+and attaches it to message message.  Setting an attribute
+overrides any previous attribute with the same name.  Message
+attributes are used to communicate ancillary properties of messages
+from a protocol to a session, or between protocols.
+<P>
+The only name supported at this time is 0.  Attempting to set
+an attribute with another name will result in an XK_FAILURE
+return value.
+<P>
+<P>
+XkReturn msgSetAttr(Msg *message, int name, void *attribute, int length)
+<P>
+<P>
+<H3><A NAME=SECTION000431000000000000000> msgGetAttr</A></H3>
+<A NAME=msgGetAttr>&#160;</A>
+<A NAME=782></A>
+<P>
+Retrieves an attribute previously attached to message message
+with name.  If no attribute has been associated with 
+name, 0 will be returned.
+<P>
+<P>
+void *msgGetAttr(Msg *message, int name)
+<P>
+<H3><A NAME=SECTION000431100000000000000> msgWalkInit</A></H3>
+<A NAME=msgWalkInit>&#160;</A>
+<A NAME=790></A>
+<P>
+Intializes the context cxt for message, as required by
+msgWalk.
+<P>
+<P>
+void msgWalkInit(MsgWalk *cxt, Msg *message)
+<P>
+<H3><A NAME=SECTION000431200000000000000> msgWalkNext</A></H3>
+<A NAME=msgWalkNext>&#160;</A>
+<A NAME=797></A>
+<P>
+Walks the tree structure of buffers that hold the message data, and
+returns a pointer to the next chunk of data in the message.  Also sets
+length to the number of bytes in that chunk.  Argument 
+cxt maintains the context for the message traversal, so that 
+msgWalk knows how far through the tree it got on the last invocation.
+<P>
+<P>
+char *msgWalkNext(MsgWalk *cxt, int *length)
+<P>
+<P>
+<H3><A NAME=SECTION000431300000000000000> msgWalkDone</A></H3>
+<A NAME=msgWalkDone>&#160;</A>
+<A NAME=804></A>
+<P>
+Destroys the context cxt used by msgWalkNext.
+<P>
+<P>
+void msgCleanUp(Msg *message)
+<P>
+<H3><A NAME=SECTION000431400000000000000> msgCleanUp</A></H3>
+<A NAME=msgCleanUp>&#160;</A>
+<A NAME=810></A>
+<P>
+Frees unnecessary resources allocated to message.
+<P>
+<P>
+void msgCleanUp(Msg *message)
+<P>
+<H3><A NAME=SECTION000431500000000000000> msgShow</A></H3>
+<A NAME=msgShow>&#160;</A>
+<A NAME=815></A>
+<P>
+Shows information about message.  Only valid when compiling
+in DEBUG mode.
+<P>
+<P>
+void msgShow(Msg *message)
+<P>
+<H3><A NAME=SECTION000431600000000000000> msgStats</A></H3>
+<A NAME=msgStats>&#160;</A>
+<A NAME=820></A>
+<P>
+Prints statistics about message.  Only valid when compiling
+with OPTION_MSG_STATISTICS defined.
+<P>
+<P>
+void msgStats(MsgWalk *message)
+<P>
+<BR> <HR><A NAME=tex2html748 HREF="node18.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/next_motif.gif"></A>   <A NAME=tex2html746 HREF="node14.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/up_motif.gif"></A>   <A NAME=tex2html740 HREF="node16.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/previous_motif.gif"></A>   <A NAME=tex2html750 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/contents_motif.gif"></A>   <A NAME=tex2html751 HREF="node100.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/xkernel/www/icons/latex2html/index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html749 HREF="node18.html"> Usage Rules</A>
+<B>Up:</B> <A NAME=tex2html747 HREF="node14.html"> Message Library</A>
+<B> Previous:</B> <A NAME=tex2html741 HREF="node16.html"> Constructor/Destructor Operations</A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Tue Jul  1 14:50:34 MST 1997</I>
+</ADDRESS>
+</BODY>

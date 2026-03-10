@@ -1,0 +1,426 @@
+#
+# $RCSfile: Makefile.common,v $
+#
+# x-kernel v3.3
+#
+# Copyright (c) 1996,1993,1991,1990  Arizona Board of Regents
+#
+# $Log: Makefile.common,v $
+# Revision 1.4  1996/06/03  23:16:39  slm
+# Updated version & copyright.
+#
+# Revision 1.3  1996/01/30  20:30:41  slm
+# Cosmetic changes.
+#
+# Revision 1.2  1995/10/17  22:24:00  slm
+# Create .o files in OBJS directories, Makedep files in
+# DEPS directories, and ComposeFiles in COMS directories.
+#
+# Revision 1.1  1995/07/29  02:27:17  slm
+# Initial revision
+#
+# Revision 1.50.1.1.1.2  1994/11/22  21:50:28  hkaram
+# Added user_level commands
+#
+# Revision 1.50.1.1.1.1  1994/10/28  18:24:41  hkaram
+# New branch
+#
+# Revision 1.50.1.1  1994/10/10  19:35:55  menze
+# Added support for usit and usc
+#
+# Revision 1.50  1994/10/10  19:33:56  menze
+#   [ 1994/07/28          menze ]
+#   Added -DXKERNEL
+#
+# Revision 1.49  1994/07/28  21:31:50  menze
+#   [ 1994/06/01          menze ]
+#   Stray tab removal
+#
+#   [ 1994/06/01          menze ]
+#   Added compose_rom to list of compose-generated files
+#
+#   [ 1994/05/31          menze ]
+#   change in names of compose-produced variables
+#
+# Revision 1.48  1994/05/31  19:59:53  menze
+#   [ 1994/04/28          menze ]
+#   Added CPP variables indicating platform and architecture
+#
+# Revision 1.47  1994/01/27  21:55:51  menze
+#   [ 1994/01/06          menze ]
+#   Added targets for building external libraries
+#
+#   [ 1994/01/04          menze ]
+#   Added targets for building utility programs
+#
+# Revision 1.46  1994/01/03  23:00:43  menze
+# Changed style of assignment to MAKE_INCLUDE to appease gnumake 3.68
+#
+# Revision 1.45  1993/12/17  01:14:40  menze
+# Uses new fixRelPaths syntax.  The srclist and hdrlist targets should
+# now work regarless of build directory location.
+#
+# Syntax of etags building command changed.
+#
+# Revision 1.44  1993/12/09  01:57:42  menze
+# Added 'SrcList' and 'HdrList' targets to reflect the release
+# documentation
+#
+# Build-level makefile rules which are common to all platforms
+#
+
+ifndef XK_BYPASS_RCS
+
+ifeq ($(RCS_VERSION),)
+
+# This variable sets the RCS_VERSION to be the name of this source hierarchy
+# directory.  It is only invoked if the RCS_VERSION environment variable is
+# not set.
+
+RCS_VERSION := $(shell cd $(XRT) ; pwd | awk -F/ '{ print $$NF }')
+endif
+ifeq ($(RCS_VERSION),)
+	an error here indicates RCS_VERSION was not set
+endif
+RCS_CO_FLAGS = -r$(RCS_VERSION)
+RCS_CI_FLAGS = -N$(RCS_VERSION)
+RCS_DIFF_FLAGS = $(RCS_CO_FLAGS)
+
+endif
+
+XK_PLAT_FLAGS := -DXK_PLATFORM=$(XPLATFORM) -DXK_MACHINE=$(MACHINE) \
+                 -D$(shell echo $(XPLATFORM) | tr '[a-z]' '[A-Z]')  \
+                 -D$(shell echo $(MACHINE) | tr '[a-z]' '[A-Z]')
+BUILD_CPPFLAGS += -DXKERNEL $(XK_PLAT_FLAGS)
+
+ABSOLUTE_XRT = $(shell cd $(XRT) ; pwd)
+MAKE_INCLUDE := $(ABSOLUTE_XRT)/makefiles
+
+PROTULDIR = $(XRT)/user_level/protocols
+protulDIR = $(PROTULDIR)
+PROTDIR = $(XRT)/protocols
+protDIR = $(PROTDIR)
+PLATDIR = $(XRT)/user_level/platforms/$(XPLATFORM)
+pdDIR = $(PLATDIR)
+PIULDIR = $(XRT)/user_level/pi
+piulDIR = $(PIULDIR)
+PIDIR = $(XRT)/pi
+piDIR = $(PIDIR)
+USERDIR = $(XRT)/$(XPLATFORM)/user
+userDIR = $(USERDIR)
+LIBS = protocols platforms/$(XPLATFORM) pi
+UTILDIR = $(XRT)/util
+utilDIR = $(UTILDIR)
+EXTLIBSDIR = $(XRT)/lib
+extlibsDIR = $(EXTLIBSDIR)
+# Some compilers may require that all libraries have the extension .a
+# You will need to change these definitions to add the extension.
+LIBULPROT = $(PROTULDIR)/libULProt_$(HOW)
+LIBPROT = $(PROTDIR)/libProt_$(HOW)
+LIBPD = $(PLATDIR)/libPd_$(HOW)
+LIBULPI = $(PIULDIR)/libULPi_$(HOW)
+LIBPI = $(PIDIR)/libPi_$(HOW)
+LIBUSER = $(XRT)/$(XPLATFORM)/user/libUser_$(HOW)
+
+# Order is important in XLIBS -- LIBPI should come after LIBPD to give
+# the platform-specific code the opportunity to override the default
+# implementations in libPi.
+
+XLIBS = $(LIBULPROT) $(LIBPROT) $(LIBPD) $(LIBULPI) $(LIBPI)
+
+CLEAN_OBJ =                       \
+	$(COMPOSE_PROT_OBJ)       \
+	$(PRIVOBJ)                \
+	OBJS/$(HOW)/traceLevels.o \
+	OBJS/$(HOW)/protocols.o   \
+	OBJS/$(HOW)/protTbl.o     \
+	OBJS/$(HOW)/compose_rom.o
+
+OBJ =	$(CLEAN_OBJ) \
+	$(LIB_OBJ)
+
+SRC =	$(COMPOSE_PROT_SRC) \
+	$(PRIVSRC)          \
+	traceLevels.c       \
+	protocols.c         \
+	protTbl.c           \
+	compose_rom.c
+
+xall: libs all
+
+obj:
+#	@echo $(PRIVOBJ)
+#	@echo $(notdir $(PRIVOBJ))
+#	@echo $(addprefix %/, $(notdir $(PRIVOBJ)))
+#	@echo Filter:
+#	@echo $(filter $(addprefix %/, $(notdir $(PRIVOBJ))), $(OBJ))
+#	@echo Filter out:
+#	@echo $(filter-out $(addprefix %/, $(notdir $(PRIVOBJ))), $(OBJ))
+#	@echo Objects:
+	@echo $(OBJ)
+
+compose: graph.comp
+	compose $(COMPOSEFLAGS) < graph.comp
+	@if [ -s ./protocols.sed ] ; then               \
+	    cp -p Makefile Makefile.bak ;               \
+	    $(SED) -f protocols.sed < Makefile |        \
+	        $(SED) -e '/^@/s/^/	/' > Maketemp ; \
+	    cp Maketemp Makefile ;                      \
+	    rm Maketemp protocols.sed ;                 \
+	else                                            \
+	    true ;                                      \
+	fi
+
+setup: alldotodirs
+	if [ ! -r ./graph.comp ] ; then                                     \
+	    cp $(XRT)/build/Template/graph.comp.$(XPLATFORM) ./graph.comp ; \
+	    chmod +w graph.comp ;                                           \
+	fi
+
+.PHONY: Compose
+
+libCompose: allCompose
+alldepend: allDepend
+allclean: allClean
+allcompose: allCompose
+
+allCompose allDepend allClean: all%: protul% prot% pd% piul% pi% util%
+
+depend: localdepend
+dotodirs: localdotodirs
+
+clean: cleanjunk
+	@echo Removing dotos ...
+	@echo $(CLEAN_OBJ)
+	@rm -f $(CLEAN_OBJ)
+
+cleanjunk:
+	@echo Removing dotss ...
+	@rm -f  *.c2 *.ccom *.cpp *.bak *.ckp *.ss all.* cscope.dep cscope.out \
+	    cscope.tsort routines.sizes routines.list allnames.dep $(ASM)
+
+.PHONY: system
+
+system: allCompose allDepend libs
+
+include $(MAKE_INCLUDE)/Makefile.local
+
+USIT = usit
+USIT_FLAGS = "$(CC) $(CFLAGS)"
+USC = usc
+
+#-----------------------------------------------------------------------
+#	 	   xkernel (and other) libraries
+#-----------------------------------------------------------------------
+
+# forcing rules
+
+.PHONY: libs libProt libPi libULPi libULProt libPd util
+
+libs: libULProt libProt libPd libULPi libPi
+
+ulprot libULProt:
+	cd $(PROTULDIR) ; $(MAKE)
+
+prot libProt:
+	cd $(PROTDIR) ; $(MAKE)
+
+pd libPd:
+	cd $(PLATDIR) ; $(MAKE)
+
+ulpi libULPi:
+	cd $(PIULDIR) ; $(MAKE)
+
+pi libPi:
+	cd $(PIDIR) ; $(MAKE)
+
+user libUser:
+	cd $(USERDIR) ; $(MAKE)
+
+util:
+	cd $(UTILDIR) ; $(MAKE)
+
+utilInstall:
+	cd $(UTILDIR) ; $(MAKE) install
+
+extlibs:
+	cd $(EXTLIBSDIR) ; $(MAKE)
+
+# non-forcing rules
+
+$(LIBULPROT):
+	$(MAKE) libULProt
+
+$(LIBPROT):
+	$(MAKE) libProt
+
+$(LIBPD):
+	$(MAKE) libPd
+
+$(LIBULPI):
+	$(MAKE) libULPi
+
+$(LIBPI):
+	$(MAKE) libPi
+
+$(LIBUSER):
+	$(MAKE) libUser
+
+protulDepend piulDepend userDepend: %Depend:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/ TOP_LEV_DIR=$(notdir $($*DIR)) depend
+
+protDepend piDepend utilDepend extlibsDepend: %Depend:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR= TOP_LEV_DIR=$(notdir $($*DIR)) depend
+
+pdDepend: %Depend:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/platforms/ TOP_LEV_DIR=$(notdir $($*DIR)) depend
+
+protulClean piulClean userClean: %Clean:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/ TOP_LEV_DIR=$(notdir $($*DIR)) clean
+
+protClean piClean utilClean extlibsClean: %Clean:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR= TOP_LEV_DIR=$(notdir $($*DIR)) clean
+
+pdClean: %Clean:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/platforms/ TOP_LEV_DIR=$(notdir $($*DIR)) clean
+
+protulCompose piulCompose userCompose: %Compose:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/ TOP_LEV_DIR=$(notdir $($*DIR)) compose
+
+protCompose piCompose utilCompose: %Compose:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR= TOP_LEV_DIR=$(notdir $($*DIR)) compose
+
+pdCompose: %Compose:
+	cd $($*DIR) ; $(MAKE) XK_SUB_DIR=$(XK_TYPE_DIR)/platforms/ TOP_LEV_DIR=$(notdir $($*DIR)) compose
+
+#-----------------------------------------------------------------------
+#			Source and Header list
+#-----------------------------------------------------------------------
+
+# lists of all source and header files in both the local directory and
+# the libraries
+
+# non-forcing rules
+
+hdrList:
+	@echo rebuilding header list
+	@$(MAKE) hdrlist
+
+srcList:
+	@echo rebuilding source list
+	@$(MAKE) srclist
+
+# forcing rules
+
+.PHONY: srclist hdrlist SrcList HdrList
+
+srclist SrcList:
+	@$(MAKE) SRCLIST OBJECTFILE:=srcList
+
+hdrlist HdrList:
+	@$(MAKE) HDRLIST OBJECTFILE:=hdrList
+
+SRCLIST HDRLIST:
+	@$(MAKE) local$@
+	@for lib in $(LIBS) ; do                            \
+	    ( cd $(XRT)/$$lib ;                             \
+	      $(MAKE) $@ OBJECTFILE:=$@.$$$$ ;              \
+	    ) ;                                             \
+	    cat $(XRT)/$$lib/$@.$$$$ |                      \
+	        fixRelPaths $(XRT)/$$lib >> $(OBJECTFILE) ; \
+	    rm -f $(XRT)/$$lib/$@.$$$$ ;                    \
+	done
+	@sort -u $(OBJECTFILE) > $(OBJECTFILE).$$$$
+	@mv $(OBJECTFILE).$$$$ $(OBJECTFILE)
+
+SRC OBJ:
+	@$(MAKE) local$@
+	@for lib in $(LIBS) ; do \
+	    ( cd $(XRT)/$$lib ;  \
+	      $(MAKE) $@ ;       \
+	    ) ;                  \
+	done
+	@true
+
+#-----------------------------------------------------------------------
+#			 RCS related targets
+#-----------------------------------------------------------------------
+
+# ciList -- list of files which require checking in
+
+ciList: srcList hdrList
+	@for file in `$(MAKE) ciFilter` ; do          \
+	    if [ -w $$file ] ; then                   \
+ 	        rcsdiff $(RCS_DIFF_FLAGS) $$file      \
+	            > /dev/null 2>&1 || echo $$file ; \
+	    fi ;                                      \
+	done
+	@true
+
+# ci -- check in (unlocked) all source and header files which have changed
+
+ci: srcList hdrList
+	@for file in `$(MAKE) ciList` ; do                  \
+ 	    echo $$file ; ci -q -u $(RCS_CI_FLAGS) $$file ; \
+	done
+	@true
+
+# ci2 -- like 'ci', but lists file differences before checking in
+
+ci2: srcList hdrList
+	@for file in `$(MAKE) ciList` ; do     \
+	    rcsdiff $(RCS_DIFF_FLAGS) $$file ; \
+	    echo $$file ;                      \
+	    ci -q -u $(RCS_CI_FLAGS) $$file ;  \
+	done
+	@true
+
+# ciAuto -- like 'ci', but doesn't prompt for a message, using CI_MSG instead.
+
+ciAuto: srcList hdrList
+	@for file in `$(MAKE) ciList` ; do                  \
+	    echo $$file ;                                   \
+	    ci -q -u $(RCS_CI_FLAGS) -m"$(CI_MSG)" $$file ; \
+	done
+	@true
+
+ciFilter:
+	@for file in `cat srcList hdrList | \
+	    egrep -v '^/|localinit\.c|protocols\.c|protocols\.h|protTbl\.c|traceLevels\.c|^tst/|/site\.h'` ; do             \
+	    XX=`echo $$XX $$file` ;         \
+	done
+	@echo $$XX
+
+#-----------------------------------------------------------------------
+#				 tags
+#-----------------------------------------------------------------------
+
+# creates an emacs tag file for all xkernel source and header files
+# (including libraries)
+
+.PHONY: tags
+
+tags: srcList hdrList
+	$(MAKE) TAGS ALLSRC="`cat srcList hdrList | tr '\012' ' '`"
+
+TAGS: $(ALLSRC)
+	@etags $(ALLSRC)
+
+#-----------------------------------------------------------------------
+#				 grep
+#-----------------------------------------------------------------------
+
+# greps for the target G in all xkernel source and header files
+# example usage:  make grep G="x_create"
+
+G = xkernel
+GREP = egrep
+GFLAGS =
+
+grep: srcList hdrList
+	-@$(GREP) -n $(GFLAGS) -e "$G" `cat srcList` `cat hdrList`
+
+#-----------------------------------------------------------------------
+
+rcsVers:
+	echo $(RCS_VERSION)

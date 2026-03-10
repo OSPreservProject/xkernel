@@ -1,0 +1,41 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> xMalloc</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" xMalloc">
+<meta name="keywords" value="manual">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html2882 HREF="node168.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html2880 HREF="node166.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html2874 HREF="node166.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html2884 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>   <A NAME=tex2html2885 HREF="node221.html"><IMG ALIGN=BOTTOM ALT="index" SRC="http://www.cs.arizona.edu/llp/figs//index_motif.gif"></A>   <BR>
+<B> Next:</B> <A NAME=tex2html2883 HREF="node168.html"> xFree</A>
+<B>Up:</B> <A NAME=tex2html2881 HREF="node166.html"> Storage</A>
+<B> Previous:</B> <A NAME=tex2html2875 HREF="node166.html"> Storage</A>
+<BR> <HR> <P>
+<H3><A NAME=SECTION000111100000000000000> xMalloc</A></H3>
+<P>
+Essentially the same as the Unix malloc routine. Causes an <i> x</i>-kernel
+  abort
+if no storage is available; therefore, it has no error return value.
+<P>
+<P>
+<tt>
+  char *xMalloc(int size)</tt>
+<P>
+<P>
+The <i> x</i>-kernel
+  provides a macro, <em> X_NEW</em>, that can be used to allocate
+space of a certain type.
+<P>
+<P>
+<tt>
+  #define X_NEW(type) (type *)xMalloc(sizeof(type))</tt>
+<P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Jan 10 10:40:08 MST 1996</I>
+</ADDRESS>
+</BODY>

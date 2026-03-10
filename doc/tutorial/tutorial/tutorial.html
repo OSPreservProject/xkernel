@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> x-kernel  Tutorial</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" x-kernel  Tutorial">
+<meta name="keywords" value="tutorial">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html11 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif_gr.gif">   <IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif_gr.gif">   <A NAME=tex2html13 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html12 HREF="node1.html">Contents</A>
+<BR> <HR> <P>
+<P>
+<H1> x-kernel  Tutorial</H1>
+<P><STRONG>Larry L. Peterson <BR> Bruce S. Davie <BR> Andrew C. Bavier</STRONG><P>
+<P><STRONG>January 1996</STRONG><P>
+
+<P>
+<b><H4> Abstract</b></H4>
+<P>
+<blockquote> This document is a tutorial on writing <i> x</i>-kernel  protocols. It assumes a
+basic understanding of network protocols. This document does not cover
+the entire <i> x</i>-kernel  interface, focusing instead on the <i> x</i>-kernel 's most
+common operations. For a complete description of the <i> x</i>-kernel , see
+[<A HREF="node40.html#ProgMan_33">3</A>]. This document also does not describe how to configure
+and run the <i> x</i>-kernel , focusing instead on how to write the individual
+protocols that one might want to configure into a given instance of
+the <i> x</i>-kernel . For an introduction on how to configure and run the <i> x</i>-kernel ,
+see [<A HREF="node40.html#Started">4</A>]. Finally, this document borrows heavily from
+[<A HREF="node40.html#Peterson96">5</A>], which gives both an overview of the <i> x</i>-kernel  and a
+general introduction to computer networks.
+</blockquote>
+<P>
+
+<P>
+<BR> <HR>
+<UL> 
+<LI> <A NAME=tex2html14 HREF="node1.html#SECTION00010000000000000000">Contents</A>
+<LI> <A NAME=tex2html15 HREF="node2.html#SECTION00020000000000000000"> Object-Based Protocol Implementation</A>
+<LI> <A NAME=tex2html16 HREF="node3.html#SECTION00030000000000000000"> Protocols and Sessions</A>
+<UL> 
+<LI> <A NAME=tex2html17 HREF="node4.html#SECTION00031000000000000000"> Configuring a Protocol Graph</A>
+<LI> <A NAME=tex2html18 HREF="node5.html#SECTION00032000000000000000"> Operations on Protocol Objects</A>
+<LI> <A NAME=tex2html19 HREF="node6.html#SECTION00033000000000000000"> Operations on Session Objects</A>
+<LI> <A NAME=tex2html20 HREF="node7.html#SECTION00034000000000000000"> Asynchronous versus Synchronous Protocols</A>
+<LI> <A NAME=tex2html21 HREF="node8.html#SECTION00035000000000000000"> Process Models for Protocols</A>
+</UL> 
+<LI> <A NAME=tex2html22 HREF="node9.html#SECTION00040000000000000000"> Message Library</A>
+<UL> 
+<LI> <A NAME=tex2html23 HREF="node10.html#SECTION00041000000000000000"> Adding and Stripping Headers</A>
+<LI> <A NAME=tex2html24 HREF="node11.html#SECTION00042000000000000000"> Fragmenting and Reassembling Messages</A>
+<LI> <A NAME=tex2html25 HREF="node12.html#SECTION00043000000000000000"> Traversing Messages</A>
+<LI> <A NAME=tex2html26 HREF="node13.html#SECTION00044000000000000000"> Other Operations</A>
+</UL> 
+<LI> <A NAME=tex2html27 HREF="node14.html#SECTION00050000000000000000"> Participant Library</A>
+<UL> 
+<LI> <A NAME=tex2html28 HREF="node15.html#SECTION00051000000000000000"> Participant Addresses</A>
+<LI> <A NAME=tex2html29 HREF="node16.html#SECTION00052000000000000000"> Relative Protocol Numbers</A>
+</UL> 
+<LI> <A NAME=tex2html30 HREF="node17.html#SECTION00060000000000000000"> Event Library</A>
+<LI> <A NAME=tex2html31 HREF="node18.html#SECTION00070000000000000000"> Map Library</A>
+<LI> <A NAME=tex2html32 HREF="node19.html#SECTION00080000000000000000"> Example Protocol</A>
+<UL> 
+<LI> <A NAME=tex2html33 HREF="node20.html#SECTION00081000000000000000"> Header Files</A>
+<LI> <A NAME=tex2html34 HREF="node21.html#SECTION00082000000000000000"> Initialization</A>
+<LI> <A NAME=tex2html35 HREF="node22.html#SECTION00083000000000000000"> Opening Connections</A>
+<LI> <A NAME=tex2html36 HREF="node23.html#SECTION00084000000000000000"> Demultiplexing Incoming Messages</A>
+<LI> <A NAME=tex2html37 HREF="node24.html#SECTION00085000000000000000"> Sending and Receiving Messages</A>
+<LI> <A NAME=tex2html38 HREF="node25.html#SECTION00086000000000000000"> Control Operations</A>
+<LI> <A NAME=tex2html39 HREF="node26.html#SECTION00087000000000000000"> Close</A>
+</UL> 
+<LI> <A NAME=tex2html40 HREF="node27.html#SECTION00090000000000000000"> Reference Counting Sessions</A>
+<UL> 
+<LI> <A NAME=tex2html41 HREF="node28.html#SECTION00091000000000000000"> References</A>
+<LI> <A NAME=tex2html42 HREF="node29.html#SECTION00092000000000000000"> Reference counts</A>
+<UL> 
+<LI> <A NAME=tex2html43 HREF="node30.html#SECTION00092100000000000000"> Counting External References</A>
+<LI> <A NAME=tex2html44 HREF="node31.html#SECTION00092200000000000000"> Counting  xPops</A>
+</UL> 
+<LI> <A NAME=tex2html45 HREF="node32.html#SECTION00093000000000000000"> Internal vs. External Reference Counts</A>
+<LI> <A NAME=tex2html46 HREF="node33.html#SECTION00094000000000000000"> Session Caching Strategies</A>
+</UL> 
+<LI> <A NAME=tex2html47 HREF="node34.html#SECTION000100000000000000000"> More Example Protocols</A>
+<UL> 
+<LI> <A NAME=tex2html48 HREF="node35.html#SECTION000101000000000000000"> Fragmentation</A>
+<LI> <A NAME=tex2html49 HREF="node36.html#SECTION000102000000000000000"> Reassembly</A>
+<LI> <A NAME=tex2html50 HREF="node37.html#SECTION000103000000000000000"> Synchrony, Timeouts, and Blocking</A>
+<LI> <A NAME=tex2html51 HREF="node38.html#SECTION000104000000000000000"> Purely Synchronous Protocol</A>
+<LI> <A NAME=tex2html52 HREF="node39.html#SECTION000105000000000000000"> Virtual Protocols</A>
+</UL> 
+<LI> <A NAME=tex2html53 HREF="node40.html#SECTION000110000000000000000">References</A>
+<LI> <A NAME=tex2html54 HREF="node41.html#SECTION000120000000000000000">   About this document ... </A>
+</UL>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Wed Feb 21 13:58:06 MST 1996</I>
+</ADDRESS>
+</BODY>

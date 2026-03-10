@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3O//DTD W3 HTML 2.0//EN">
+<!Converted with LaTeX2HTML 95.1 (Fri Jan 20 1995) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds >
+<HEAD>
+<TITLE> The Steps</TITLE>
+</HEAD>
+<BODY>
+<meta name="description" value=" The Steps">
+<meta name="keywords" value="xsim">
+<meta name="resource-type" value="document">
+<meta name="distribution" value="global">
+<P>
+ <BR> <HR><A NAME=tex2html391 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html389 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html383 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html393 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html392 HREF="node28.html"> Debugging</A>
+<B>Up:</B> <A NAME=tex2html390 HREF="node26.html"> Building  x-Sim
+ </A>
+<B> Previous:</B> <A NAME=tex2html384 HREF="node26.html"> Building  x-Sim
+ </A>
+<BR> <HR> <P>
+<H2><A NAME=SECTION00061000000000000000> The Steps</A></H2>
+<P>
+<OL><LI> 
+Create directory <tt>
+  /usr/xkernel</tt> and use anonymous FTP to copy file
+<tt>
+  xkernel.tar.Z</tt> from <tt>
+  cs.arizona.edu/xkernel</tt> into this directory.
+Then type:
+<P>
+<blockquote> <tt>
+  cd /usr/xkernel</tt><BR> 
+<tt>
+  uncompress xkernel.tar.Z</tt><BR> 
+<tt>
+  tar xf xkernel.tar</tt>
+</blockquote>
+<P>
+This will create several subdirectories in <tt>
+  /usr/xkernel</tt>.
+A description of the <i> x</i>-kernel
+  directory hierarchy can be found in
+<tt>
+  /usr/xkernel/README</tt>.
+Note that you can skip this step if you are not the first person to install
+and use the <i> x</i>-kernel
+  or <i> x</i>-Sim
+  at your site.
+<P>
+<LI>
+Create a directory in which you will build an instance of <i> x</i>-Sim
+ .
+This is called your build directory, and in general, each different
+configuration of the <i> x</i>-kernel
+  and <i> x</i>-Sim
+  has its own build directory.
+<P>
+<blockquote> <tt>
+  cd /usr/xkernel/simulator/build</tt><BR> 
+<tt>
+  mkdir solaris</tt>
+</blockquote>
+If directory <tt>
+  /usr/xkernel/simulator/build/solaris</tt> already
+exists---because someone else has already followed this procedure---then you
+have two choices.
+<P>
+<OL><LI>
+Select another name for your build directory (e.g., <tt>
+  mydir</tt>) and create
+a directory with this name in directory <tt>
+  /usr/xkernel/simulator/build</tt>.
+The catch to this option is that you have to either have write permission in
+directory <tt>
+  /usr/xkernel/simulator/build</tt>, or you have to have someone
+that has write permission create your build directory for you.
+<P>
+<LI>
+Create a build directory in your own home directory; e.g.,
+<tt>
+  /usr/llp/xsim/solaris</tt>.
+This is the preferred approach if a lot of different people are going to be
+building the <i> x</i>-kernel
+  or <i> x</i>-Sim
+ .
+</OL>
+<P>
+Substitute the name of your build directory, as appropriate, in the rest of
+the steps.
+<P>
+<LI>
+Copy configuration files into your build directory.
+<blockquote> <tt>
+  cd /usr/xkernel/simulator/build/solaris</tt><BR> 
+<tt>
+  cp ../Template/Makefile.solaris Makefile</tt><BR> 
+<tt>
+  cp ../Template/example/* .</tt><BR> 
+<tt>
+  mkdir db</tt><BR> 
+<tt>
+  chmod 664 *</tt>
+</blockquote>
+<P>
+Note that if your build directory is not in
+<tt>
+  /usr/xkernel/simulator/build</tt>, then you will have to use the full path
+names for these various files rather than the relative path names given above
+(i.e., <tt>
+  /usr/xkernel/simulator/build/Template/example</tt> instead of
+<tt>
+  ../Template/example</tt>).
+<P>
+<LI>
+Edit the ``<tt>
+  XRT =</tt>'' line of the <tt>
+  Makefile</tt> you just copied into your
+build directory to reflect the root of your <i> x</i>-kernel
+  source tree.
+Assuming your tree is at <tt>
+  /usr/xkernel</tt>, this means changing
+<P>
+<blockquote> <tt>
+  XRT = ../../..</tt>
+</blockquote>
+to
+<blockquote> <tt>
+  XRT = /usr/xkernel</tt>
+</blockquote>
+<P>
+Note that this step is necessary only if your build directory is underneath
+your home directory.
+It is not necessary if your build directory is in
+<tt>
+  /usr/xkernel/simulator/build</tt> since from there, <tt>
+  ../../..</tt> already
+points to the root of the <i> x</i>-kernel
+  source tree.
+<P>
+<LI>
+Put <tt>
+  /usr/xkernel/bin/solaris-sparc</tt> and <tt>
+  /usr/xkernel/bin</tt> in your
+search path.
+They should appear before <tt>
+  /bin</tt> and <tt>
+  /usr/bin</tt> in order to pick up
+GNU <tt>
+  make</tt> before the standard Unix <tt>
+  make</tt>.
+If you are building <i> x</i>-Sim
+  on a platform other than Solaris, then substitute
+<tt>
+  sunos-sparc</tt> or <tt>
+  osf1-alpha</tt> for <tt>
+  solaris-sparc</tt>, as
+appropriate.
+Also, make sure the GNU C compiler (<tt>
+  gcc</tt>) is in your search path.
+(At Arizona, <tt>
+  gcc</tt> can be found in directory <tt>
+  /usr/local/bin</tt>.)
+<P>
+<LI>
+Build libraries necessary for your <i> x</i>-Sim
+ .
+This could take quite a while.
+<P>
+<blockquote> <tt>
+  cd /usr/xkernel/simulator/build/solaris</tt><BR> 
+<tt>
+  make system</tt>
+</blockquote>
+<P>
+Note that you can skip this step if you are not the first person to build an
+<i> x</i>-Sim
+  for this platform.
+<P>
+<LI>
+You are now ready to build your <i> x</i>-Sim
+ .
+<P>
+<blockquote> <tt>
+  cd /usr/xkernel/simulator/build/solaris</tt><BR> 
+<tt>
+  make compose</tt><BR> 
+<tt>
+  make depend</tt><BR> 
+<tt>
+  make</tt>
+</blockquote>
+<P>
+This sequence should result in the creation of the binary file <tt>
+  xkernel</tt>
+in your build directory.
+Note that you may see what appear to be error messages about missing files
+(e.g., <tt>
+  Makefile.local</tt> and <tt>
+  DEPS/Makedep.*</tt>) when you run
+<tt>
+  make compose</tt>.
+These warnings can be ignored.
+<P>
+<LI>
+You are now ready to run your <i> x</i>-Sim
+ .
+<P>
+<blockquote> <tt>
+  cd /usr/xkernel/simulator/build/solaris</tt><BR> 
+<tt>
+  xsim</tt><BR> 
+</blockquote></OL><BR> <HR><A NAME=tex2html391 HREF="node28.html"><IMG ALIGN=BOTTOM ALT="next" SRC="http://www.cs.arizona.edu/llp/figs//next_motif.gif"></A>   <A NAME=tex2html389 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="up" SRC="http://www.cs.arizona.edu/llp/figs//up_motif.gif"></A>   <A NAME=tex2html383 HREF="node26.html"><IMG ALIGN=BOTTOM ALT="previous" SRC="http://www.cs.arizona.edu/llp/figs//previous_motif.gif"></A>   <A NAME=tex2html393 HREF="node1.html"><IMG ALIGN=BOTTOM ALT="contents" SRC="http://www.cs.arizona.edu/llp/figs//contents_motif.gif"></A>      <BR>
+<B> Next:</B> <A NAME=tex2html392 HREF="node28.html"> Debugging</A>
+<B>Up:</B> <A NAME=tex2html390 HREF="node26.html"> Building  x-Sim
+ </A>
+<B> Previous:</B> <A NAME=tex2html384 HREF="node26.html"> Building  x-Sim
+ </A>
+<BR> <HR> <P>
+<BR> <HR>
+<P><ADDRESS>
+<I>Larry Peterson <BR>
+Mon Jun 24 16:40:03 MST 1996</I>
+</ADDRESS>
+</BODY>
